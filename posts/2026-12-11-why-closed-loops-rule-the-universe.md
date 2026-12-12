@@ -1,19 +1,22 @@
 ---
-title: Why Closed Loops Rule the Universe: An Introduction to Toroidal Cosmology
+title: Why Closed Loops Rule the Universe: Notes on Toroidal Cosmology
 date: 2026-12-11
 category: cosmology
-summary: A starting point for the Toroidal.life cosmology archive—moving from open linear assumptions to closed-loop toroidal geometry, circulation, and stability.
+featured: true
+cover: /assets/images/cover-cosmology.svg
+stats: T^3 | Closed-Loop Topology; p/q | Resonant Winding Modes; 0 | Open Boundary Leaks
+summary: Mainstream physics assumes open linear expansion. Almost every durable structure we actually observe—magnetic fields, plasma rings, planetary vortices—organizes as a closed toroidal loop.
 ads: true
 tags: cosmology, physics, torus, geometry
 ---
 
 Most mainstream models treat space, time, and energy as open-ended lines—expanding outward indefinitely until everything dilutes to nothing. Yet almost every durable, self-sustaining structure we actually observe in nature—from magnetic fields and plasma rings to planetary atmospheres and fluid vortices—organizes itself as a **closed loop**: a torus.
 
-This section of Toroidal.life is the public home for ongoing research, derivations, numerical experiments, and plain-English essays on **toroidal cosmology**.
+This section of Toroidal.life is the public notebook for ongoing research, derivations, numerical experiments, and plain-English essays on **toroidal cosmology**.
 
-## What Will Be Published Here
-- **Core geometric foundations:** How closed-loop toroidal topology changes standard assumptions about curvature, conservation, and cosmic-scale stability.
-- **Number theory & resonance:** Why discrete harmonic and number-theoretic constraints stabilize closed flows instead of letting them decay into noise.
-- **Readable breakdowns:** Translating technical notes, Python simulations, and formal proofs into clear, visual explanations anyone can follow.
+## Core Questions Tracked Here
+- **Closed-loop topology:** How periodic toroidal boundary conditions alter standard assumptions about cosmic curvature, conservation, and large-scale stability.
+- **Number theory and resonance:** Why discrete harmonic winding ratios stabilize closed flows instead of letting them decay into thermal noise.
+- **Readable derivations:** Translating formal proofs and Python simulations into clear geometric breakdowns anyone can verify.
 
-*This is a launch placeholder—full research notes and papers from the toroidal cosmology archive will be published here next.*
+*Launch note — full research papers and computational experiments from the toroidal cosmology archive will be published here next.*

@@ -2,32 +2,42 @@
   "site_name": "Toroidal.life",
   "domain": "toroidal.life",
   "base_url": "https://toroidal.life",
-  "tagline": "Closed loops, circulation, and collapse—across markets, regulation, cosmology, and everyday systems.",
+  "tagline": "Independent research and primary-data notes on toroidal cosmology, U.S. market structure, and closed-loop systems.",
   "author": "George Siha",
   "contact_email": "george@toroidal.life",
   "categories": [
     {
-      "slug": "markets",
-      "name": "Markets & Regulation",
-      "description": "U.S. macroeconomics, regulatory shakeouts, licensing bottlenecks, and hemp/cannabis market structure."
+      "slug": "cosmology",
+      "name": "Cosmology",
+      "description": "Toroidal geometry, closed-loop stability, number theory, and plain-English physics research notes.",
+      "isolated": false,
+      "ads_allowed": true
     },
     {
-      "slug": "cosmology",
-      "name": "Cosmology & Physics",
-      "description": "Toroidal cosmology, closed-loop geometry, and plain-English breakdowns of ongoing physics research."
+      "slug": "macro",
+      "name": "Macro & Data",
+      "description": "Primary federal data audits on banking consolidation, market bottlenecks, inflation, and U.S. economic structure.",
+      "isolated": false,
+      "ads_allowed": true
     },
     {
       "slug": "loops",
-      "name": "Loops & Life",
-      "description": "How feedback loops, energy circulation, and structural bottlenecks show up across business and daily life."
+      "name": "Systems",
+      "description": "Closed-loop feedback dynamics across infrastructure, business operations, and everyday life.",
+      "isolated": false,
+      "ads_allowed": true
+    },
+    {
+      "slug": "cannabis",
+      "name": "Cannabis Notes",
+      "description": "A separate personal archive tracking federal hemp law, DEA licensing shifts, and state cannabis market consolidation.",
+      "isolated": true,
+      "ads_allowed": false
     }
   ],
   "monetization": {
     "display_ads_head_html": "",
     "display_ads_slot_html": "",
-    "newsletter_action_url": "",
-    "newsletter_provider_note": "Add your Beehiiv or Substack embed URL in site.config.json to activate live signups.",
-    "sponsor_cta_title": "Reach Operators & Independent Thinkers",
-    "sponsor_cta_body": "Direct banner and newsletter sponsorships available for compliant B2B, legal, accounting, lab, and research partners."
+    "newsletter_action_url": ""
   }
 }

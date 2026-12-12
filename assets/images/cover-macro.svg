@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <rect width="1200" height="675" fill="#090b10"/>
+  <line x1="80" y1="530" x2="730" y2="530" stroke="#262c3a" stroke-width="1.5"/>
+  <line x1="780" y1="90" x2="780" y2="585" stroke="#1f2532" stroke-width="1.5" stroke-dasharray="5 6"/>
+
+  <text x="90" y="105" fill="#e5a443" font-family="monospace" font-size="15" letter-spacing="2">U.S. BANKING CONSOLIDATION (FDIC)</text>
+  <text x="90" y="146" fill="#eef1f6" font-family="Georgia, serif" font-size="32" font-weight="700">Insured Banks Cut Nearly in Half</text>
+  <rect x="110" y="236" width="64" height="294" rx="3" fill="#e5a443"/><text x="142" y="224" text-anchor="middle" fill="#eef1f6" font-family="monospace" font-size="16" font-weight="700">8,082</text><text x="142" y="558" text-anchor="middle" fill="#8b93a6" font-family="monospace" font-size="15">2001</text><rect x="212" y="265" width="64" height="265" rx="3" fill="#3a465c"/><text x="244" y="253" text-anchor="middle" fill="#eef1f6" font-family="monospace" font-size="16" font-weight="700">7,283</text><text x="244" y="558" text-anchor="middle" fill="#8b93a6" font-family="monospace" font-size="15">2007</text><rect x="314" y="293" width="64" height="237" rx="3" fill="#3a465c"/><text x="346" y="281" text-anchor="middle" fill="#eef1f6" font-family="monospace" font-size="16" font-weight="700">6,519</text><text x="346" y="558" text-anchor="middle" fill="#8b93a6" font-family="monospace" font-size="15">2010</text><rect x="416" y="336" width="64" height="194" rx="3" fill="#3a465c"/><text x="448" y="324" text-anchor="middle" fill="#eef1f6" font-family="monospace" font-size="16" font-weight="700">5,340</text><text x="448" y="558" text-anchor="middle" fill="#8b93a6" font-family="monospace" font-size="15">2015</text><rect x="518" y="371" width="64" height="159" rx="3" fill="#3a465c"/><text x="550" y="359" text-anchor="middle" fill="#eef1f6" font-family="monospace" font-size="16" font-weight="700">4,379</text><text x="550" y="558" text-anchor="middle" fill="#8b93a6" font-family="monospace" font-size="15">2020</text><rect x="620" y="361" width="64" height="169" rx="3" fill="#e5a443"/><text x="652" y="349" text-anchor="middle" fill="#eef1f6" font-family="monospace" font-size="16" font-weight="700">4,641</text><text x="652" y="558" text-anchor="middle" fill="#8b93a6" font-family="monospace" font-size="15">2023</text>
+
+  <text x="825" y="105" fill="#5da9e9" font-family="monospace" font-size="15" letter-spacing="2">THE CHARTER FREEZE</text>
+  <text x="825" y="210" fill="#eef1f6" font-family="monospace" font-size="68" font-weight="700">181</text>
+  <text x="825" y="242" fill="#8b93a6" font-family="sans-serif" font-size="17">New bank charters in 2007</text>
+
+  <line x1="825" y1="295" x2="1110" y2="295" stroke="#222836" stroke-width="1.5"/>
+
+  <text x="825" y="385" fill="#e5a443" font-family="monospace" font-size="68" font-weight="700">~5 / yr</text>
+  <text x="825" y="418" fill="#8b93a6" font-family="sans-serif" font-size="17">Average new charters (2011–2025)</text>
+
+  <rect x="825" y="468" width="295" height="62" rx="6" fill="#121620" stroke="#262d3d"/>
+  <text x="845" y="495" fill="#8b93a6" font-family="monospace" font-size="13">STARTUP CAPITAL FLOOR</text>
+  <text x="845" y="518" fill="#eef1f6" font-family="monospace" font-size="18" font-weight="700">$11.8M  &#x2192;  $29.6M</text>
+</svg>
