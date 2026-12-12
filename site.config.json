@@ -1,0 +1,33 @@
+{
+  "site_name": "Toroidal.life",
+  "domain": "toroidal.life",
+  "base_url": "https://toroidal.life",
+  "tagline": "Closed loops, circulation, and collapse—across markets, regulation, cosmology, and everyday systems.",
+  "author": "George Siha",
+  "contact_email": "george@toroidal.life",
+  "categories": [
+    {
+      "slug": "markets",
+      "name": "Markets & Regulation",
+      "description": "U.S. macroeconomics, regulatory shakeouts, licensing bottlenecks, and hemp/cannabis market structure."
+    },
+    {
+      "slug": "cosmology",
+      "name": "Cosmology & Physics",
+      "description": "Toroidal cosmology, closed-loop geometry, and plain-English breakdowns of ongoing physics research."
+    },
+    {
+      "slug": "loops",
+      "name": "Loops & Life",
+      "description": "How feedback loops, energy circulation, and structural bottlenecks show up across business and daily life."
+    }
+  ],
+  "monetization": {
+    "display_ads_head_html": "",
+    "display_ads_slot_html": "",
+    "newsletter_action_url": "",
+    "newsletter_provider_note": "Add your Beehiiv or Substack embed URL in site.config.json to activate live signups.",
+    "sponsor_cta_title": "Reach Operators & Independent Thinkers",
+    "sponsor_cta_body": "Direct banner and newsletter sponsorships available for compliant B2B, legal, accounting, lab, and research partners."
+  }
+}
