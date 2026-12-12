@@ -3,7 +3,8 @@ title: Why Closed Loops Rule the Universe: Notes on Toroidal Cosmology
 date: 2026-12-11
 category: cosmology
 featured: true
-cover: /assets/images/cover-cosmology.svg
+cover: /assets/images/photo-cosmology.jpg
+credit: Image: NASA, ESA, CSA, JWST NIRCam (Carina Nebula, CC BY-SA 4.0)
 stats: T^3 | Closed-Loop Topology; p/q | Resonant Winding Modes; 0 | Open Boundary Leaks
 summary: Mainstream physics assumes open linear expansion. Almost every durable structure we actually observe—magnetic fields, plasma rings, planetary vortices—organizes as a closed toroidal loop.
 ads: true

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dark-mode research & data journal static site generator for Toroidal.life."""
+"""Nature x Futura-Sciences editorial static site generator for Toroidal.life."""
 
 from __future__ import annotations
 
@@ -16,12 +16,7 @@ POSTS_DIR = ROOT / "posts"
 ASSETS_DIR = ROOT / "assets"
 DIST_DIR = ROOT / "dist"
 CONFIG_PATH = ROOT / "site.config.json"
-
-TORUS_SVG = """<svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-  <circle cx="16" cy="16" r="13.5" stroke="#eef1f6" stroke-width="1.8"/>
-  <ellipse cx="16" cy="16" rx="13.5" ry="5.8" stroke="#e5a443" stroke-width="1.6"/>
-  <circle cx="16" cy="16" r="4" stroke="#5da9e9" stroke-width="1.8"/>
-</svg>"""
+CSS_VERSION = "v3"
 
 
 def load_config() -> dict:
@@ -151,34 +146,6 @@ def parse_stats(raw_stats: str) -> list[tuple[str, str]]:
     return out
 
 
-def render_stats(stats: list[tuple[str, str]]) -> str:
-    if not stats:
-        return ""
-    cells = "".join(
-        f'<div class="stat-cell"><div class="stat-val">{html.escape(v)}</div><div class="stat-lbl">{html.escape(l)}</div></div>'
-        for v, l in stats
-    )
-    return f'<div class="stat-strip">{cells}</div>'
-
-
-def render_quiet_strip(cfg: dict) -> str:
-    action = cfg["monetization"].get("newsletter_action_url", "").strip()
-    if action:
-        ctrl = f"""<form class="newsletter-form" action="{html.escape(action, quote=True)}" method="post" target="_blank">
-          <input type="email" name="email" placeholder="you@domain.com" required aria-label="Email">
-          <button class="btn-outline" type="submit">Follow</button>
-        </form>"""
-    else:
-        ctrl = '<a class="btn-outline" href="/feed.xml">RSS Feed</a>'
-    return f"""<aside class="quiet-strip">
-      <div>
-        <h3>Follow New Research Notes</h3>
-        <p>Primary data, toroidal models, and occasional long-form dispatches—zero spam.</p>
-      </div>
-      {ctrl}
-    </aside>"""
-
-
 def page_shell(
     cfg: dict,
     *,
@@ -192,25 +159,36 @@ def page_shell(
 ) -> str:
     base_url = cfg["base_url"].rstrip("/")
     canonical = f"{base_url}{canonical_path}"
-    full_title = f"{title} — {cfg['site_name']}" if title != cfg["site_name"] else cfg["site_name"]
+    full_title = f"{title} | {cfg['site_name']}" if title != cfg["site_name"] else f"{cfg['site_name']} — Science, Cosmology & Data Journal"
     ad_head = cfg["monetization"].get("display_ads_head_html", "") if allow_ads else ""
 
     main_cats = [c for c in cfg["categories"] if not c.get("isolated")]
     iso_cats = [c for c in cfg["categories"] if c.get("isolated")]
 
-    nav_parts = []
+    primary_links = []
     for c in main_cats:
-        cls = ' class="active"' if active_nav == c["slug"] else ""
-        nav_parts.append(f'<a href="/{c["slug"]}/"{cls}>{html.escape(c["name"])}</a>')
-    about_cls = ' class="active"' if active_nav == "about" else ""
-    nav_parts.append(f'<a href="/about/"{about_cls}>About</a>')
-    if iso_cats:
-        nav_parts.append('<span class="nav-divider" aria-hidden="true"></span>')
-        for c in iso_cats:
-            cls = "nav-isolated active" if active_nav == c["slug"] else "nav-isolated"
-            nav_parts.append(f'<a href="/{c["slug"]}/" class="{cls}">{html.escape(c["name"])}</a>')
+        cls = f"c-{c['slug']} active" if active_nav == c["slug"] else f"c-{c['slug']}"
+        primary_links.append(f'<a href="/{c["slug"]}/" class="{cls}">{html.escape(c["name"])}</a>')
+
+    sec_links = []
+    for c in iso_cats:
+        cls = "active" if active_nav == c["slug"] else ""
+        sec_links.append(f'<a href="/{c["slug"]}/" class="{cls}">{html.escape(c["name"])}</a>')
 
     year = dt.date.today().year
+    theme_script = """<script>
+      (function(){
+        var t = localStorage.getItem('tl-theme');
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      })();
+      function toggleTheme(){
+        var el = document.documentElement;
+        var next = el.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        if (next === 'dark') el.setAttribute('data-theme', 'dark'); else el.removeAttribute('data-theme');
+        localStorage.setItem('tl-theme', next);
+      }
+    </script>"""
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -222,21 +200,37 @@ def page_shell(
   <link rel="alternate" type="application/rss+xml" title="{html.escape(cfg['site_name'])} RSS" href="/feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
   <meta property="og:title" content="{html.escape(full_title, quote=True)}">
   <meta property="og:description" content="{html.escape(description, quote=True)}">
   <meta property="og:url" content="{html.escape(canonical, quote=True)}">
-  <meta property="og:site_name" content="{html.escape(cfg['site_name'], quote=True)}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/style.css?{CSS_VERSION}">
+  {theme_script}
   {ad_head}
   {extra_head}
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/">{TORUS_SVG}<span>{html.escape(cfg['site_name'])}</span></a>
-      <nav class="site-nav" aria-label="Primary">{"".join(nav_parts)}</nav>
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div>Independent Science, Cosmology &amp; Primary Data</div>
+      <div class="utility-links">
+        <a href="/about/">About</a>
+        <a href="/feed.xml">RSS</a>
+        <button class="theme-btn" type="button" onclick="toggleTheme()">Light / Dark</button>
+      </div>
+    </div>
+  </div>
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-top">
+        <a class="wordmark" href="/">toroidal<span>.</span>life</a>
+        <div class="masthead-tagline">{html.escape(cfg['tagline'])}</div>
+      </div>
+      <nav class="section-nav" aria-label="Primary">
+        <div class="nav-primary">{"".join(primary_links)}</div>
+        <div class="nav-secondary">{"".join(sec_links)}</div>
+      </nav>
     </div>
   </header>
   <main>{body_html}</main>
@@ -244,9 +238,11 @@ def page_shell(
     <div class="container footer-inner">
       <div>&copy; {year} {html.escape(cfg['author'])} &middot; TOROIDAL.LIFE</div>
       <div>
-        <a href="/feed.xml">RSS</a> &middot;
-        <a href="/about/">About</a> &middot;
-        <a href="/cannabis/">Cannabis Notes</a>
+        <a href="/cosmology/">Cosmology</a> &middot;
+        <a href="/macro/">Macro &amp; Data</a> &middot;
+        <a href="/loops/">Systems</a> &middot;
+        <a href="/cannabis/">Cannabis Notes</a> &middot;
+        <a href="/feed.xml">RSS</a>
       </div>
     </div>
   </footer>
@@ -276,7 +272,8 @@ def load_posts(cfg: dict) -> list[dict]:
                 "category_name": cat_cfg["name"],
                 "isolated": bool(cat_cfg.get("isolated", False)),
                 "featured": bool(meta.get("featured", False)),
-                "cover": str(meta.get("cover", "/assets/images/cover-cosmology.svg")),
+                "cover": str(meta.get("cover", "/assets/images/photo-cosmology.jpg")),
+                "credit": str(meta.get("credit", "")),
                 "stats": parse_stats(str(meta.get("stats", ""))),
                 "summary": str(meta.get("summary", "")),
                 "read_min": read_min,
@@ -286,23 +283,6 @@ def load_posts(cfg: dict) -> list[dict]:
         )
     posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
     return posts
-
-
-def render_card(p: dict) -> str:
-    return f"""<article class="card">
-      <a class="card-thumb" href="{p['url']}">
-        <img src="{html.escape(p['cover'], quote=True)}" alt="{html.escape(p['title'], quote=True)}" loading="lazy">
-      </a>
-      <div class="card-body">
-        <div class="meta-row">
-          <span class="pill">{html.escape(p['category_name'])}</span>
-          <time datetime="{html.escape(p['date'])}">{html.escape(p['date'])}</time>
-          <span>{p['read_min']} min</span>
-        </div>
-        <h3><a href="{p['url']}">{html.escape(p['title'])}</a></h3>
-        <p>{html.escape(p['summary'])}</p>
-      </div>
-    </article>"""
 
 
 def write_rss(path: Path, cfg: dict, title: str, posts: list[dict]) -> None:
@@ -330,6 +310,18 @@ def write_rss(path: Path, cfg: dict, title: str, posts: list[dict]) -> None:
     path.write_text(rss, encoding="utf-8")
 
 
+def render_ed_story(p: dict) -> str:
+    return f"""<article class="ed-story">
+      <a class="photo-frame" href="{p['url']}">
+        <img src="{html.escape(p['cover'], quote=True)}" alt="{html.escape(p['title'], quote=True)}" loading="lazy">
+      </a>
+      <span class="kicker k-{p['category']}">{html.escape(p['category_name'])}</span>
+      <h3><a href="{p['url']}">{html.escape(p['title'])}</a></h3>
+      <p>{html.escape(p['summary'])}</p>
+      <div class="byline">{html.escape(p['date'])} &middot; {p['read_min']} min read</div>
+    </article>"""
+
+
 def build() -> None:
     cfg = load_config()
     posts = load_posts(cfg)
@@ -342,40 +334,74 @@ def build() -> None:
     (DIST_DIR / "CNAME").write_text(cfg["domain"] + "\n", encoding="utf-8")
     (DIST_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
-    # 1. Homepage (Lead feature + Editorial Grid, main journal only — zero isolated cannabis posts)
+    # 1. Homepage (Nature x Futura asymmetric mosaic + 3-col band + Dark Data Ledger)
     lead = next((p for p in main_posts if p["featured"]), main_posts[0] if main_posts else None)
-    rest = [p for p in main_posts if p is not lead]
+    wire_items = "".join(
+        f"""<article class="wire-item">
+          <span class="kicker k-{p['category']}">{html.escape(p['category_name'])}</span>
+          <h3><a href="{p['url']}">{html.escape(p['title'])}</a></h3>
+          <p>{html.escape(p['summary'])}</p>
+          <div class="byline">{html.escape(p['date'])} &middot; {p['read_min']} min</div>
+        </article>"""
+        for p in main_posts
+    )
 
-    lead_html = ""
+    hero_html = ""
     if lead:
-        lead_html = f"""<section class="container">
-          <div class="lead-feature">
-            <a class="lead-media" href="{lead['url']}">
-              <img src="{html.escape(lead['cover'], quote=True)}" alt="{html.escape(lead['title'], quote=True)}">
-            </a>
-            <div class="lead-copy">
-              <div class="meta-row">
-                <span class="pill">{html.escape(lead['category_name'])}</span>
-                <time datetime="{html.escape(lead['date'])}">{html.escape(lead['date'])}</time>
-                <span>{lead['read_min']} min read</span>
-              </div>
+        credit_html = f'<div class="photo-credit">{html.escape(lead["credit"])}</div>' if lead["credit"] else ""
+        hero_html = f"""<section class="container">
+          <div class="front-mosaic">
+            <article class="hero-story">
+              <a class="photo-frame" href="{lead['url']}">
+                <img src="{html.escape(lead['cover'], quote=True)}" alt="{html.escape(lead['title'], quote=True)}">
+              </a>
+              {credit_html}
+              <span class="kicker k-{lead['category']}">{html.escape(lead['category_name'])} &middot; Feature</span>
               <h1><a href="{lead['url']}">{html.escape(lead['title'])}</a></h1>
-              <p>{html.escape(lead['summary'])}</p>
-              {render_stats(lead['stats'])}
-              <a class="btn-outline" href="{lead['url']}">Read Dispatch &rarr;</a>
-            </div>
+              <p class="hero-deck">{html.escape(lead['summary'])}</p>
+              <div class="byline">By {html.escape(cfg['author'])} &middot; {html.escape(lead['date'])} &middot; {lead['read_min']} min read</div>
+            </article>
+            <aside>
+              <h2 class="wire-rail-title">Latest Dispatches</h2>
+              {wire_items}
+            </aside>
           </div>
         </section>"""
 
-    grid_cards = "".join(render_card(p) for p in rest)
-    home_body = f"""{lead_html}
-    <section class="container">
-      <div class="section-bar">
-        <h2>Latest Research &amp; Data Notes</h2>
-        <a href="/feed.xml" style="font-family:var(--font-mono);font-size:0.78rem;">RSS &rarr;</a>
+    ed_cards = "".join(render_ed_story(p) for p in main_posts)
+    home_body = f"""{hero_html}
+    <section class="container band">
+      <div class="band-header">
+        <h2>Research &amp; Analysis</h2>
+        <a href="/feed.xml" class="byline">RSS Feed &rarr;</a>
       </div>
-      <div class="card-grid">{grid_cards}</div>
-      {render_quiet_strip(cfg)}
+      <div class="editorial-grid">{ed_cards}</div>
+    </section>
+    <section class="data-band">
+      <div class="container">
+        <div class="data-band-head">
+          <h2>Primary Data Ledger</h2>
+          <span>Verified Federal &amp; Structural Benchmarks</span>
+        </div>
+        <div class="ledger-grid">
+          <div class="ledger-item">
+            <div class="ledger-val">8,082 &rarr; 4,641</div>
+            <div class="ledger-lbl">FDIC-insured U.S. banks (2000–2023)</div>
+          </div>
+          <div class="ledger-item" style="border-left-color:#10b981;">
+            <div class="ledger-val">181 &rarr; ~5/yr</div>
+            <div class="ledger-lbl">New U.S. bank charters post-Dodd-Frank</div>
+          </div>
+          <div class="ledger-item" style="border-left-color:#f59e0b;">
+            <div class="ledger-val">$11.8M &rarr; $29.6M</div>
+            <div class="ledger-lbl">Initial capital floor to launch a bank</div>
+          </div>
+          <div class="ledger-item" style="border-left-color:#60a5fa;">
+            <div class="ledger-val">T&sup3; Topology</div>
+            <div class="ledger-lbl">Closed-loop boundary geometry focus</div>
+          </div>
+        </div>
+      </div>
     </section>"""
 
     (DIST_DIR / "index.html").write_text(
@@ -386,18 +412,17 @@ def build() -> None:
     # 2. Category pages
     for cat in cfg["categories"]:
         cat_posts = [p for p in posts if p["category"] == cat["slug"]]
-        cards = "".join(render_card(p) for p in cat_posts) or '<p style="color:var(--ink-muted);">First notes publishing soon.</p>'
-        eyebrow = "Separate Archive" if cat.get("isolated") else "Journal Section"
-        cat_body = f"""<section class="cat-header">
+        cards = "".join(render_ed_story(p) for p in cat_posts) or "<p>First dispatches coming soon.</p>"
+        eyebrow = "Separate Personal Archive" if cat.get("isolated") else "Journal Section"
+        cat_body = f"""<section class="cat-banner">
           <div class="container">
-            <div class="meta-row"><span class="pill">{eyebrow}</span></div>
+            <span class="kicker k-{cat['slug']}">{eyebrow}</span>
             <h1>{html.escape(cat['name'])}</h1>
             <p>{html.escape(cat['description'])}</p>
           </div>
         </section>
-        <section class="container" style="padding-top:32px;">
-          <div class="card-grid">{cards}</div>
-          {render_quiet_strip(cfg)}
+        <section class="container band" style="border-bottom:none;">
+          <div class="editorial-grid">{cards}</div>
         </section>"""
         out_dir = DIST_DIR / cat["slug"]
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -416,7 +441,7 @@ def build() -> None:
         if cat.get("isolated"):
             write_rss(out_dir / "feed.xml", cfg, f"{cfg['site_name']} — {cat['name']}", cat_posts)
 
-    # 3. Post pages
+    # 3. Article pages (2-column Nature layout)
     for p in posts:
         json_ld = json.dumps(
             {
@@ -430,28 +455,39 @@ def build() -> None:
                 "mainEntityOfPage": f"{cfg['base_url'].rstrip('/')}{p['url']}",
             }
         )
+        rail_stats = "".join(
+            f'<div class="rail-stat"><div class="rail-stat-val">{html.escape(v)}</div><div class="rail-stat-lbl">{html.escape(l)}</div></div>'
+            for v, l in p["stats"]
+        )
+        credit_html = f'<div class="photo-credit">{html.escape(p["credit"])}</div>' if p["credit"] else ""
         ad_slot = ""
         if p["ads"] and cfg["monetization"].get("display_ads_slot_html"):
-            ad_slot = f'<div class="ad-slot">{cfg["monetization"]["display_ads_slot_html"]}</div>'
+            ad_slot = f'<div style="margin:28px 0;">{cfg["monetization"]["display_ads_slot_html"]}</div>'
 
-        post_body = f"""<article class="prose-container">
-          <header class="article-header">
-            <div class="meta-row">
-              <a class="pill" href="/{p['category']}/">{html.escape(p['category_name'])}</a>
-              <time datetime="{html.escape(p['date'])}">{html.escape(p['date'])}</time>
-              <span>{p['read_min']} min read</span>
-              <span>By {html.escape(cfg['author'])}</span>
-            </div>
+        post_body = f"""<article class="container article-wrap">
+          <header class="article-head">
+            <a class="kicker k-{p['category']}" href="/{p['category']}/">{html.escape(p['category_name'])}</a>
             <h1>{html.escape(p['title'])}</h1>
-            <p class="article-summary">{html.escape(p['summary'])}</p>
-            {render_stats(p['stats'])}
+            <p class="article-standfirst">{html.escape(p['summary'])}</p>
+            <div class="byline">By {html.escape(cfg['author'])} &middot; Published {html.escape(p['date'])} &middot; {p['read_min']} min read</div>
           </header>
-          <figure class="article-cover">
-            <img src="{html.escape(p['cover'], quote=True)}" alt="{html.escape(p['title'], quote=True)}">
-          </figure>
-          <div class="article-body">{p['body_html']}</div>
-          {ad_slot}
-          {render_quiet_strip(cfg)}
+          <div class="article-layout">
+            <div>
+              <div class="photo-frame">
+                <img src="{html.escape(p['cover'], quote=True)}" alt="{html.escape(p['title'], quote=True)}">
+              </div>
+              {credit_html}
+              <div class="article-body">{p['body_html']}</div>
+              {ad_slot}
+            </div>
+            <aside class="article-rail">
+              <div class="rail-title">Key Figures</div>
+              {rail_stats or '<div class="rail-stat-lbl">Primary-source dispatch</div>'}
+              <div style="margin-top:20px;">
+                <a class="byline" href="/{p['category']}/">&larr; Back to {html.escape(p['category_name'])}</a>
+              </div>
+            </aside>
+          </div>
         </article>"""
         out_dir = DIST_DIR / "posts" / p["slug"]
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -470,35 +506,25 @@ def build() -> None:
         )
 
     # 4. About page
-    about_body = f"""<article class="prose-container">
-      <header class="article-header">
-        <div class="meta-row"><span class="pill">About</span></div>
+    about_body = f"""<article class="container article-wrap">
+      <header class="article-head">
+        <span class="kicker k-cosmology">About</span>
         <h1>About Toroidal.life</h1>
-        <p class="article-summary">An independent research notebook on closed-loop cosmology, U.S. macro data, and regulated market consolidation.</p>
+        <p class="article-standfirst">An independent science, cosmology, and primary-data journal maintained by {html.escape(cfg['author'])}.</p>
       </header>
-      <div class="article-body">
-        <p>Toroidal.life is a personal research and data journal maintained by {html.escape(cfg['author'])}. The main journal focuses on toroidal cosmology, closed-loop systems, and primary-source federal economic data.</p>
-        <p>A separate, standalone section (<a href="/cannabis/">Cannabis Notes</a>) tracks federal hemp legislation, DEA licensing shifts, and state-level cannabis market consolidation—drawing on 15 years inside the industry.</p>
-        <p>Everything published here prioritizes verifiable numbers, clean geometry, and direct writing over hype.</p>
+      <div class="article-body" style="max-width:700px;">
+        <p>Toroidal.life publishes research notes and primary-data audits across three core areas: toroidal cosmology, U.S. macroeconomic structure, and closed-loop physical and institutional systems.</p>
+        <p>A separate, standalone corner (<a href="/cannabis/">Cannabis Notes</a>) tracks federal hemp legislation, DEA licensing shifts, and state cannabis market consolidation, drawing on 15 years inside the industry.</p>
       </div>
-      {render_quiet_strip(cfg)}
     </article>"""
     about_dir = DIST_DIR / "about"
     about_dir.mkdir(parents=True, exist_ok=True)
     (about_dir / "index.html").write_text(
-        page_shell(
-            cfg,
-            title="About",
-            description="About Toroidal.life — independent research on toroidal cosmology and primary-data economics.",
-            canonical_path="/about/",
-            body_html=about_body,
-            active_nav="about",
-            allow_ads=True,
-        ),
+        page_shell(cfg, title="About", description="About Toroidal.life.", canonical_path="/about/", body_html=about_body, active_nav="about", allow_ads=True),
         encoding="utf-8",
     )
 
-    # 5. Main RSS & Sitemap
+    # 5. RSS & Sitemap
     write_rss(DIST_DIR / "feed.xml", cfg, cfg["site_name"], main_posts)
     base_url = cfg["base_url"].rstrip("/")
     urls = ["/", "/about/"] + [f"/{c['slug']}/" for c in cfg["categories"]] + [p["url"] for p in posts]
@@ -510,7 +536,7 @@ def build() -> None:
     )
     (DIST_DIR / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (DIST_DIR / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base_url}/sitemap.xml\n", encoding="utf-8")
-    print(f"Built {len(main_posts)} main posts + {len(posts) - len(main_posts)} isolated posts into {DIST_DIR}")
+    print(f"Built {len(main_posts)} main posts + {len(posts) - len(main_posts)} isolated posts")
 
 
 if __name__ == "__main__":

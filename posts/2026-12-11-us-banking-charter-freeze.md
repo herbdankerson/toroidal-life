@@ -2,7 +2,8 @@
 title: The Charter Freeze: How Compliance Floors Cut U.S. Banks in Half
 date: 2026-12-11
 category: macro
-cover: /assets/images/cover-macro.svg
+cover: /assets/images/photo-macro.jpg
+credit: Image: Marriner S. Eccles Federal Reserve Building, Washington, D.C. (Public Domain)
 stats: 8,082 -> 4,641 | FDIC Insured Banks (2000–2023); 181 -> ~5/yr | New Bank Charters Post-2010; $11.8M -> $29.6M | Startup Capital Floor
 summary: You do not need an outright ban to consolidate an American industry. Fixed compliance costs after 2001 and Dodd-Frank dropped new U.S. bank formation by 97% while megabanks absorbed the market.
 ads: true

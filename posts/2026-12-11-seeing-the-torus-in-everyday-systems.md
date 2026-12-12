@@ -2,7 +2,8 @@
 title: Seeing the Torus Across Everyday Systems
 date: 2026-12-11
 category: loops
-cover: /assets/images/cover-loops.svg
+cover: /assets/images/photo-systems.jpg
+credit: Image: Interior plasma chamber of the Joint European Torus (JET) fusion experiment (Wikimedia Commons)
 stats: 1 | Core Geometry; 3 | Research Verticals; 100% | Primary-Source Data
 summary: Why cosmology, macroeconomics, and regulated supply chains belong in the same notebook—they are all closed-loop circulation systems reacting to bottlenecks.
 ads: true

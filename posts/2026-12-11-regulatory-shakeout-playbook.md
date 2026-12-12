@@ -2,7 +2,8 @@
 title: The Regulatory Shakeout Playbook: Why Small Operators Never Recover
 date: 2026-12-11
 category: cannabis
-cover: /assets/images/cover-cannabis.svg
+cover: /assets/images/photo-cannabis.jpg
+credit: Image: U.S. Capitol West Front, Washington, D.C. (Wikimedia Commons)
 stats: 152 -> 83 | Denver Med Licenses (2022–26); 18M -> 34 | FDA Vape PMTAs Approved; ~1,000 -> <50 | U.S. Breweries (1919–1980)
 summary: From Colorado's collapsing medical licenses and FDA vaping denials to Post-Prohibition breweries, compliance walls consistently wipe out independent pioneers before big capital takes the clean market.
 ads: false
