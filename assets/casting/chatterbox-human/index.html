@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatterbox Full Real-Human Voice Casting</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; padding: 20px 16px 48px;
+    background: #0c0f15; color: #f2f4f8;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 1.35rem; margin: 0 0 6px; }
+  .deck { color: #9aa3b5; font-size: 0.9rem; margin: 0 0 22px; }
+  h2 {
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #60a5fa; margin: 24px 0 10px; padding-bottom: 6px;
+    border-bottom: 1px solid #232836;
+  }
+  .card {
+    background: #131722; border: 1px solid #232836; border-radius: 10px;
+    padding: 14px 14px 12px; margin-bottom: 12px;
+  }
+  .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+  .title { font-weight: 600; font-size: 0.98rem; color: #f2f4f8; }
+  .dur { font-family: ui-monospace, monospace; font-size: 0.76rem; color: #8e97aa; }
+  audio { width: 100%; height: 42px; }
+  .sub { font-family: ui-monospace, monospace; font-size: 0.72rem; color: #6b7280; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Hot Takes, Cold Facts: Chatterbox Full Auditions</h1>
+  <p class="deck">9 real-human public-domain reference seeds (exaggeration 0.55, cfg_weight 0.45) reading the Apollo bootprint Hot Take / Cold Fact.</p>
+  <h2>Female Voices (5)</h2>
+  
+        <div class="card">
+          <div class="meta">
+            <span class="title">Karen Savage (Articulate Female)</span>
+            <span class="dur">15.52s</span>
+          </div>
+          <audio controls preload="metadata" src="05_karen_savage_f.m4a"></audio>
+          <div class="sub">05_karen_savage_f</div>
+        </div>
+
+        <div class="card">
+          <div class="meta">
+            <span class="title">Elizabeth Klett (Warm Poised US Female)</span>
+            <span class="dur">17.08s</span>
+          </div>
+          <audio controls preload="metadata" src="06_elizabeth_klett_us_f.m4a"></audio>
+          <div class="sub">06_elizabeth_klett_us_f</div>
+        </div>
+
+        <div class="card">
+          <div class="meta">
+            <span class="title">Kara Shallenberg (Bright Conversational US Female)</span>
+            <span class="dur">17.32s</span>
+          </div>
+          <audio controls preload="metadata" src="07_kara_shallenberg_us_f.m4a"></audio>
+          <div class="sub">07_kara_shallenberg_us_f</div>
+        </div>
+
+        <div class="card">
+          <div class="meta">
+            <span class="title">Mil Nicholson (Rich British Female)</span>
+            <span class="dur">16.72s</span>
+          </div>
+          <audio controls preload="metadata" src="08_mil_nicholson_uk_f.m4a"></audio>
+          <div class="sub">08_mil_nicholson_uk_f</div>
+        </div>
+
+        <div class="card">
+          <div class="meta">
+            <span class="title">TriciaG (Crisp Modern US Female, 2023)</span>
+            <span class="dur">19.52s</span>
+          </div>
+          <audio controls preload="metadata" src="09_tricia_g_us_f.m4a"></audio>
+          <div class="sub">09_tricia_g_us_f</div>
+        </div>
+  <h2>Male Voices (4)</h2>
+  
+        <div class="card">
+          <div class="meta">
+            <span class="title">Mark F. Smith (Deep US Male, 2026)</span>
+            <span class="dur">16.4s</span>
+          </div>
+          <audio controls preload="metadata" src="01_mark_smith_us_m.m4a"></audio>
+          <div class="sub">01_mark_smith_us_m</div>
+        </div>
+
+        <div class="card">
+          <div class="meta">
+            <span class="title">Bob Neufeld (Authoritative US Baritone)</span>
+            <span class="dur">17.44s</span>
+          </div>
+          <audio controls preload="metadata" src="02_bob_neufeld_us_m.m4a"></audio>
+          <div class="sub">02_bob_neufeld_us_m</div>
+        </div>
+
+        <div class="card">
+          <div class="meta">
+            <span class="title">David Wales (Warm Dry Male, 2022)</span>
+            <span class="dur">18.12s</span>
+          </div>
+          <audio controls preload="metadata" src="03_david_wales_warm_m.m4a"></audio>
+          <div class="sub">03_david_wales_warm_m</div>
+        </div>
+
+        <div class="card">
+          <div class="meta">
+            <span class="title">Andy Minter (Crisp British Male)</span>
+            <span class="dur">17.24s</span>
+          </div>
+          <audio controls preload="metadata" src="04_andy_minter_uk_m.m4a"></audio>
+          <div class="sub">04_andy_minter_uk_m</div>
+        </div>
+</div>
+<script>
+  document.addEventListener('play', function(e) {
+    document.querySelectorAll('audio').forEach(function(a) {
+      if (a !== e.target) a.pause();
+    });
+  }, true);
+</script>
+</body>
+</html>
