@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b101b"/>
+      <stop offset="100%" stop-color="#131c2e"/>
+    </linearGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#1e2a42" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="80" y="68" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="2">FIRST-PRINCIPLES ENGINEERING AUDIT · WTC 1, WTC 2 &amp; WTC 7</text>
+
+  <!-- Left Panel: Twin Towers 1-Story Crush-Down Energy Ratio -->
+  <rect x="80" y="105" width="500" height="465" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <text x="110" y="145" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700">TWIN TOWERS: 1-STORY ENERGY BUDGET</text>
+  <text x="110" y="170" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="13">Kinetic energy of upper block vs. column plastic capacity</text>
+
+  <!-- Bars -->
+  <text x="110" y="232" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="13">1-Story Column Plastic Limit (Bazant 2002)</text>
+  <rect x="110" y="244" width="48" height="34" rx="4" fill="#38bdf8"/>
+  <text x="170" y="267" fill="#bae6fd" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">0.50 GJ</text>
+
+  <text x="110" y="325" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="13">WTC 1 Upper Block Drop (54k t, 3.7 m)</text>
+  <rect x="110" y="337" width="188" height="34" rx="4" fill="#f97316"/>
+  <text x="310" y="360" fill="#fed7aa" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">1.96 GJ (3.9x)</text>
+
+  <text x="110" y="418" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="13">WTC 2 Upper Block Drop (120k t, 3.7 m)</text>
+  <rect x="110" y="430" width="415" height="34" rx="4" fill="#ef4444"/>
+  <text x="122" y="453" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">4.35 GJ (8.7x plastic stopping limit)</text>
+
+  <text x="110" y="518" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="13">Impact KE: 6.2x-11.2x 1964 707 design case</text>
+  <text x="110" y="542" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="13">Steel thermal diffusion (102 min): &lt; 0.38 m</text>
+
+  <!-- Right Panel: WTC 7 Free-Fall & Column 79 Dispute -->
+  <rect x="620" y="105" width="500" height="465" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <text x="650" y="145" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700">WTC 7: UNRESOLVED MODELING GAPS</text>
+  <text x="650" y="170" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="13">NIST NCSTAR 1A (2008) vs. UAF Hulsey (2020)</text>
+
+  <!-- Free-fall curve box -->
+  <rect x="650" y="198" width="440" height="150" rx="6" fill="#0b1220" stroke="#334155" stroke-width="1"/>
+  <text x="670" y="226" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">STAGE 2 FREE FALL: 2.25 s AT 9.81 m/s²</text>
+  <text x="670" y="254" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="13">Drop distance: ~31.6 m (~104 ft / 8 stories)</text>
+  <text x="670" y="280" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="13">NIST 2008 draft denied free fall; final</text>
+  <text x="670" y="302" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="13">report added Stage 2 after outside analysis.</text>
+  <text x="670" y="330" fill="#f87171" font-family="JetBrains Mono, monospace" font-size="13">0 WTC 7 steel beams preserved · FOIA sealed</text>
+
+  <!-- Thermal expansion bar -->
+  <text x="650" y="388" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="13">53-ft East Beam Thermal Expansion (alpha=1.4e-5/C)</text>
+  <rect x="650" y="402" width="320" height="28" rx="4" fill="#38bdf8"/>
+  <text x="662" y="421" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">5.34 in at 600°C (4.45 in at 500°C)</text>
+
+  <line x1="1025" y1="395" x2="1025" y2="475" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <text x="1015" y="458" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="end">NIST 2012 walk-off: 6.25 in</text>
+
+  <text x="650" y="518" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="13">Girder A2001 expansion: ~3.74 in at 500°C</text>
+  <text x="650" y="542" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="13">UAF 2020: web stiffeners + side-plate trap</text>
+
+  <text x="1120" y="625" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="end">TOROIDAL.LIFE · LEAN 4 + PYTHON FIRST-PRINCIPLES AUDIT</text>
+</svg>

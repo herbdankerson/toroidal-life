@@ -1,0 +1,199 @@
+---
+title: "Forget NIST: We Audited 9/11 Engineering Claims From First Principles"
+seo_title: "Forget NIST: 9/11 Engineering Claims Audited"
+date: 2027-01-01
+category: cosmology
+featured: true
+cover: /assets/images/cover-wtc-audit.svg
+og_image: /assets/images/og-wtc-audit.png
+credit: "Diagram: Toroidal.life Engineering Audit (Python + Lean 4 Bounds)"
+stats: "18 | Claims Audited; 6.2x-11.2x | 767 vs. 1964 707 KE; < 0.38 m | Steel Heat Diffusion (102m); 2.25 s / 0 | WTC 7 Free Fall / Saved Steel"
+summary: "We tested every technical claim from Architects & Engineers for 9/11 Truth using raw mechanics, heat conduction, Lean 4 bounds, NIST NCSTAR data, and the 2020 UAF WTC 7 study."
+pdf: /assets/papers/wtc-first-principles-audit.pdf
+lean: /assets/papers/WtcPhysicsVerification.lean
+ads: true
+tags: 9/11 physics audit, wtc 7 free fall, nist ncstar 1a, leroy hulsey uaf wtc 7, bazant collapse mechanics, architects and engineers for 9/11 truth, controlled demolition physics
+---
+
+When we applied a zero-institutional-trust physics audit to the [Apollo Moon landings](/posts/apollo-moon-landing-physics-audit/), the verdict was lopsided: all 20 viral hoax claims collapsed under basic ballistics, optics, and radiation math. Applying the exact same standard to the September 11 collapses of World Trade Center 1, World Trade Center 2, and World Trade Center 7 produces a much sharper split.
+
+We pulled the complete closed-caption transcripts of the two flagship presentations from Architects & Engineers for 9/11 Truth: Richard Gage's full 2-hour [9/11: Blueprint for Truth (2008 studio edition)](https://www.youtube.com/watch?v=b6SimTOd2xE) and the 2h 15m documentary [9/11: Explosive Evidence: Experts Speak Out (2011)](https://www.youtube.com/watch?v=X-V1CiuGMJo). Then we tested every concrete engineering claim against raw physics, machine-checked algebraic bounds ([WtcPhysicsVerification.lean](/assets/papers/WtcPhysicsVerification.lean)), primary [NIST NCSTAR final reports](https://www.nist.gov/el/final-reports-nist-world-trade-center-disaster-investigation), [FEMA 403](https://people.duke.edu/~hpgavin/cee421/fema403_index.html), and independent structural engineering studies.
+
+The result splits cleanly in two. Most of the Twin Towers physics, heat-transfer, impact-energy, and nano-thermite arguments fail first-principles mechanics and independent lab testing. At the same time, several of the forensic, procedural, and Building 7 modeling critiques point to real, documented failures in the official record that remain genuinely unresolved.
+
+## Why zero institutional trust works both ways
+
+Telling skeptical readers to trust a federal agency does not answer a mechanics question. Equally, citing a petition of architects and engineers does not override conservation of energy or Fourier's law of heat conduction.
+
+Every claim below faces three independent checks:
+
+1. Reproducible physics and structural mechanics calculations, backed by exact rational inequalities in [WtcPhysicsVerification.lean](/assets/papers/WtcPhysicsVerification.lean) and our [4-page technical PDF](/assets/papers/wtc-first-principles-audit.pdf).
+2. Direct verification against primary federal reports ([NIST NCSTAR 1](https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar1.pdf), [NCSTAR 1-3](https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar1-3.pdf), [NCSTAR 1-6B](https://www.govinfo.gov/content/pkg/GOVPUB-C13-23e14f0c930d6bccd20bc1a8f3dcf6a6/pdf/GOVPUB-C13-23e14f0c930d6bccd20bc1a8f3dcf6a6.pdf), [NCSTAR 1A](https://www.govinfo.gov/content/pkg/GOVPUB-C13-4d4c17460292ee57ef313f6491fa8d1e/pdf/GOVPUB-C13-4d4c17460292ee57ef313f6491fa8d1e.pdf), [NCSTAR 1-9](https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar1-9.pdf), and [FEMA 403](https://people.duke.edu/~hpgavin/cee421/fema403_index.html)).
+3. Independent university and forensic lab work, including [Bažant, Le, Greening, and Benson (2008)](https://www.researchgate.net/publication/228929194_Collapse_of_world_trade_center_towers_what_did_and_did_not_cause_it), Dr. James Millette's 2012 MVA Scientific Consultants dust microscopy, and [Dr. J. Leroy Hulsey's 2020 University of Alaska Fairbanks WTC 7 report](https://files.wtc7report.org/file/public-download/A-Structural-Reevaluation-of-the-Collapse-of-World-Trade-Center-7-March2020.pdf).
+
+## Part 1: Claims invalidated by first-principles physics and lab testing
+
+### 1. Boeing 707 design impact vs. Boeing 767 kinetic energy
+
+In *Blueprint for Truth*, Richard Gage argues that the Twin Towers were built to survive a Boeing 707 strike with the same kinetic energy as a Boeing 767, claiming the 707 flew faster (500 mph vs. 400 mph). That reverses the actual 1964 structural design envelope.
+
+Lead structural engineers John Skilling and Leslie Robertson checked the towers against a Boeing 707 lost in fog on landing approach at **180 mph** (80.47 m/s) with a weight of 263,000 lb (119.3 metric tons). Kinetic energy scales with the square of velocity ($E_k = \frac{1}{2}mv^2$):
+
+- **1964 Boeing 707 design check (180 mph, 119.3 t):** $0.39\text{ GJ}$
+- **American Airlines Flight 11 (440 to 470 mph, ~124 t):** $2.40\text{ to }2.74\text{ GJ}$ (**6.2x to 7.1x** the design kinetic energy)
+- **United Airlines Flight 175 (540 to 590 mph, ~124 t):** $3.61\text{ to }4.31\text{ GJ}$ (**9.4x to 11.2x** the design kinetic energy)
+
+Both towers survived the initial impacts despite absorbing up to an order of magnitude more kinetic energy than the 1964 landing-approach check assumed. The impacts did not bring the towers down directly; they severed core and perimeter columns and stripped spray-on fireproofing across multiple floors.
+
+![NIST illustration showing vertical aircraft impact locations and structural zones on WTC 1 and WTC 2](/assets/images/wtc/wtc-impact-locations.webp)
+*Public-domain illustration via [NIST / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:World_Trade_Center_9-11_Attacks_Illustration_with_Vertical_Impact_Locations_SV.png): Vertical impact zones on the North Tower (floors 93 to 99) and South Tower (floors 77 to 85).*
+
+### 2. The "100,000-ton steel heat sink" fallacy
+
+Gage compares the WTC steel frame to a metal spoon held over a stove, arguing that an 1,800°F fire would conduct straight into the surrounding 100,000 tons of steel and cool down before weakening any columns.
+
+That fails Fourier's law of heat conduction. The one-dimensional thermal diffusion length in a solid over time $t$ is $L \approx \sqrt{2 \alpha_{\text{th}} t}$. For structural carbon steel ($k \approx 45\text{ W/(m}\cdot\text{K)}$, $\rho \approx 7{,}850\text{ kg/m}^3$, $c_p \approx 500\text{ J/(kg}\cdot\text{K)}$), thermal diffusivity is $\alpha_{\text{th}} \approx 1.15 \times 10^{-5}\text{ m}^2/\text{s}$:
+
+- **After 56 minutes (WTC 2):** $L \approx 0.28\text{ m}$ (**0.91 feet**)
+- **After 102 minutes (WTC 1):** $L \approx 0.37\text{ m}$ (**1.23 feet**)
+
+Heat moves barely one foot along solid structural steel in an hour. A 1,368-foot steel skeleton cannot act as a rapid heat sink for a 60-foot burning office bay.
+
+![NIST NCSTAR 1-1 Figure 2-4 showing typical WTC tower floor plan with 47 core columns and perimeter tube](/assets/images/wtc/wtc-typical-floor-plan.webp)
+*Public-domain diagram via [NIST NCSTAR 1-1 / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NIST_NCSTAR_1-1_-_Fig_2-4_-_Typical_WTC_tower_floor_plan.png): Typical WTC tower floor layout showing the 47 interior core box columns, 240 closely spaced perimeter columns, and 60-foot open office spans.*
+
+### 3. Fire temperatures, steel yield strength, and UL ASTM E119 furnace tests
+
+In *Experts Speak Out*, Robert Podolski asserts that jet fuel burns at around 750°F, far too cool to weaken steel. Standard compartment fire thermodynamics contradicts this. Ventilation-controlled office and Jet A-1 fires routinely reach **800 to 1,000°C (1,472 to 1,832°F)**. Structural carbon steel does not need to melt (~1,500°C) to lose load capacity. Under Eurocode 3 and NIST annealing data ([NCSTAR 1-3](https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar1-3.pdf)), structural steel begins creeping under service loads around 450°C, loses roughly half its yield strength by 550 to 600°C, and drops to 15 to 23% of its cold strength between 600 and 700°C.
+
+Both films cite Underwriters Laboratories' ASTM E119 furnace tests ([NIST NCSTAR 1-6B](https://www.govinfo.gov/content/pkg/GOVPUB-C13-23e14f0c930d6bccd20bc1a8f3dcf6a6/pdf/GOVPUB-C13-23e14f0c930d6bccd20bc1a8f3dcf6a6.pdf)), where WTC floor trusses sagged only 4 to 6 inches at 2,000°F without collapsing. Those four UL specimens carried intact 3/4-inch spray-on fireproofing, not bare steel stripped by a 500 mph airliner impact. Similarly, the claim that NIST's paint-cracking study proved WTC steel never exceeded 250°C (452°F) leaves out NIST's explicit sampling limit in NCSTAR 1-3C: the 21 tested exterior panels made up only ~3% of fire-floor perimeter panels (and less than 1% of core columns), overwhelmingly recovered from cooler exterior areas.
+
+![NIST diagram of the WTC composite open-web steel floor truss system and perimeter connection](/assets/images/wtc/wtc-floor-truss-system.webp)
+*Public-domain diagram via [NIST / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wtc_floor_truss_system.png): Prefabricated WTC composite floor truss assembly connecting the 4-inch lightweight concrete floor slab to the exterior spandrel wall.*
+
+### 4. Twin Towers collapse speed, Newton's 3rd Law, and the energy budget
+
+Vacuum free fall from WTC 1's 417-meter roof takes $t_{\text{ff}} = \sqrt{2h/g} = 9.22\text{ s}$ (9.20 s for WTC 2 at 415 m). While loose exterior debris reached the ground in 10 to 11 seconds, the crush front and seismic signal ran 11 to 14+ seconds, corresponding to an average downward acceleration of **0.43g to 0.70g**, strictly slower than free fall.
+
+Gage and David Chandler argue from Newton's 3rd Law that a 15-story upper block should stall after crushing 15 lower stories. That confuses equal and opposite forces at an interface with energy dissipation capacity. Once WTC 1's upper block (~54,000 metric tons above floor 98) dropped through one story height ($h = 3.7\text{ m}$), it acquired:
+
+$$E_{k,\text{WTC 1}} = mgh \approx 1.96\text{ GJ} \qquad (E_{k,\text{WTC 2}} \approx 4.35\text{ GJ for 120,000 t})$$
+
+Independent continuum-mechanics analysis by [Bažant and Zhou (2002) and Bažant, Le, Greening, and Benson (2008)](https://www.researchgate.net/publication/228929194_Collapse_of_world_trade_center_towers_what_did_and_did_not_cause_it) calculated the maximum plastic buckling energy absorption of one entire undamaged story of WTC columns at **0.47 to 0.50 GJ**. On the very first story impact, the falling kinetic energy exceeded the plastic stopping capacity of the story below by **3.9x (WTC 1) to 8.7x (WTC 2)**, and the energy surplus compounded with every floor swept into the moving mass.
+
+### 5. Concrete pulverization, "50x energy," and lower-floor "squibs"
+
+Gage converts a tower's gravitational potential energy to 110,000 kWh (396 GJ; at 450,000 metric tons with center of mass near 185 m, total gravitational potential energy is ~816 GJ) and asserts that expanding the dust clouds and pulverizing 90,000 tons of concrete required 10x to 50x that energy. Bažant et al. (2008) showed from impact comminution theory that grinding the lightweight concrete floor slabs into 0.01 to 0.1 mm dust consumes **less than 10%** (~40 GJ) of the available gravitational energy.
+
+As each 64 m by 64 m by 3.69 m story compressed in less than 0.1 seconds, conservation of mass forced trapped air out through elevator shafts and perimeter openings at average exit speeds above 200 m/s (~460 mph), with local pressure spikes near Mach 1. That overpressure explains both the localized high-speed dust jets ("squibs") blowing out windows dozens of floors below the crush zone and the loud booms described in firefighter oral histories.
+
+![Post-9/11 NOAA and NIST aerial view of the World Trade Center site with original building outlines overlaid](/assets/images/wtc/wtc-site-after-911.webp)
+*Public-domain aerial map via [NOAA / NIST / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:World_Trade_Center_Site_After_9-11_Attacks_With_Original_Building_Locations.jpg): Post-collapse debris distribution across the World Trade Center plaza with original building footprints overlaid.*
+
+### 6. Molten aluminum color and red-gray "nano-thermite" chips
+
+Former aluminum smelter engineer Gary Warner argues in *Experts Speak Out* that molten aluminum looks silver like mercury, so the bright yellow-orange liquid pouring from WTC 2's 80th-floor corner could not be melted aircraft aluminum. Pure liquid aluminum ($T_m = 660.3^\circ\text{C}$) has a low surface emissivity (~0.12), so it reflects daylight and looks silvery in a clean crucible. However, the Draper point where high-emissivity materials begin to glow visibly is ~525°C. Aluminum oxide slag (emissivity ~0.44), softened plate glass (~0.94), and entrained burning office plastics glow bright orange-yellow at 700 to 900°C. (Critics make one fair point here: NIST proposed mixed aluminum and burning organics without running a bench test to reproduce the continuous orange pour.)
+
+On the red-gray chips in WTC dust characterized as unreacted military nano-thermite by Niels Harrit et al. (2009), independent forensic microscopist Dr. James Millette (MVA Scientific Consultants, 2012) analyzed four WTC dust samples using SEM-EDS, polarized light microscopy, and FTIR spectroscopy. Millette found the red layer matched reference spectra for an epoxy resin binder loaded with iron oxide pigment and kaolin clay (an aluminum silicate), consistent with standard structural steel primer paint (such as Tnemec/LaClede primers) used on the WTC steel rather than elemental nano-aluminum thermite.
+
+### 7. Financial and historical claims that miss the primary record
+
+Two widely repeated non-physics claims in *Blueprint for Truth* also fail primary document checks:
+
+- **Larry Silverstein's 99-year lease:** Gage claims Silverstein's lease carried a terrorism escape clause voiding his obligations while handing him a $4.6B to $7B windfall. In fact, Silverstein's Port Authority lease legally required him to keep paying roughly **$102 million per year in base rent** even while the site was a crater and obligated him to apply the capped ~$4.58 billion insurance settlement toward rebuilding the complex.
+- **"Hijackers still alive":** Gage cites September 2001 BBC articles naming Saudi men who shared names with hijackers. The BBC later published an editorial clarification explaining that the early reports reflected immediate post-attack confusion over common Arabic names and stolen identities.
+
+## Part 2: Claims that hold up as real forensic failures or open engineering disputes
+
+If this were like the Apollo audit, the story would end there. It does not. Several technical and procedural criticisms raised in both documentaries are directly confirmed by NIST's own publications, FEMA's 2002 report, and federal court records.
+
+### 1. NIST explicitly stopped its Twin Towers model at collapse initiation
+
+Gage quotes [NIST NCSTAR 1](https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar1.pdf) verbatim, and his quote is accurate: NIST modeled the aircraft impact, fire spread, and structural weakening only up to **collapse initiation**, explicitly stating that its probable collapse sequence *"does not actually include the structural behavior of the tower after the conditions for collapse initiation were reached."* NIST relied on a brief qualitative energy argument that global collapse was inevitable once initiation occurred. The actual quantitative crush-down differential equations came later from independent university researchers (Bažant et al.), not from NIST's $20 million federal investigation.
+
+### 2. Over 99% of WTC steel was recycled, leaving zero structural steel from WTC 7
+
+This is documented fact. Out of hundreds of thousands of tons of structural steel, NIST ultimately obtained and cataloged 236 pieces from the Twin Towers and **zero identifiable structural steel samples from WTC 7** ([NIST NCSTAR 1-3](https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar1-3.pdf)). Under NFPA 921, physical evidence preservation is foundational to fire and explosion investigation. Recycling WTC 7's steel before a full metallurgical survey forced every subsequent Building 7 investigation, both federal and independent, to rely purely on computer simulations with no physical fracture surfaces to validate them.
+
+### 3. FEMA 403 Appendix C sulfidation was never experimentally closed out
+
+In May 2002, Worcester Polytechnic Institute metallurgists Jonathan Barnett, Ronald Biederman, and Richard Sisson documented in [FEMA 403 Appendix C](https://people.duke.edu/~hpgavin/cee421/fema403_index.html) severe high-temperature corrosion, sulfidation, and intergranular melting ("Swiss cheese" thinning) on a recovered WTC 7 steel beam, calling for detailed follow-up study. NIST did not resolve or include a metallurgical follow-up on that WTC 7 specimen in its 2008 final report. While gypsum drywall ($\text{CaSO}_4$) reacting with steel in hot, oxygen-poor subterranean rubble fires is a plausible non-explosive sulfur pathway, NIST never closed it out experimentally.
+
+### 4. WTC 7's 2.25-second free-fall phase forced a real NIST revision
+
+WTC 7 was a 47-story steel-framed high-rise located across Vesey Street from the North Tower, built over an existing Con Edison electrical substation using massive transfer trusses. It was not struck by an airplane, though debris from WTC 1 ignited uncontrolled fires across multiple lower floors while broken city water mains disabled its lower-floor sprinklers ([NIST WTC 7 FAQs](https://www.nist.gov/world-trade-center-investigation/study-faqs/wtc-7-investigation)).
+
+![NIST site plan of the World Trade Center complex highlighting Building 7 north of Vesey Street](/assets/images/wtc/wtc-site-plan-bldg7.webp)
+*Public-domain map via [NIST / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:WTC_Building_Arrangement_and_Site_Plan_(building_7_highlighted).jpg): Location of 7 World Trade Center relative to WTC 1 and WTC 2.*
+
+![NIST structural diagram of WTC 7 transfer trusses spanning the Con Edison substation](/assets/images/wtc/wtc7-transfer-trusses.webp)
+*Public-domain diagram via [NIST / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wtc7_transfer_trusses.png): WTC 7 lower-floor transfer truss layout carrying upper office columns over the Con Edison substation.*
+
+In its August 2008 draft report, NIST stated that WTC 7 fell 40% slower than free fall. After high school physics teacher David Chandler submitted frame-by-frame roofline tracking during the public comment period ([NIST 2008 Public Comments PDF](https://www.nist.gov/system/files/documents/2017/05/09/combined2008publicComments-2.pdf)), NIST revised its final November 2008 report ([NIST NCSTAR 1A](https://www.govinfo.gov/content/pkg/GOVPUB-C13-4d4c17460292ee57ef313f6491fa8d1e/pdf/GOVPUB-C13-4d4c17460292ee57ef313f6491fa8d1e.pdf), Figure 3-15) to break the north roofline descent into three stages:
+
+- **Stage 1 (0 to 1.75 s):** Acceleration slower than gravity as initial buckling develops.
+- **Stage 2 (1.75 to 4.00 s):** **2.25 seconds at full gravitational acceleration ($g = 9.81\text{ m/s}^2$)** over roughly 32 meters (~105 feet, or 8 stories). Our kinematics check confirms $d_2 = v_1 t_2 + \frac{1}{2}g t_2^2 = 31.57\text{ m}$ (103.6 ft) with an entry speed $v_1 \approx 3.0\text{ m/s}$ from Stage 1.
+- **Stage 3 (4.00 to 5.40 s):** Deceleration as the roofline encounters lower debris.
+
+![NIST NCSTAR 1A Figure 3-15 graph showing WTC 7 Stage 1, Stage 2 free fall, and Stage 3 downward velocity](/assets/images/wtc/wtc7-freefall-fig3-15.webp)
+*Public-domain plot via [NIST NCSTAR 1A / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wtc7-nist1a-fig3-15.jpg): NIST's revised downward velocity curve for WTC 7's north roofline showing the 2.25-second Stage 2 free-fall interval.*
+
+NIST explained Stage 2 by noting that WTC 7's interior core had already collapsed roughly 7 seconds earlier (visible when the east penthouse dropped into the building), leaving the exterior facade as a hollow shell whose perimeter columns buckled simultaneously. However, NIST's finite-element visualization showed heavy kinking and distortion of the upper exterior shell that does not match the rigid, level roofline drop seen on video, and NIST stopped the animation less than two seconds into the global collapse.
+
+![NIST Building and Fire Research Laboratory diagram showing WTC 7 Column 79 buckling](/assets/images/wtc/wtc7-column-79-buckling.webp)
+*Public-domain illustration via [NIST / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NIST_Buckling_of_WTC7_Column_79.jpg): NIST's proposed collapse initiation at Column 79 on the east side of WTC 7.*
+
+![NIST diagram showing east-to-west collapse progression inside WTC 7](/assets/images/wtc/wtc7-collapse-progression.webp)
+*Public-domain diagram via [NIST / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wtc7_collapse_progression.png): NIST's proposed east-to-west progression from Column 79 through core columns 58 to 78 before global facade descent.*
+
+![NIST finite-element visualization showing exterior buckling of WTC 7](/assets/images/wtc/wtc7-exterior-buckling.webp)
+*Public-domain visualization via [NIST / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NIST_7_WTC_Exterior_buckling.jpg): NIST's finite-element exterior buckling model, which critics note displays far greater upper-wall distortion than video footage of the actual collapse.*
+
+### 5. Sealed FOIA computer inputs and the NIST (2008) vs. UAF Hulsey (2020) dispute
+
+Under the National Construction Safety Team (NCST) Act, 15 U.S.C. § 7306(d), the NIST Director invoked a "public safety" FOIA exemption to withhold the raw finite-element input data files for its WTC 7 collapse simulation, a withholding upheld on statutory grounds in federal court ([*AE911Truth v. Raimondo*, D.D.C. 2022](https://law.justia.com/cases/federal/district-courts/district-of-columbia/dcdce/1:2021cv02365/235302/22/)). From a pure scientific-method standpoint, a computer simulation whose input parameters cannot be independently audited or re-run fails reproducibility.
+
+NIST's WTC 7 initiation hypothesis rests on thermal expansion of 53-foot (636-inch) east floor beams pushing Girder A2001 off its bearing seat at Column 79 on Floor 13. NIST originally stated 5.5 inches of westward displacement was required, then revised that threshold to **6.25 inches** in its June 2012 errata. Checking linear thermal expansion ($\Delta L = \alpha L \Delta T$ with $\alpha = 1.4 \times 10^{-5}\text{ }^\circ\text{C}^{-1}$):
+
+- **At $\Delta T = 500^\circ\text{C}$:** $\Delta L = 4.45\text{ inches}$
+- **At $\Delta T = 600^\circ\text{C}$:** $\Delta L = 5.34\text{ inches}$ (still strictly below NIST's 6.25-inch walk-off threshold)
+
+In March 2020, Dr. J. Leroy Hulsey (Professor Emeritus of Structural Engineering, University of Alaska Fairbanks) published a four-year finite-element re-evaluation funded by AE911Truth ([UAF 2020 Final Report PDF](https://files.wtc7report.org/file/public-download/A-Structural-Reevaluation-of-the-Collapse-of-World-Trade-Center-7-March2020.pdf)). Hulsey's team concluded that:
+
+1. NIST omitted partial-height web stiffeners shown on Frankel structural fabrication drawings for Girder A2001.
+2. When Girder A2001 itself heats to ~500°C, its own ~3.74-inch axial expansion traps it behind Column 79's western side plate, preventing walk-off.
+3. Even if Column 79 buckled, single-column initiation could not produce a symmetrical straight-down global collapse without near-simultaneous failure across the core and perimeter.
+
+Critics of Hulsey's study rightly point out that it was advocacy-funded, has not been replicated by a second independent university, and did not model full multi-floor debris impact damage from WTC 1. At the same time, FEMA's own post-collapse aerial photography shows WTC 7's debris was not a perfectly neat footprint: falling debris severely damaged adjacent Fiterman Hall across Barclay Street.
+
+![FEMA 403 Chapter 5 aerial photograph of the World Trade Center 7 debris pile](/assets/images/wtc/wtc7-fema-aerial-debris.webp)
+*Public-domain photo via [FEMA 403 / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:WTC_7_aerial_photo.jpg): Aerial view of WTC 7's collapsed debris pile and surrounding street impact.*
+
+![FEMA 403 Chapter 7 photograph of structural damage to Fiterman Hall from WTC 7 debris](/assets/images/wtc/wtc7-fiterman-hall-damage.webp)
+*Public-domain photo via [FEMA 403 / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fiterman_hall_damage.jpg): Heavy exterior and interior structural damage to Fiterman Hall caused by debris from WTC 7's collapse.*
+
+## Complete scorecard: what fails physics vs. what holds up
+
+| Claim from the presentations | First-principles / primary-record finding | Verdict |
+| --- | --- | --- |
+| 707 design impact had equal KE to 767 | 1964 check was 180 mph (0.39 GJ); 9/11 impacts were 2.40 to 4.31 GJ (6.2x to 11.2x) | **Invalidated** |
+| 100,000-ton steel frame acts as instant heat sink | Fourier diffusion length in steel is 0.28 m (56 min) to 0.37 m (102 min) | **Invalidated** |
+| Jet fuel/office fires burn at ~750°F | Compartment fires reach 800 to 1,000°C; steel loses ~50% yield strength by 550 to 600°C | **Invalidated** |
+| Twin Towers fell at free fall / violated Newton's 3rd Law | Vacuum free fall is 9.22 s; collapse ran 11 to 14 s (0.43g to 0.70g); 1-story KE was 3.9x to 8.7x plastic capacity | **Invalidated** |
+| Dust clouds required 10x to 50x GPE | Concrete comminution takes <10% of GPE; compressed air exits at ~460+ mph | **Invalidated** |
+| Red-gray chips proved nano-thermite | Millette (2012) SEM-EDS/FTIR matched epoxy + iron oxide + kaolin structural primer paint | **Invalidated** |
+| Silverstein lease had terrorism rent escape clause | Lease required ~$102M/yr base rent and rebuilding obligations | **Invalidated** |
+| Molten WTC 2 pour could not be aluminum | Low-emissivity pure Al looks silver, but oxidized slag + glass + organics glow orange above 525°C; NIST never bench-tested it | **Mixed / Unclosed** |
+| High 1,3-diphenylpropane (1,3-DPP) in EPA dust | Real unexplained EPA anomaly; neither polystyrene nor thermite pathway fully proven | **Mixed / Unclosed** |
+| NIST stopped Twin Towers model at initiation | Confirmed verbatim in NCSTAR 1; global crush-down math came from Bažant et al. | **Validated** |
+| Zero WTC 7 steel preserved; >99% recycled | Confirmed: 236 pieces from WTC 1/2, zero structural steel from WTC 7 | **Validated** |
+| FEMA 403 Appendix C sulfidation unresolved | Confirmed: WPI high-temp sulfidation finding never experimentally closed by NIST | **Validated** |
+| WTC 7 fell at full free fall for 2.25 s | Confirmed: NIST revised NCSTAR 1A to add 2.25 s Stage 2 free fall over ~32 m (8 stories) | **Validated** |
+| NIST sealed WTC 7 finite-element inputs under FOIA | Confirmed: withheld under NCST Act 15 U.S.C. § 7306(d) (*AE911Truth v. Raimondo*, 2022) | **Validated** |
+| Column 79 walk-off vs. Girder A2001 trapping | 53-ft beam expands 4.45 to 5.34 in (500 to 600°C) vs. 6.25 in walk-off; active dispute between NIST (2008) and UAF Hulsey (2020) | **Open Dispute** |
+
+## The bottom line
+
+First-principles physics refuses to cooperate with either lazy debunking or sweeping conspiracy claims. For the Twin Towers, the numbers are unambiguous: an aircraft impact delivering 6x to 11x the design kinetic energy, localized steel heating that cannot conduct away faster than a foot per hour, a 4x to 9x first-story crush-down energy surplus, and independent primer-paint microscopy dismantle the core controlled-demolition physics claims.
+
+For WTC 7 and institutional transparency, the official record fails basic scientific reproducibility. Zero structural steel from WTC 7 was preserved, FEMA's Appendix C sulfidation anomaly was never experimentally closed, 2.25 seconds of free fall appeared in the federal report only after outside video tracking forced a revision, and the raw finite-element input files behind NIST's Column 79 simulation remain sealed from independent audit. Until those input files are open to independent structural engineers, WTC 7 remains an unresolved computational dispute rather than a closed experimental proof.
