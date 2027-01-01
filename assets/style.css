@@ -11,6 +11,7 @@
   --rule: #dcdfe6;
   --rule-strong: #111318;
   --cat-cosmology: #2563eb;
+  --cat-hot-takes-cold-facts: #dc2626;
   --cat-macro: #0d9488;
   --cat-loops: #d97706;
   --cat-cannabis: #7c3aed;
@@ -158,6 +159,8 @@ a {
 .nav-primary a.active { border-bottom-color: currentColor; }
 .nav-primary a.c-cosmology:hover,
 .nav-primary a.c-cosmology.active { color: var(--cat-cosmology); }
+.nav-primary a.c-hot-takes-cold-facts:hover,
+.nav-primary a.c-hot-takes-cold-facts.active { color: var(--cat-hot-takes-cold-facts); }
 .nav-primary a.c-macro:hover,
 .nav-primary a.c-macro.active { color: var(--cat-macro); }
 .nav-primary a.c-loops:hover,
@@ -186,6 +189,7 @@ a {
   margin-bottom: 8px;
 }
 .k-cosmology { color: var(--cat-cosmology); }
+.k-hot-takes-cold-facts { color: var(--cat-hot-takes-cold-facts); }
 .k-macro { color: var(--cat-macro); }
 .k-loops { color: var(--cat-loops); }
 .k-cannabis { color: var(--cat-cannabis); }

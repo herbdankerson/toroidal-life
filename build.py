@@ -16,7 +16,7 @@ POSTS_DIR = ROOT / "posts"
 ASSETS_DIR = ROOT / "assets"
 DIST_DIR = ROOT / "dist"
 CONFIG_PATH = ROOT / "site.config.json"
-CSS_VERSION = "v7"
+CSS_VERSION = "v8"
 INDEXNOW_KEY = "7f1e23f19c00ede5959030777ef4227b"
 
 
@@ -325,6 +325,7 @@ def page_shell(
     <div class="container footer-inner">
       <div>&copy; {year} {html.escape(cfg['author'])} &middot; TOROIDAL.LIFE</div>
       <div>
+        <a href="/hot-takes-cold-facts/">Hot Takes, Cold Facts</a> &middot;
         <a href="/cosmology/">Cosmology</a> &middot;
         <a href="/macro/">Macro &amp; Data</a> &middot;
         <a href="/loops/">Systems</a> &middot;
@@ -795,7 +796,7 @@ def build() -> None:
         <p class="article-standfirst">An independent science, cosmology, and primary-data journal maintained by {html.escape(cfg['author'])}.</p>
       </header>
       <div class="article-body" style="max-width:700px;">
-        <p>Toroidal.life publishes research notes and primary-data audits across three core areas: <a href="/cosmology/">toroidal cosmology and first-principles physics</a>, <a href="/macro/">U.S. macroeconomic structure</a>, and <a href="/loops/">closed-loop physical and institutional systems</a>.</p>
+        <p>Toroidal.life publishes research notes and primary-data audits across four core areas: <a href="/hot-takes-cold-facts/">Hot Takes, Cold Facts</a> (viral claims tested from zero institutional trust), <a href="/cosmology/">toroidal cosmology and first-principles physics</a>, <a href="/macro/">U.S. macroeconomic structure</a>, and <a href="/loops/">closed-loop physical and institutional systems</a>.</p>
         <p>Every physics and primary-data article pairs readable prose with reproducible code, downloadable technical PDFs, and machine-checked Lean 4 proofs where formal bounds apply.</p>
         <p>A separate, standalone corner (<a href="/cannabis/">Cannabis Notes</a>) tracks federal hemp legislation, DEA licensing shifts, and state cannabis market consolidation, drawing on 15 years inside the industry.</p>
       </div>
@@ -919,7 +920,7 @@ def build() -> None:
         if p["lean"]:
             llms_lines.append(f"  - Formal Proof (Lean 4.37.1): {base_url}{p['lean']}")
         if p["read_aloud"]:
-            llms_lines.append(f"  - Article Narration (Kore): {base_url}{p['read_aloud']}")
+            llms_lines.append(f"  - Article Narration: {base_url}{p['read_aloud']}")
         if p["audio"]:
             llms_lines.append(f"  - Audio Deep Dive: {base_url}{p['audio']}")
     llms_lines += [

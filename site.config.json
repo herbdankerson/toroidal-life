@@ -7,6 +7,13 @@
   "contact_email": "george@toroidal.life",
   "categories": [
     {
+      "slug": "hot-takes-cold-facts",
+      "name": "Hot Takes, Cold Facts",
+      "description": "Viral claims, controversies, and institutional narratives audited from zero trust using raw physics, open-source simulations, and Lean 4 proofs.",
+      "isolated": false,
+      "ads_allowed": true
+    },
+    {
       "slug": "cosmology",
       "name": "Cosmology",
       "description": "Toroidal geometry, closed-loop stability, number theory, and plain-English physics research notes.",

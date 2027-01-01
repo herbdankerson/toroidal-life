@@ -2,7 +2,7 @@
 title: "Forget NASA: We Tested 20 Moon Landing Hoax Claims With Raw Physics"
 seo_title: "Forget NASA: 20 Moon Landing Claims Tested"
 date: 2026-12-31
-category: cosmology
+category: hot-takes-cold-facts
 featured: true
 cover: /assets/images/cover-apollo-audit.svg
 og_image: /assets/images/og-apollo-audit.png
@@ -357,4 +357,4 @@ Two independent boundary tests rule out terrestrial studio fakery and verify phy
 
 ## More from Toroidal.life
 
-This audit is part of our [Cosmology and first-principles physics](/cosmology/) lane. If you want to see how the same primary-data and closed-loop modeling approach applies to broader physics and institutional systems, read [Why Closed Loops Rule the Universe](/posts/why-closed-loops-rule-the-universe/), explore [Seeing the Torus Across Everyday Systems](/posts/seeing-the-torus-in-everyday-systems/), browse [Systems research](/loops/), or check our [About page](/about/) and plain-text [llms.txt research index](/llms.txt).
+This audit is part of our [Hot Takes, Cold Facts](/hot-takes-cold-facts/) section. If you want to see how the same primary-data and closed-loop modeling approach applies to broader physics and institutional systems, read [Why Closed Loops Rule the Universe](/posts/why-closed-loops-rule-the-universe/), explore [Seeing the Torus Across Everyday Systems](/posts/seeing-the-torus-in-everyday-systems/), browse [Cosmology](/cosmology/) or [Systems research](/loops/), or check our [About page](/about/) and plain-text [llms.txt research index](/llms.txt).

@@ -2,7 +2,7 @@
 title: "Forget NIST: We Audited 9/11 Engineering Claims From First Principles"
 seo_title: "Forget NIST: 9/11 Engineering Claims Audited"
 date: 2027-01-01
-category: cosmology
+category: hot-takes-cold-facts
 featured: false
 cover: /assets/images/cover-wtc-audit.svg
 og_image: /assets/images/og-wtc-audit.png
