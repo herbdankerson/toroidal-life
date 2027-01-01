@@ -12,7 +12,7 @@ summary: "We audited 20 viral Moon landing hoax claims with zero NASA trust usin
 audio: /assets/audio/why-moon-landing-hoaxes-fail-physics.m4a
 audio_title: "Why Moon Landing Hoaxes Fail Physics (63-Min NotebookLM Deep Dive)"
 read_aloud: /assets/audio/apollo-moon-landing-article-narration-kokoro.m4a
-read_aloud_title: "Listen to the Full Apollo Audit (44-Min Read-Aloud)"
+read_aloud_title: "Listen to the Full Apollo Audit (39-Min Read-Aloud)"
 pdf: /assets/papers/apollo-first-principles-audit.pdf
 lean: /assets/papers/ApolloPhysicsVerification.lean
 ads: true
