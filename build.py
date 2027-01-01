@@ -377,6 +377,9 @@ def load_posts(cfg: dict) -> list[dict]:
                 "audio_title": str(meta.get("audio_title", "Audio Deep Dive")),
                 "read_aloud": str(meta.get("read_aloud", "")),
                 "read_aloud_title": str(meta.get("read_aloud_title", "Listen to This Article")),
+                "youtube_id": str(meta.get("youtube_id", "")),
+                "video_title": str(meta.get("video_title", "")),
+                "video_duration": str(meta.get("video_duration", "")),
                 "pdf": str(meta.get("pdf", "")),
                 "lean": str(meta.get("lean", "")),
                 "words": words,
@@ -634,6 +637,20 @@ def build() -> None:
             ],
         }
         schemas: list[object] = [article_ld, breadcrumb_ld]
+        if p["youtube_id"]:
+            vid_ld: dict[str, object] = {
+                "@context": "https://schema.org",
+                "@type": "VideoObject",
+                "name": p["video_title"] or p["title"],
+                "description": p["summary"],
+                "thumbnailUrl": f"https://img.youtube.com/vi/{p['youtube_id']}/maxresdefault.jpg",
+                "uploadDate": p["date"],
+                "embedUrl": f"https://www.youtube.com/embed/{p['youtube_id']}",
+                "contentUrl": f"https://www.youtube.com/watch?v={p['youtube_id']}",
+            }
+            if p["video_duration"]:
+                vid_ld["duration"] = p["video_duration"]
+            schemas.append(vid_ld)
         if p["faqs"]:
             schemas.append(
                 {
@@ -730,6 +747,17 @@ def build() -> None:
         bottom_share_html = build_share_bar("share-bar-bottom", "Share this dispatch")
 
         audio_blocks = []
+        if p["youtube_id"]:
+            yt_title = html.escape(p["video_title"] or p["title"], quote=True)
+            audio_blocks.append(f"""<div class="audio-card">
+              <div class="audio-card-head">
+                <span class="audio-badge">Watch Video</span>
+                <span class="audio-title">{yt_title}</span>
+              </div>
+              <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:4px;background:#0e1118;">
+                <iframe src="https://www.youtube.com/embed/{html.escape(p['youtube_id'], quote=True)}" title="{yt_title}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+            </div>""")
         if p["read_aloud"]:
             audio_blocks.append(f"""<div class="audio-card">
               <div class="audio-card-head">
