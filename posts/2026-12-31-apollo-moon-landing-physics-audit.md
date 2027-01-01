@@ -11,6 +11,8 @@ stats: "20 | Viral Claims Audited; 105.0x | Moon vs. Earth Dust Range; 0.18-1.14
 summary: "We audited 20 viral Moon landing hoax claims with zero NASA trust using vacuum dust math, radiation integrals, Lean 4 proofs, and non-U.S. lunar orbiters."
 audio: /assets/audio/why-moon-landing-hoaxes-fail-physics.m4a
 audio_title: "Why Moon Landing Hoaxes Fail Physics (63-Min NotebookLM Deep Dive)"
+read_aloud: /assets/audio/apollo-moon-landing-article-narration-kokoro.m4a
+read_aloud_title: "Listen to the Full Apollo Audit (44-Min Read-Aloud)"
 pdf: /assets/papers/apollo-first-principles-audit.pdf
 lean: /assets/papers/ApolloPhysicsVerification.lean
 ads: true
