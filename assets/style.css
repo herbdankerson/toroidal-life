@@ -758,3 +758,43 @@ a {
   border-color: #10b981;
   color: #10b981;
 }
+
+/* Hot Take / Cold Fact(s) Layered Cards */
+.htcf-card {
+  margin: 16px 0 22px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg-subtle);
+}
+.htcf-row {
+  padding: 13px 18px;
+}
+.htcf-row p {
+  margin: 4px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.htcf-hot {
+  border-left: 4px solid var(--cat-hot-takes-cold-facts);
+}
+.htcf-cold {
+  border-left: 4px solid var(--cat-cosmology);
+  border-top: 1px solid var(--rule);
+}
+.htcf-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.htcf-hot .htcf-label {
+  color: var(--cat-hot-takes-cold-facts);
+}
+.htcf-cold .htcf-label {
+  color: var(--cat-cosmology);
+}

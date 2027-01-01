@@ -55,6 +55,11 @@ We used a stricter standard. Every claim below is tested against three checks:
 
 ### 1. Vacuum dust ballistics vs. slow-motion Earth footage
 
+:::take
+Hot Take: Apollo walking and rover clips were filmed on Earth at 1g and slowed down by half, or rigged with hidden wires.
+Cold Facts: Slowing down Earth footage stretches time, not air drag. In lunar vacuum, a 70-micrometer dust grain launched at 3.5 m/s flies 7.562 meters in a clean parabola; in Earth air, drag kills it at 7.2 centimeters (a 105.0x gap) and suspends a billowing cloud.
+:::
+
 One of the oldest claims says Apollo rover and walking clips were filmed on Earth at 1g and slowed down by half, or assisted by hidden wires. You cannot fake lunar dust with slow motion on Earth because air drag changes the shape of a dust arc, not just its playback speed.
 
 Take a typical 70-micrometer lunar regolith grain (density 3,000 kg/m^3) kicked up at 3.5 m/s at a 45-degree angle. In a lunar vacuum (gravity 1.62 m/s^2, zero air drag), the grain follows a clean parabola:
@@ -77,6 +82,11 @@ That is a **105.0x difference in horizontal distance**. On Earth, fine dust kick
 
 ### 2. Van Allen radiation belts: path integral vs. peak flux
 
+:::take
+Hot Take: The Van Allen belts are a lethal wall of radiation that would have killed the astronauts and ruined their camera film.
+Cold Facts: Apollo flew an inclined path past the densest inner proton core at roughly 10 km/s, spending under an hour in the main flux region. Measured crew skin doses ran 0.18 to 1.14 rad, more than 390x below the acute lethal dose (~450 rad).
+:::
+
 A viral claim insists the Van Allen belts are a lethal wall of radiation that would have killed the crew and ruined their film. This confuses instantaneous peak flux inside the inner belt with the total integrated dose absorbed along an inclined, high-speed trajectory.
 
 Apollo trajectories intentionally climbed north or south of the densest inner proton core and crossed the belts at roughly 10 km/s, spending less than an hour in the main flux region. Total dose is the time integral of flux attenuated by the aluminum hull and equipment bays. According to [NASA's Space Faring: The Radiation Challenge](https://www.nasa.gov/wp-content/uploads/2017/04/radiationchallenge.pdf), the measured skin doses for Apollo crews were:
@@ -97,6 +107,11 @@ Even the highest mission dose (Apollo 14 at 1.14 rad) sat more than 390 times be
 
 ### 3. Why no stars appear in daylight lunar photos
 
+:::take
+Hot Take: The lunar sky is pitch black with zero stars, which proves the landings were shot inside a dark soundstage.
+Cold Facts: Apollo landed in bright lunar morning sunlight and shot at daylight exposures (1/250 s at f/11). At those settings, Sirius sits 6.08 stops dimmer than sunlit lunar dirt and magnitude +2 stars sit 10.68 stops dimmer, well below 1969 film's 5 to 6 stop dynamic range.
+:::
+
 Every Apollo surface landing took place during the lunar morning, with the Sun shining directly on gray regolith and white spacesuits with zero atmospheric haze to soften it. Astronauts shot their Hasselblad 70mm cameras at daylight exposures (typically 1/250 s at f/11 on ISO 160 film).
 
 Running the optical radiometry for a 60 mm f/11 lens (assuming a 25-micrometer point-spread spot on film) gives the exact irradiance gap:
@@ -108,13 +123,27 @@ Running the optical radiometry for a 60 mm f/11 lens (assuming a 25-micrometer p
 Color reversal film from 1969 had roughly 5 to 6 stops of usable dynamic range. Any exposure fast enough to keep the ground and suits from blowing out into solid white drops stars below the film's recording floor. You can verify this tonight: step under a bright stadium floodlight, expose your phone camera for a friend in a white jacket, and try to capture stars in the dark sky behind them.
 
 ![Apollo 16 Far-Ultraviolet Camera photograph of Earth and background stars from the lunar surface (AS16-123-19657)](/assets/images/apollo/nasa-as16-uv-stars.webp)
-*When Apollo 16 Commander John Young used a tripod-mounted Far-Ultraviolet Camera/Spectrograph with long exposures from the lunar surface, Earth's auroral bands and background stars registered clearly—proving the missing stars in handheld daylight shots are pure exposure physics. Photo: NASA / John W. Young ([AS16-123-19657 on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Far-ultraviolet_photo_of_Earth_by_Apollo_16_(AS16-123-19657).jpg), Public Domain).*
+*When Apollo 16 Commander John Young used a tripod-mounted Far-Ultraviolet Camera/Spectrograph with long exposures from the lunar surface, Earth's auroral bands and background stars registered clearly, proving the missing stars in handheld daylight shots are pure exposure physics. Photo: NASA / John W. Young ([AS16-123-19657 on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Far-ultraviolet_photo_of_Earth_by_Apollo_16_(AS16-123-19657).jpg), Public Domain).*
 
 ### 4. Diverging shadows from a single light source
+
+:::take
+Hot Take: Shadows on the Moon angle in different directions, proving NASA used multiple studio spotlights.
+Cold Fact: Parallel 3D sunlight hitting uneven 3D slopes does not stay parallel in a 2D photograph. At a 14-degree Sun angle, a 15-degree cross-slope produces more than 7.6 degrees of apparent shadow divergence.
+:::
 
 Critics point to photographs where shadows of astronauts and rocks angle in different directions and argue that studio spotlights caused the spread. Parallel 3D rays cast onto uneven 3D terrain do not stay parallel in a 2D photograph.
 
 With a low morning Sun at 14 degrees elevation, a 15-degree cross-slope in the lunar ground produces more than **7.6 degrees of apparent 2D shadow divergence** from a single distant light source. You can reproduce the exact same effect outdoors on any sunny morning by standing next to a hill or curb.
+
+### 5. The waving flag in a vacuum
+
+:::take
+Hot Take: The American flag waves in the breeze, which is impossible on an airless Moon.
+Cold Facts: A horizontal telescoping aluminum crossbar held the nylon cloth out flat, and the flag only moved while astronauts twisted the pole into the dirt. With zero air drag to damp the vibration, it swung like a pendulum and then stayed completely motionless across still frames.
+:::
+
+Because there is no atmosphere on the Moon, a conventional flag would hang limp against its pole. NASA stitched a horizontal telescoping aluminum rod through the top hem to hold the nylon cloth upright. When astronauts twisted the flagpole into the dense lunar regolith, angular momentum sent ripples through the fabric; in vacuum, without air resistance to damp the motion, those ripples oscillated like a pendulum until internal fabric friction stopped them. Once untouched, the flag sat frozen in identical folds across successive frames.
 
 :::gallery
 ![Apollo 11 Neil Armstrong working at Lunar Module Eagle on sloped terrain showing perspective shadow angles (AS11-40-5886)](/assets/images/apollo/nasa-as11-shadows.webp)
@@ -128,7 +157,12 @@ With a low morning Sun at 14 degrees elevation, a 15-degree cross-slope in the l
 
 ![Lander and suit engineering specs panel covering missing blast crater, smooth boot soles, thin hatch structure, tinfoil MLI, and suit pressure integrity](/assets/images/apollo/lander-suit-panel.webp)
 
-### Touchdown nozzle pressure and compacted sub-regolith
+### 6. Touchdown nozzle pressure and compacted sub-regolith
+
+:::take
+Hot Take: A 10,000-pound rocket engine hovering inches above loose lunar dust should have blasted a deep crater under the Lunar Module.
+Cold Facts: By final hover and touchdown, the descent engine throttled down to roughly 3,000 lbf across a 1.37-meter bell, producing only 9.05 kPa (1.31 psi) of exit pressure. In vacuum, the plume expanded sideways, scouring away loose surface dust without digging into the compacted sub-regolith.
+:::
 
 The Lunar Module Descent Engine (LMDE) could produce 10,125 pounds of thrust at full power, yet the regolith beneath the lander shows no deep crater. By final hover and touchdown, the engine throttled down to roughly 3,000 lbf (13,345 N) to balance the lander's lunar weight.
 
@@ -142,48 +176,149 @@ Spread across the 1.37-meter exit nozzle, the average exit pressure is only **9.
 *Buzz Aldrin's ribbed bootprint (`AS11-40-5877`): made by slip-on silicone-rubber ILC Lunar Overshoes worn over the smooth inner A7L pressure boots, pressing sharp, unweathered regolith grains together with zero moisture needed. Photo: NASA JSC ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Buzz_Aldrin%27s_bootprint_on_the_Moon,_AS11-40-5877.jpg), Public Domain).*
 :::
 
-### Armstrong's smooth Smithsonian boot vs. the ribbed Moon footprints
+### 7. Armstrong's smooth Smithsonian boot vs. the ribbed Moon footprints
+
+:::take
+Hot Take: Neil Armstrong's boot in the Smithsonian has a smooth sole, so it could not have made the ribbed footprints on the Moon.
+Cold Fact: The Smithsonian displays the inner A7L pressure boot. On the Moon, astronauts slipped heavy ribbed silicone-rubber ILC Lunar Overshoes over those boots and left the overshoes behind on the surface to save ascent weight.
+:::
 
 A viral photo compares Neil Armstrong's ribbed footprint on the Moon with the smooth-soled spacesuit boot displayed at the Smithsonian National Air and Space Museum. Both are real, and there is no contradiction.
 
 The smooth boot on display is the inner A7L pressure boot. Before stepping onto the lunar surface, astronauts slipped heavy, blue-gray silicone-rubber **ILC Lunar Overshoes** with deep horizontal tread ribs right over their inner pressure boots. Those overshoes were left behind on the lunar surface to save weight for the ascent back to orbit.
 
-### The "floppy" thin Lunar Module hatch and sacrificial bumper skin
+### 8. The "floppy" thin Lunar Module hatch and sacrificial bumper skin
+
+:::take
+Hot Take: The Lunar Module hatch looks paper-thin and floppy, like cardboard taped together on a movie set.
+Cold Facts: Because the lander never flew through Earth's atmosphere, Grumman milled its outer sacrificial micrometeoroid bumper skin to 0.004 to 0.008 inches thick. Behind it sat the rigid pressure hull and an inward-opening plug door that 5 psi of cabin air pushed tighter against its silicone gasket.
+:::
 
 Several high-engagement clips mock video of astronauts closing the Lunar Module hatch, pointing out how thin and flexible the outer panels look. As documented in the [Grumman / NASA Lunar Module structural specifications (LM04)](https://apollojournals.org/alsj/LM04_Lunar_Module_ppLV1-17.pdf) and the [Aircraft Engine Historical Society Lunar Module hatch seal archive](https://www.enginehistory.org/Rockets/RPE09.40/RPE09.40.shtml), the Lunar Module was the first crewed spacecraft engineered to operate exclusively in vacuum.
 
 Because it never flew through Earth's atmosphere, engineers chemically milled the outer micrometeoroid skin down to 0.004 to 0.008 inches thick. That outer skin was not the pressure hull; its job was to act as a Whipple-style sacrificial bumper that shattered high-speed micrometeoroids before they could reach the rigid pressure hull behind it. The hatch itself was an inward-opening aircraft plug door: once the crew closed it and repressurized the cabin to roughly 5 psi, internal air pressure forced the door harder against its silicone gasket, sealing it tight.
 
-### Bursting rubber seals and "tinfoil" walls
+### 9. Bursting rubber suit seals
 
-- **Bursting rubber suit seals:** Critics argue that rubber bladders should inflate like a balloon and pop in a hard vacuum. A7L spacesuits did not use unrestrained rubber. They operated at only 3.7 psi of pure oxygen inside a braided nylon and Dacron restraint layer engineered to hold the suit's shape against pressure.
-- **"Tinfoil" lander walls:** The gold foil wrapped around the descent stage was multi-layer insulation (MLI) made of crinkled Kapton and aluminized Mylar. In vacuum, heat moves mainly by radiation, not air currents. Crinkling the layers minimized point-to-point conductive contact while reflecting solar heat.
+:::take
+Hot Take: A pressurized spacesuit in a hard vacuum should inflate like a balloon and pop at the rubber seals.
+Cold Fact: A7L spacesuits did not use unrestrained rubber; they operated at just 3.7 psi of pure oxygen inside a braided nylon and Dacron restraint layer engineered to hold the suit's shape against pressure.
+:::
+
+Critics argue that rubber bladders should inflate like a balloon and pop in a hard vacuum. A7L spacesuits did not use unrestrained rubber. They operated at only 3.7 psi of pure oxygen inside a braided nylon and Dacron restraint layer engineered to hold the suit's shape against pressure.
+
+### 10. "Tinfoil" lander walls
+
+:::take
+Hot Take: The Lunar Module is wrapped in cheap crinkled gold tinfoil and tape.
+Cold Fact: That gold wrap is multi-layer insulation (MLI) made of crinkled Kapton and aluminized Mylar. In vacuum, heat moves mainly by radiation, and crinkling the layers minimizes conductive contact while reflecting solar heat.
+:::
+
+The gold foil wrapped around the descent stage was multi-layer insulation (MLI) made of crinkled Kapton and aluminized Mylar. In vacuum, heat moves mainly by radiation, not air currents. Crinkling the layers minimized point-to-point conductive contact while reflecting solar heat.
 
 ## Photography and optics myths
 
 ![Photography and optics evidence panel covering Apollo 17 liftoff camera tracking, first step MESA camera, crosshair bleed, the C rock, and film heat resistance](/assets/images/apollo/photography-optics-panel.webp)
 
-- **The Apollo 17 liftoff camera pan:** The lunar rover carried a Ground-Commanded Television Assembly controlled by Ed Fendell in Houston. Because the liftoff countdown was known to the second, Fendell sent the tilt-up command roughly 1.3 seconds early to cancel out the one-way radio light delay. Apollo 15 and 16 attempts partially missed the frame; Apollo 17 nailed the timing on the third try.
-- **Who filmed Armstrong stepping off the ladder?** No camera operator was standing on the Moon. Armstrong pulled a D-ring lanyard that dropped the Modularized Equipment Stowage Assembly (MESA) tray from the side of the descent stage, swinging a pre-aimed black-and-white TV camera into position.
-- **Crosshairs behind objects:** The black Réseau fiducial crosses etched onto the camera's glass plate sometimes disappear behind bright white suit edges or rover antennas. This is silver-halide emulsion halation: bright white highlights overexpose and bleed laterally across the thin black line, especially on lower-resolution prints.
-- **The "C" rock:** A famous Apollo 16 image appears to show a letter "C" stamped on a lunar rock, supposedly a movie prop label. Inspecting the [Lunar and Planetary Institute original flight film scan (AS16-107-17446)](https://www.lpi.usra.edu/resources/apollo/frame/?AS16-107-17446) shows clean rock with zero markings. A tiny hair or fiber landed on a later copy negative during photo lab duplication.
-- **Film melting at 250 degrees Fahrenheit:** Lunar surface temperatures reach 250 degrees Fahrenheit only at lunar noon. Apollo landed during lunar morning when the Sun was low, and vacuum prevents convective heat transfer. Reflective camera housings and thermal blankets kept the 70mm film stock well inside its safe operating range.
+### 11. The Apollo 17 liftoff camera pan
+
+:::take
+Hot Take: Someone had to be left behind on the Moon to tilt the camera up and follow Apollo 17's liftoff.
+Cold Fact: Flight controller Ed Fendell panned the rover's Ground-Commanded TV camera from Houston, sending the tilt-up command 1.3 seconds early to cancel radio light delay. Apollo 15 and 16 attempts partially missed; Apollo 17 nailed the timing on the third try.
+:::
+
+The lunar rover carried a Ground-Commanded Television Assembly controlled by Ed Fendell in Houston. Because the liftoff countdown was known to the second, Fendell sent the tilt-up command roughly 1.3 seconds early to cancel out the one-way radio light delay. Apollo 15 and 16 attempts partially missed the frame; Apollo 17 nailed the timing on the third try.
+
+### 12. Who filmed Armstrong stepping off the ladder?
+
+:::take
+Hot Take: If Neil Armstrong was the first person on the Moon, who was standing outside holding the camera?
+Cold Fact: Nobody. Armstrong pulled a D-ring lanyard that dropped the exterior MESA equipment tray from the side of the descent stage, swinging a pre-aimed black-and-white TV camera into position.
+:::
+
+No camera operator was standing on the Moon. Armstrong pulled a D-ring lanyard that dropped the Modularized Equipment Stowage Assembly (MESA) tray from the side of the descent stage, swinging a pre-aimed black-and-white TV camera into position.
+
+### 13. Crosshairs behind objects
+
+:::take
+Hot Take: Camera crosshairs disappear behind white spacesuits and rover antennas, proving the photos were pasted together.
+Cold Fact: That is silver-halide emulsion halation. Bright white highlights overexpose and bleed laterally across the thin black Réseau lines etched onto the camera's glass plate, especially on lower-resolution prints.
+:::
+
+The black Réseau fiducial crosses etched onto the camera's glass plate sometimes disappear behind bright white suit edges or rover antennas. This is silver-halide emulsion halation: bright white highlights overexpose and bleed laterally across the thin black line, especially on lower-resolution prints.
+
+### 14. The "C" rock
+
+:::take
+Hot Take: An Apollo 16 Moon rock has a studio prop letter "C" stamped right on its face.
+Cold Fact: The original flight film scan (AS16-107-17446) shows clean rock with zero markings. A tiny hair or fiber landed on a later copy negative during photo lab duplication.
+:::
+
+A famous Apollo 16 image appears to show a letter "C" stamped on a lunar rock, supposedly a movie prop label. Inspecting the [Lunar and Planetary Institute original flight film scan (AS16-107-17446)](https://www.lpi.usra.edu/resources/apollo/frame/?AS16-107-17446) shows clean rock with zero markings. A tiny hair or fiber landed on a later copy negative during photo lab duplication.
+
+### 15. Film melting at 250 degrees Fahrenheit
+
+:::take
+Hot Take: The Moon hits 250 degrees Fahrenheit in sunlight, which would have melted the astronauts' camera film.
+Cold Facts: Lunar surface temperatures reach 250 F only at lunar noon, while Apollo landed in lunar morning with a low Sun. Without air convection in vacuum, reflective camera housings and thermal blankets kept the 70mm film stock well inside its safe operating range.
+:::
+
+Lunar surface temperatures reach 250 degrees Fahrenheit only at lunar noon. Apollo landed during lunar morning when the Sun was low, and vacuum prevents convective heat transfer. Reflective camera housings and thermal blankets kept the 70mm film stock well inside its safe operating range.
 
 ![Original uncropped Apollo 11 Hasselblad photograph of Buzz Aldrin showing Neil Armstrong and Lunar Module Eagle reflected in the gold visor (AS11-40-5903)](/assets/images/apollo/nasa-as11-visor.webp)
-*Original uncropped 70mm Hasselblad exposure (`AS11-40-5903`) showing crisp Réseau crosshairs, Lunar Module Eagle, and Neil Armstrong reflected in Buzz Aldrin's gold visor—with a single hard shadow source and zero studio light rigs. Photo: NASA / Neil Armstrong ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AS11-40-5903_-_Buzz_Aldrin_by_Neil_Armstrong_(full_frame).jpg), Public Domain).*
+*Original uncropped 70mm Hasselblad exposure (`AS11-40-5903`) showing crisp Réseau crosshairs, Lunar Module Eagle, and Neil Armstrong reflected in Buzz Aldrin's gold visor, with a single hard shadow source and zero studio light rigs. Photo: NASA / Neil Armstrong ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AS11-40-5903_-_Buzz_Aldrin_by_Neil_Armstrong_(full_frame).jpg), Public Domain).*
 
 ## Media, history, and technology claims
 
 ![Media, history, and technology panel covering lost telemetry tapes, Nixon landline call, lander power systems, 1972 program cancellation, and Apollo computer power](/assets/images/apollo/media-history-tech-panel.webp)
 
-- **"Lost technology" and erased tapes:** NASA did not lose the blueprint to reach the Moon, nor did it erase the mission archive. What got overwritten during a 1980s tape shortage were the backup 1-inch magnetic telemetry tapes carrying raw Apollo 11 slow-scan TV (SSTV) data, while broadcast recordings, 70mm film, and 16mm data film survived intact. We cannot simply build another Saturn V because the specialized factory tooling and supplier lines were scrapped after 1972.
-- **Nixon's "landline" phone call:** The Oval Office desk handset did not dial the Moon directly. The White House telephone line patched into Mission Control in Houston, where audio engineers routed the signal onto NASA's Unified S-band radio link and beamed it to the Lunar Module through 210-foot deep-space parabolic dishes at Goldstone and Parkes.
-- **"Car-battery AC" and the Dutch petrified-wood rock:** The Lunar Module did not run a compressor air conditioner off car batteries. It used high-density silver-zinc batteries for power and cooled the cabin with a **water sublimator**, which exposed water to the vacuum of space through a porous metal plate so it froze and sublimated directly into vapor, dumping waste heat overboard. Separately, the petrified-wood rock discovered at the Rijksmuseum in 2009 was a private ambassadorial gift handed to former Dutch Prime Minister Willem Drees in 1969, mislabeled by his family after his death; it was never part of NASA's verified lunar sample distribution.
-- **Why we stopped going after 1972:** Funding ended the program, not physics. NASA's share of the U.S. federal budget peaked near 4.4 percent in 1966 during the Cold War space race and fell below 1 percent by 1974. Congress canceled Apollo 18, 19, and 20 before Apollo 17 even launched.
-- **"Less computing power than an iPhone":** Comparing the Apollo Guidance Computer (AGC) to a smartphone confuses deterministic real-time control with modern multimedia overhead. Integrating orbital state vectors and firing thrusters takes kilobytes of priority-scheduled code, not gigabytes of touchscreens, video codecs, and web browsers.
+### 16. "Lost technology" and erased tapes
+
+:::take
+Hot Take: NASA admits it "lost the technology" to go back to the Moon and conveniently erased the Apollo 11 tapes.
+Cold Facts: Nobody lost the physics or erased the main mission archive. Backup 1-inch magnetic tapes carrying raw Apollo 11 slow-scan TV telemetry were reused during a 1980s tape shortage while broadcast video and 70mm film survived, and specialized Saturn V factory tooling was scrapped after 1972.
+:::
+
+NASA did not lose the blueprint to reach the Moon, nor did it erase the mission archive. What got overwritten during a 1980s tape shortage were the backup 1-inch magnetic telemetry tapes carrying raw Apollo 11 slow-scan TV (SSTV) data, while broadcast recordings, 70mm film, and 16mm data film survived intact. We cannot simply build another Saturn V because the specialized factory tooling and supplier lines were scrapped after 1972.
+
+### 17. Nixon's "landline" phone call
+
+:::take
+Hot Take: President Nixon called the Moon on a regular desk landline phone in 1969 before cell phones even existed.
+Cold Fact: The Oval Office phone did not dial the Moon directly. The White House line patched into Mission Control in Houston, which routed the audio onto NASA's Unified S-band radio link via 210-foot deep-space dishes at Goldstone and Parkes.
+:::
+
+The Oval Office desk handset did not dial the Moon directly. The White House telephone line patched into Mission Control in Houston, where audio engineers routed the signal onto NASA's Unified S-band radio link and beamed it to the Lunar Module through 210-foot deep-space parabolic dishes at Goldstone and Parkes.
+
+### 18. "Car-battery AC" and the Dutch petrified-wood rock
+
+:::take
+Hot Take: The lander couldn't run air conditioning on car batteries, and NASA got caught giving a Dutch museum a fake petrified-wood Moon rock.
+Cold Facts: The Lunar Module ran on high-density silver-zinc batteries and dumped heat through a vacuum water sublimator, not a compressor AC. The petrified wood found at the Rijksmuseum in 2009 was a private ambassadorial gift to former Prime Minister Willem Drees mislabeled by his family after his death, never part of NASA's lunar sample distribution.
+:::
+
+The Lunar Module did not run a compressor air conditioner off car batteries. It used high-density silver-zinc batteries for power and cooled the cabin with a **water sublimator**, which exposed water to the vacuum of space through a porous metal plate so it froze and sublimated directly into vapor, dumping waste heat overboard. Separately, the petrified-wood rock discovered at the Rijksmuseum in 2009 was a private ambassadorial gift handed to former Dutch Prime Minister Willem Drees in 1969, mislabeled by his family after his death; it was never part of NASA's verified lunar sample distribution.
+
+### 19. Why we stopped going after 1972
+
+:::take
+Hot Take: If astronauts really landed six times between 1969 and 1972, we wouldn't have stopped going back for over 50 years.
+Cold Fact: Budgets ended Apollo, not physics. NASA's share of the U.S. federal budget peaked near 4.4 percent in 1966 during the Cold War space race and dropped below 1 percent by 1974, with Congress canceling Apollo 18, 19, and 20 before Apollo 17 even launched.
+:::
+
+Funding ended the program, not physics. NASA's share of the U.S. federal budget peaked near 4.4 percent in 1966 during the Cold War space race and fell below 1 percent by 1974. Congress canceled Apollo 18, 19, and 20 before Apollo 17 even launched.
+
+### 20. "Less computing power than an iPhone"
+
+:::take
+Hot Take: You can't fly to the Moon on a 1969 computer weaker than a modern smartphone.
+Cold Fact: Integrating orbital state vectors and firing thrusters takes kilobytes of deterministic, priority-scheduled real-time code, not gigabytes of touchscreens, video codecs, and web browsers.
+:::
+
+Comparing the Apollo Guidance Computer (AGC) to a smartphone confuses deterministic real-time control with modern multimedia overhead. Integrating orbital state vectors and firing thrusters takes kilobytes of priority-scheduled code, not gigabytes of touchscreens, video codecs, and web browsers.
 
 ![High-angle launch tower photograph of the Apollo 11 Saturn V rocket lifting off from Kennedy Space Center (S69-39961)](/assets/images/apollo/nasa-saturn-v-launch.webp)
-*Apollo 11 lifting off atop the 363-foot, 6.4-million-pound Saturn V at Launch Complex 39A on July 16, 1969 (`S69-39961`). We didn't "lose" the physics—Congress cut NASA's budget from 4.4% to under 1% and scrapped the specialized Saturn V production tooling after 1972. Photo: NASA Marshall Space Flight Center ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Apollo_11_Launched_Via_the_Saturn_V_Rocket-High_Angle_View.jpg), Public Domain).*
+*Apollo 11 lifting off atop the 363-foot, 6.4-million-pound Saturn V at Launch Complex 39A on July 16, 1969 (`S69-39961`). We didn't "lose" the physics: Congress cut NASA's budget from 4.4% to under 1% and scrapped the specialized Saturn V production tooling after 1972. Photo: NASA Marshall Space Flight Center ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Apollo_11_Launched_Via_the_Saturn_V_Rocket-High_Angle_View.jpg), Public Domain).*
 
 ## Formal Lean 4.37.1 verification
 

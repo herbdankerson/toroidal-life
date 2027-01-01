@@ -16,7 +16,7 @@ POSTS_DIR = ROOT / "posts"
 ASSETS_DIR = ROOT / "assets"
 DIST_DIR = ROOT / "dist"
 CONFIG_PATH = ROOT / "site.config.json"
-CSS_VERSION = "v8"
+CSS_VERSION = "v9"
 INDEXNOW_KEY = "7f1e23f19c00ede5959030777ef4227b"
 
 
@@ -82,6 +82,37 @@ def render_markdown(md: str) -> str:
                 i += 1
             i += 1
             out.append(f'<div class="photo-grid-2">{render_markdown(chr(10).join(gal_lines))}</div>')
+            continue
+        if stripped == ":::take":
+            take_lines = []
+            i += 1
+            while i < n and lines[i].strip() != ":::":
+                if lines[i].strip():
+                    take_lines.append(lines[i].strip())
+                i += 1
+            i += 1
+            rows_html = []
+            for tl in take_lines:
+                m_hot = re.match(r"^Hot Take:\s*(.+)$", tl, re.I)
+                m_cold = re.match(r"^(Cold Facts?):\s*(.+)$", tl, re.I)
+                if m_hot:
+                    rows_html.append(
+                        f'<div class="htcf-row htcf-hot">'
+                        f'<span class="htcf-label">Hot Take</span>'
+                        f'<p>{render_inline(m_hot.group(1))}</p>'
+                        f'</div>'
+                    )
+                elif m_cold:
+                    lbl = m_cold.group(1)
+                    rows_html.append(
+                        f'<div class="htcf-row htcf-cold">'
+                        f'<span class="htcf-label">{html.escape(lbl)}</span>'
+                        f'<p>{render_inline(m_cold.group(2))}</p>'
+                        f'</div>'
+                    )
+                else:
+                    rows_html.append(f'<div class="htcf-row"><p>{render_inline(tl)}</p></div>')
+            out.append(f'<div class="htcf-card">{"".join(rows_html)}</div>')
             continue
         m_img = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", stripped)
         if m_img:
@@ -156,7 +187,7 @@ def render_markdown(md: str) -> str:
         while (
             i < n
             and lines[i].strip()
-            and not lines[i].strip().startswith(("#", ">", "```"))
+            and not lines[i].strip().startswith(("#", ">", "```", ":::"))
             and not re.match(r"^[-*]\s+", lines[i].strip())
             and not re.match(r"^\d+\.\s+", lines[i].strip())
         ):
