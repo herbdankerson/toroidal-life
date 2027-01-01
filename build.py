@@ -591,6 +591,14 @@ def build() -> None:
         if rail_files:
             rail_files_html = f'<div class="rail-files"><div class="rail-title" style="margin-top:22px;">Research Files</div>{"".join(rail_files)}</div>'
 
+        from urllib.parse import quote
+        threads_text = quote(f"{p['title']} — {base_url}{p['url']}")
+        share_html = (
+            f'<div class="rail-files"><div class="rail-title" style="margin-top:22px;">Share</div>'
+            f'<a class="rail-file-link" href="https://www.threads.net/intent/post?text={threads_text}" target="_blank" rel="noopener noreferrer">Post to Threads &rarr;</a>'
+            f'</div>'
+        )
+
         audio_html = ""
         if p["audio"]:
             audio_html = f"""<div class="audio-card">
@@ -629,6 +637,7 @@ def build() -> None:
               <div class="rail-title">Key Figures</div>
               {rail_stats or '<div class="rail-stat-lbl">Primary-source dispatch</div>'}
               {rail_files_html}
+              {share_html}
               <div style="margin-top:20px;">
                 <a class="byline" href="/{p['category']}/">&larr; Back to {html.escape(p['category_name'])}</a>
               </div>
@@ -701,6 +710,8 @@ def build() -> None:
         "User-agent: Google-Extended\nAllow: /\n\n"
         "User-agent: CCBot\nAllow: /\n\n"
         "User-agent: Applebot-Extended\nAllow: /\n\n"
+        "User-agent: meta-externalagent\nAllow: /\n\n"
+        "User-agent: facebookexternalhit\nAllow: /\n\n"
         f"Sitemap: {base_url}/sitemap.xml\n"
     )
     (DIST_DIR / "robots.txt").write_text(robots, encoding="utf-8")
