@@ -16,7 +16,7 @@ POSTS_DIR = ROOT / "posts"
 ASSETS_DIR = ROOT / "assets"
 DIST_DIR = ROOT / "dist"
 CONFIG_PATH = ROOT / "site.config.json"
-CSS_VERSION = "v6"
+CSS_VERSION = "v7"
 INDEXNOW_KEY = "7f1e23f19c00ede5959030777ef4227b"
 
 
@@ -252,6 +252,19 @@ def page_shell(
         var next = el.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         if (next === 'dark') el.setAttribute('data-theme', 'dark'); else el.removeAttribute('data-theme');
         localStorage.setItem('tl-theme', next);
+      }
+      function copyShareLink(btn, url){
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url);
+        }
+        var sp = btn.querySelector('span');
+        var orig = sp ? sp.textContent : '';
+        btn.classList.add('copied');
+        if (sp) sp.textContent = 'Copied!';
+        setTimeout(function(){
+          btn.classList.remove('copied');
+          if (sp) sp.textContent = orig;
+        }, 1800);
       }
     </script>"""
 
@@ -638,12 +651,59 @@ def build() -> None:
             rail_files_html = f'<div class="rail-files"><div class="rail-title" style="margin-top:22px;">Research Files</div>{"".join(rail_files)}</div>'
 
         from urllib.parse import quote
-        threads_text = quote(f"{p['title']} — {base_url}{p['url']}")
-        share_html = (
-            f'<div class="rail-files"><div class="rail-title" style="margin-top:22px;">Share</div>'
-            f'<a class="rail-file-link" href="https://www.threads.net/intent/post?text={threads_text}" target="_blank" rel="noopener noreferrer">Post to Threads &rarr;</a>'
-            f'</div>'
-        )
+        full_url = f"{base_url}{p['url']}"
+        q_url = quote(full_url, safe="")
+        q_title = quote(p["title"], safe="")
+        q_combo = quote(f"{p['title']} — {full_url}", safe="")
+
+        def build_share_bar(extra_cls: str = "", label: str = "Share") -> str:
+            cls = f"share-bar {extra_cls}".strip()
+            return f"""<div class="{cls}" aria-label="Share this article">
+              <span class="share-label">{label}</span>
+              <a class="share-btn s-x" href="https://twitter.com/intent/tweet?text={q_title}&amp;url={q_url}" target="_blank" rel="noopener noreferrer" aria-label="Post on X">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                <span>X</span>
+              </a>
+              <a class="share-btn s-threads" href="https://www.threads.net/intent/post?text={q_combo}" target="_blank" rel="noopener noreferrer" aria-label="Post on Threads">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
+                <span>Threads</span>
+              </a>
+              <a class="share-btn s-bsky" href="https://bsky.app/intent/compose?text={q_combo}" target="_blank" rel="noopener noreferrer" aria-label="Post on Bluesky">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z"/></svg>
+                <span>Bluesky</span>
+              </a>
+              <a class="share-btn s-fb" href="https://www.facebook.com/sharer/sharer.php?u={q_url}" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                <span>Facebook</span>
+              </a>
+              <a class="share-btn s-reddit" href="https://www.reddit.com/submit?url={q_url}&amp;title={q_title}" target="_blank" rel="noopener noreferrer" aria-label="Post on Reddit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
+                <span>Reddit</span>
+              </a>
+              <a class="share-btn s-li" href="https://www.linkedin.com/sharing/share-offsite/?url={q_url}" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+              <a class="share-btn s-wa" href="https://api.whatsapp.com/send?text={q_combo}" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+                <span>WhatsApp</span>
+              </a>
+              <a class="share-btn s-hn" href="https://news.ycombinator.com/submitlink?u={q_url}&amp;t={q_title}" target="_blank" rel="noopener noreferrer" aria-label="Submit to Hacker News">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0v24h24V0H0zm12.8 14.4v5.2h-1.6v-5.2L6.6 5.6h1.9l3.5 6.8 3.5-6.8h1.9l-4.6 8.8z"/></svg>
+                <span>HN</span>
+              </a>
+              <a class="share-btn s-mail" href="mailto:?subject={q_title}&amp;body={q_combo}" aria-label="Share by Email">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <span>Email</span>
+              </a>
+              <button class="share-btn s-copy" type="button" onclick="copyShareLink(this, '{html.escape(full_url, quote=True)}')" aria-label="Copy link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>"""
+
+        top_share_html = build_share_bar("", "Share")
+        bottom_share_html = build_share_bar("share-bar-bottom", "Share this dispatch")
 
         audio_html = ""
         if p["audio"]:
@@ -668,6 +728,7 @@ def build() -> None:
             <h1>{html.escape(p['title'])}</h1>
             <p class="article-standfirst">{html.escape(p['summary'])}</p>
             <div class="byline">By {html.escape(cfg['author'])} &middot; Published {html.escape(p['date'])} &middot; {p['read_min']} min read</div>
+            {top_share_html}
           </header>
           <div class="article-layout">
             <div>
@@ -677,13 +738,13 @@ def build() -> None:
               {credit_html}
               {audio_html}
               <div class="article-body">{p['body_html']}</div>
+              {bottom_share_html}
               {ad_slot}
             </div>
             <aside class="article-rail">
               <div class="rail-title">Key Figures</div>
               {rail_stats or '<div class="rail-stat-lbl">Primary-source dispatch</div>'}
               {rail_files_html}
-              {share_html}
               <div style="margin-top:20px;">
                 <a class="byline" href="/{p['category']}/">&larr; Back to {html.escape(p['category_name'])}</a>
               </div>

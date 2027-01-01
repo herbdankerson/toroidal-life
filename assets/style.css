@@ -688,3 +688,69 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* Prominent Editorial Share Bar (Top & Bottom of Article) */
+.share-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+.share-bar-bottom {
+  margin: 34px 0 12px;
+  padding: 18px 20px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--cat-cosmology);
+}
+.share-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-right: 4px;
+}
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  border-radius: 3px;
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+}
+.share-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+.share-btn:hover {
+  border-color: var(--cat-cosmology);
+  color: var(--cat-cosmology);
+  transform: translateY(-1px);
+}
+.share-btn.s-x:hover { border-color: var(--ink); color: var(--ink); }
+.share-btn.s-threads:hover { border-color: var(--ink); color: var(--ink); }
+.share-btn.s-bsky:hover { border-color: #0085ff; color: #0085ff; }
+.share-btn.s-fb:hover { border-color: #1877f2; color: #1877f2; }
+.share-btn.s-reddit:hover { border-color: #ff4500; color: #ff4500; }
+.share-btn.s-li:hover { border-color: #0a66c2; color: #0a66c2; }
+.share-btn.s-wa:hover { border-color: #25d366; color: #25d366; }
+.share-btn.s-hn:hover { border-color: #ff6600; color: #ff6600; }
+.share-btn.s-copy.copied {
+  border-color: #10b981;
+  color: #10b981;
+}
