@@ -289,6 +289,43 @@ Yes. University laser observatories bounce photons off Apollo retroreflectors ev
 ### Why hasn't anyone gone back to the Moon since 1972?
 Congress cut NASA's funding from roughly 4.4 percent of the federal budget in 1966 to under 1 percent by 1974 and canceled Apollo 18, 19, and 20 after the Cold War space race was won.
 
+## Independent Open-Source Physics and Trajectory Models
+
+To let any reader reproduce the core Apollo flight, radiation, surface ballistics, and laser-ranging math without trusting NASA summary tables, we built three open-source Python physics solvers and published every script and CSV dataset below.
+
+### Model 1: Apollo 11 Lunar Module Powered Descent (P63 to P66) and Tsiolkovsky Fuel Budget
+
+Integrating the 2D curved-moon equations of motion for LM-5 *Eagle* (initial mass 15,263 kg, dry plus ascent mass 7,015 kg, descent engine Isp 311 s, max thrust 45,040 N) from Powered Descent Initiation (50,000 ft altitude, 1,695 m/s horizontal orbital velocity) to touchdown on the Sea of Tranquility confirms the exact propellant margin:
+
+* **Optimal RK4 Powered Descent:** Reaches touchdown in **630.5 s** across **499.7 km** downrange using **1,915.0 m/s** of the **2,370.9 m/s** available Tsiolkovsky delta-V budget, leaving **1,133.2 kg** of propellant reserve.
+* **Why Armstrong's 125-Second Manual Hover Worked:** That exact margin mathematically explains how Neil Armstrong could extend the actual burn to **756 s** while manually translating over boulder-strewn West Crater and still land with roughly 25 seconds of hover propellant remaining.
+
+![Apollo 11 Eagle Powered Descent Animation](/assets/images/apollo/apollo11_pdi_descent.gif)
+*Animated RK4 powered descent profile of Apollo 11 LM-5 Eagle from 50,000 ft PDI through P63 Braking, P64 Approach, and P66 Terminal Hover.*
+
+![Apollo 11 Powered Descent Profile and Propellant Curve](/assets/images/apollo/apollo11_pdi_profile.png)
+*Downrange altitude trajectory (left) and Tsiolkovsky propellant depletion versus horizontal braking velocity (right).*
+
+### Model 2: Van Allen Belt Transit Radiation Dose Integration
+
+Propagating Apollo 11's inclined translunar trajectory (30.5° inclination, ~1.96 hours to 6 Earth radii) through a conservative dipole AP-8/AE-8 proton and electron belt model behind 7.0 g/cm² aluminum spacecraft shielding confirms why rapid inclined transit is non-lethal:
+
+* **Apollo 11 Inclined Transit (30.5°, 7 g/cm²):** Conservative upper-bound round-trip belt dose = **5.64 rad** (actual Apollo 11 crew dosimeters measured **0.18 rad**, and Apollo 14's highest-dose flight measured **1.14 rad**, because propellant tanks and interior equipment add directional shielding up to 15 to 30 g/cm²).
+* **Worst-Case Equatorial Sensitivity (0°, 7 g/cm²):** Even flying straight through the densest magnetic equator core yields **9.66 rad** round-trip, still **more than 10x below** acute radiation sickness (100 rad) and **40x below** lethal LD50 (400 rad).
+
+![Apollo Van Allen Belt Transit Radiation Dose Model](/assets/images/apollo/apollo_van_allen_dose.png)
+*Shielded cabin dose rate along TLI transit (left) and log-scale comparison against Apollo dosimetry and biomedical thresholds (right).*
+
+### Model 3: Lunar Vacuum Dust Ballistics and Apache Point Laser Ranging Link Budget
+
+Two independent boundary tests rule out terrestrial studio fakery and verify physical hardware on the Moon:
+
+* **Apollo 15 Rover 100-Micron Dust Ballistics (`v0 = 3.8 m/s`, 45°):** In lunar vacuum (`1.625 m/s²`, 0 atm), basaltic regolith grains trace a sharp ballistic parabola reaching **8.88 m** horizontally and **2.22 m** high. In 1-atm Earth studio air (`1.225 kg/m³`), Stokes and quadratic aerodynamic drag stall the exact same 100-micron grain in **0.121 m (12 cm)**, a **73x collapse in range**. Slow-motion playback of an Earth-atmosphere recording cannot manufacture a vacuum ballistic dust arc.
+* **Apache Point 3.5 m LLR Link Budget (532 nm, 115 mJ/pulse):** Corner-cube retroreflectors return **4.92 photons/pulse** for Apollo 11/14 (100 cubes) and **14.75 photons/pulse** for Apollo 15 (300 cubes), compared to **0.00023 photons/pulse** from diffuse natural lunar regolith, a **64,177x** signal-to-noise gap.
+
+![Apollo Surface Vacuum Ballistics and LLR Link Audit](/assets/images/apollo/apollo_vacuum_llr_audit.png)
+*100-micron lunar rover dust trajectory in vacuum vs. 1-atm Earth air (left) and Apache Point LLR return photon link budget (right).*
+
 ## Primary sources, downloads, and audited viral posts
 
 ### Companion files
@@ -296,6 +333,9 @@ Congress cut NASA's funding from roughly 4.4 percent of the federal budget in 19
 - [Inspect Lean 4.37.1 Formal Proofs (.lean)](/assets/papers/ApolloPhysicsVerification.lean)
 - [Download 63-Minute Audio Deep Dive (.m4a)](/assets/audio/why-moon-landing-hoaxes-fail-physics.m4a)
 - [Read Full Speech-to-Text Transcript (.txt)](/assets/papers/apollo-audio-transcript.txt)
+- [Model 1 Python Script: Apollo 11 PDI Descent & Fuel Solver (.py)](/assets/models/apollo/apollo_model1_pdi_descent.py) & [Telemetry Dataset (.csv)](/assets/models/apollo/apollo11_pdi_telemetry.csv)
+- [Model 2 Python Script: Van Allen Belt Dose Integrator (.py)](/assets/models/apollo/apollo_model2_van_allen_dose.py) & [Dose Dataset (.csv)](/assets/models/apollo/apollo_van_allen_dose.csv)
+- [Model 3 Python Script: Vacuum Dust & LLR Link Budget (.py)](/assets/models/apollo/apollo_model3_vacuum_ballistics_llr.py) & [Summary Dataset (.csv)](/assets/models/apollo/apollo_vacuum_llr_summary.csv)
 
 ### Primary scientific and engineering sources
 - [NASA: Space Faring, The Radiation Challenge (PDF)](https://www.nasa.gov/wp-content/uploads/2017/04/radiationchallenge.pdf)

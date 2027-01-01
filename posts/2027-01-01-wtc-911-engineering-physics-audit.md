@@ -193,7 +193,121 @@ Critics of Hulsey's study rightly point out that it was advocacy-funded, has not
 | FEMA 403 Appendix C sulfidation unresolved | Confirmed: WPI high-temp sulfidation finding never experimentally closed by NIST | **Validated** |
 | WTC 7 fell at full free fall for 2.25 s | Confirmed: NIST revised NCSTAR 1A to add 2.25 s Stage 2 free fall over ~32 m (8 stories) | **Validated** |
 | NIST sealed WTC 7 finite-element inputs under FOIA | Confirmed: withheld under NCST Act 15 U.S.C. § 7306(d) (*AE911Truth v. Raimondo*, 2022) | **Validated** |
-| Column 79 walk-off vs. Girder A2001 trapping | 53-ft beam expands 4.45 to 5.34 in (500 to 600°C) vs. 6.25 in walk-off; active dispute between NIST (2008) and UAF Hulsey (2020) | **Open Dispute** |
+| Column 79 walk-off vs. Girder A2001 trapping | 53-ft beam expands 4.45 to 5.34 in (500 to 600°C) vs. 6.25 in walk-off; our 1,058-solve OpenSeesPy sweep shows Frankel #9114 stiffeners + side-plate contact drop walk-off from 21.7% to 1.9% (0.8% at 6.25 in) | **Open Dispute** |
+
+## Independent Open-Source Structural Models (OpenSeesPy)
+
+Both NIST (which withheld its raw ANSYS/LS-DYNA input decks under FOIA) and the University of Alaska Fairbanks study (which published a single deterministic run) leave a critical gap: neither gives the public an open-source, parameter-swept nonlinear model anyone can re-run. To close that gap, we built three reproducible structural solvers in **OpenSeesPy** (UC Berkeley's open-source nonlinear finite-element engine) and Python, sweeping full temperature and structural resistance spaces instead of relying on a single tuned input.
+
+### Model 1: WTC 7 Floor 13 Column 79 / Girder A2001 Phase-Space Sweep (1,058 Solves)
+
+We modeled the 53-foot W24x55 east floor beams framing into the 44.5-foot W33x130 Girder A2001 at Column 79 using Eurocode 3 (EN 1993-1-2) temperature-dependent Young's modulus, yield strength, and nonlinear carbon-steel thermal strain across a 23x23 thermal grid (`T_beam` from 200°C to 750°C vs. `T_girder` from 100°C to 650°C):
+
+* **Case A (NIST unstiffened geometry, no western side-plate contact stop):** Girder A2001 reaches NIST's 2008 walk-off threshold (5.50 in) in **21.7%** of the thermal grid (115/529 cases) and the revised 2012 threshold (6.25 in) in only **8.7%** (46/529). At NIST's nominal fire zone (600°C beams / 475°C girder), westward displacement is **5.18 in** (below walk-off); at 700°C / 500°C, it reaches **6.16 in** (passing 2008, still missing 2012).
+* **Case B (Frankel Drawing #9114 partial-height web stiffeners + Column 79 side-plate barrier):** Walk-off collapses to **1.9%** at 5.50 in (10/529) and **0.8%** at 6.25 in (4/529). At 600°C / 475°C, displacement drops to **4.11 in**; at 700°C / 500°C, the softened east floor beams buckle first and trap Girder A2001 against the Column 79 western side plate at **1.34 in**.
+
+![WTC 7 Floor 13 Column 79 OpenSeesPy Phase-Space Audit](/assets/images/wtc/col79_phase_map.png)
+*Figure 13: 1,058 nonlinear OpenSeesPy solves comparing NIST's unstiffened Column 79 geometry (left) against Frankel Drawing #9114 partial-height web stiffeners and western side-plate contact (right).*
+
+<div id="col79-explorer" style="background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:12px;padding:1.25rem;margin:1.5rem 0;font-family:system-ui,-apple-system,sans-serif;">
+  <div style="font-weight:700;font-size:1.05rem;color:#f8fafc;margin-bottom:0.35rem;">Interactive Explorer: WTC 7 Floor 13 Column 79 Seat Walk-Off vs. Side-Plate Trap</div>
+  <div style="font-size:0.86rem;color:#94a3b8;margin-bottom:1rem;">Drag the Eurocode 3 steel temperatures and toggle Frankel Drawing #9114 stiffeners to test the exact thermal expansion and side-plate contact boundary.</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:1rem;">
+    <label style="display:block;font-size:0.88rem;">
+      53-ft East Beam Temp: <strong id="c79-tb-val" style="color:#38bdf8;">600 °C</strong>
+      <input id="c79-tb" type="range" min="200" max="750" step="5" value="600" style="width:100%;margin-top:0.35rem;">
+    </label>
+    <label style="display:block;font-size:0.88rem;">
+      Girder A2001 Temp: <strong id="c79-tg-val" style="color:#fb923c;">475 °C</strong>
+      <input id="c79-tg" type="range" min="100" max="650" step="5" value="475" style="width:100%;margin-top:0.35rem;">
+    </label>
+    <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.88rem;cursor:pointer;">
+      <input id="c79-fr" type="checkbox" checked style="width:18px;height:18px;">
+      <span>Include Frankel #9114 Stiffeners + Side-Plate Stop</span>
+    </label>
+  </div>
+  <div id="c79-out" style="background:#1e293b;border-radius:8px;padding:0.9rem 1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.75rem;font-size:0.88rem;">
+    <div><span style="color:#94a3b8;display:block;font-size:0.76rem;">Free Beam Expansion</span><strong id="c79-dl" style="font-size:1.1rem;color:#f8fafc;">5.28 in</strong></div>
+    <div><span style="color:#94a3b8;display:block;font-size:0.76rem;">Westward Seat Slip</span><strong id="c79-slip" style="font-size:1.1rem;color:#38bdf8;">4.11 in</strong></div>
+    <div><span style="color:#94a3b8;display:block;font-size:0.76rem;">Status vs. 6.25" Seat</span><strong id="c79-status" style="font-size:1.05rem;color:#22c55e;">BELOW WALK-OFF</strong></div>
+  </div>
+</div>
+<script>
+(function(){
+  const tbEl=document.getElementById('c79-tb'), tgEl=document.getElementById('c79-tg'), frEl=document.getElementById('c79-fr');
+  const tbV=document.getElementById('c79-tb-val'), tgV=document.getElementById('c79-tg-val');
+  const dlEl=document.getElementById('c79-dl'), slipEl=document.getElementById('c79-slip'), stEl=document.getElementById('c79-status');
+  function interp(T, pts){
+    if(T<=pts[0][0]) return pts[0][1];
+    for(let i=1;i<pts.length;i++){
+      if(T<=pts[i][0]){
+        const t=(T-pts[i-1][0])/(pts[i][0]-pts[i-1][0]);
+        return pts[i-1][1]+t*(pts[i][1]-pts[i-1][1]);
+      }
+    }
+    return pts[pts.length-1][1];
+  }
+  const ePts=[[20,1],[100,1],[200,.9],[300,.8],[400,.7],[500,.6],[600,.31],[700,.13],[800,.09]];
+  const fyPts=[[20,1],[100,1],[200,1],[300,1],[400,1],[500,.78],[600,.47],[700,.23],[800,.11]];
+  function eps(T){ const d=Math.max(0,T-20); return T<=750 ? 1.2e-5*d+0.4e-8*d*d : 0.011; }
+  function update(){
+    const Tb=+tbEl.value, Tg=+tgEl.value, fr=frEl.checked;
+    tbV.textContent=Tb+' °C'; tgV.textContent=Tg+' °C';
+    const Lb=16.1544, Lg=13.5636, dLb=Lb*eps(Tb), dLg=Lg*eps(Tg);
+    const Eb=200e9*interp(Tb,ePts), fyb=345e6*interp(Tb,fyPts);
+    const Ab=0.01045, Ib=5.62e-4;
+    const kb=2*Eb*Ab/Lb, kser=1/(1/kb+1/1.8e8);
+    const Pcr=2*0.65*Math.min(Ab*fyb, Math.PI*Math.PI*Eb*Ib/(0.25*Lb*Lb));
+    const Ffric=1.35e5;
+    let slipM=Math.max(0, dLb - Ffric/kser);
+    let trapped=false;
+    if(fr && dLg>=0.019){
+      const Rweb=1.65e6*interp(Tg,fyPts), gap=0.03175;
+      if(slipM>gap){
+        const Ftot=Ffric+Rweb;
+        if(Pcr < Ftot){
+          slipM = gap + Math.max(0, (Pcr-Ffric)/4e8);
+          trapped=true;
+        } else {
+          slipM = Math.max(gap, dLb - Ftot/kser);
+        }
+      }
+    }
+    const dLbIn=dLb/0.0254, slipIn=slipM/0.0254;
+    dlEl.textContent=dLbIn.toFixed(2)+' in';
+    slipEl.textContent=slipIn.toFixed(2)+' in';
+    if(slipIn>=6.25){ stEl.textContent='WALK-OFF (>= 6.25")'; stEl.style.color='#ef4444'; }
+    else if(slipIn>=5.50){ stEl.textContent='2008 ONLY (5.50"-6.24")'; stEl.style.color='#f59e0b'; }
+    else if(trapped){ stEl.textContent='TRAPPED AT SIDE PLATE (BEAM BUCKLES)'; stEl.style.color='#22c55e'; }
+    else { stEl.textContent='BELOW WALK-OFF'; stEl.style.color='#38bdf8'; }
+  }
+  tbEl.oninput=tgEl.oninput=frEl.onchange=update; update();
+})();
+</script>
+
+### Model 2: WTC 7 47-Story Nonlinear Dynamic Progressive Collapse (OpenSeesPy)
+
+To test whether a single interior column failure can reproduce NIST's measured Stage 2 north-wall free-fall (1.00 g for 2.25 seconds over ~32 m with under 1° of roofline tilt), we built a 47-story Corotational nonlinear frame in OpenSeesPy with live step-by-step axial-overload column buckling (`safety_factor = 2.2`) and stiffness-only damping so free-fall is never artificially slowed:
+
+* **Case A (Column 79 removed across Floors 7 to 14, live cascade):** Triggers 14 progressive column overload failures, but averages only **0.450 g** over the first 2.25 s and tilts **4.54°** east.
+* **Case B (East core Columns 79 to 81 removed, live cascade):** Triggers 101 progressive failures, averages **0.798 g**, and tilts violently **12.40°** east.
+* **Case C (Simultaneous full-width support release):** Drops 32.21 m at **1.009 g** mean acceleration with **0.00°** east-west tilt.
+
+![WTC 7 47-Story Nonlinear Dynamic Collapse Animation](/assets/images/wtc/wtc7_collapse_animation.gif)
+*Figure 14: Side-by-side real-time OpenSeesPy 47-story frame collapse animation comparing Case A (Column 79 only), Case B (East Core 79 to 81), and Case C (simultaneous full-width release) against the yellow 1.0g free-fall roofline reference.*
+
+![WTC 7 47-Story Nonlinear Progressive Collapse Comparison](/assets/images/wtc/wtc7_global_collapse_cases.png)
+*Figure 15: Roofline descent (left) and east-west tilt angle (right) across all three 47-story WTC 7 collapse hypotheses.*
+
+### Model 3: Twin Towers 110-Story Discrete Nonlinear Crush-Down Sweep
+
+Because NIST NCSTAR 1-1 stopped modeling WTC 1 and WTC 2 at collapse initiation, we built a discrete floor-by-floor inelastic momentum-transfer and plastic-buckling solver across all 110 stories (`H = 3.70 m`, `m_floor = 2.65e6 kg`, compaction ratio `gamma = 0.80`, tapered safety factor 3.2 to 4.0) sweeping the effective lower-tower dynamic resistance ratio `alpha` from 0.15 to 1.00:
+
+* **WTC 1 (Impact Floor 96, 14-story upper block):** Matches the observed ~11 to 12 s collapse window only when effective lower-tower resistance drops to **`alpha = 0.15 to 0.30`** (11.08 to 12.28 s). At `alpha >= 0.85`, collapse arrests inside the lower tower (Floor 48 at 0.85, Floor 85 at 1.00).
+* **WTC 2 (Impact Floor 81, 29-story upper block):** Matches the observed ~9.5 to 10 s window at **`alpha = 0.15 to 0.30`** (9.23 to 10.17 s), and likewise arrests at `alpha >= 0.85` (Floor 30 at 0.85, Floor 70 at 1.00).
+
+![Twin Towers 110-Story Discrete Nonlinear Crush-Down Sweep](/assets/images/wtc/wtc_towers_crushdown_timeline.png)
+*Figure 16: Discrete 110-story crush-down timeline sweep for WTC 1 and WTC 2 showing exact sensitivity to effective lower-tower plastic resistance ratio `alpha`.*
 
 ## The bottom line
 
@@ -206,6 +320,9 @@ For WTC 7 and institutional transparency, the official record fails basic scient
 ### Companion files
 - [Download Full 6-Page Research Paper (PDF)](/assets/papers/wtc-first-principles-audit.pdf) (includes 3 vector physics figures, the complete 18-claim scorecard, formal verification registry, and primary source list)
 - [Inspect Lean 4 Algebraic Proofs (.lean)](/assets/papers/WtcPhysicsVerification.lean) (18 theorems, zero `sorry`, zero external axioms, all 17 numeric `omega` bounds verified via exact integer arithmetic)
+- [Model 1 OpenSeesPy Script: WTC 7 Column 79 Phase-Space Sweep (.py)](/assets/models/wtc/model1_col79_phase_map.py) & [1,058-Solve Dataset (.csv)](/assets/models/wtc/col79_phase_sweep.csv)
+- [Model 2 OpenSeesPy Script: WTC 7 47-Story Progressive Collapse (.py)](/assets/models/wtc/model2_wtc7_global_collapse.py) & [Summary Dataset (.csv)](/assets/models/wtc/wtc7_global_collapse_summary.csv)
+- [Model 3 Python Script: Twin Towers 110-Story Crush-Down Sweep (.py)](/assets/models/wtc/model3_twin_towers_crushdown.py) & [Sweep Dataset (.csv)](/assets/models/wtc/wtc_towers_crushdown_sweep.csv)
 
 ### Primary federal reports, independent engineering studies, and audited documentaries
 - [NIST Final Reports Hub (WTC Disaster Investigation)](https://www.nist.gov/el/final-reports-nist-world-trade-center-disaster-investigation)

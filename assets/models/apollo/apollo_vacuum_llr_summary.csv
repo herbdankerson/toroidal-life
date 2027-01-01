@@ -1,0 +1,8 @@
+metric,value,units
+dust_range_lunar_vacuum,8.878,m
+dust_peak_height_lunar_vacuum,2.219,m
+dust_range_earth_1atm_air,0.1208,m
+dust_range_earth_vacuum,1.462,m
+llr_apollo11_14_photons_per_pulse,4.916,photons/pulse
+llr_apollo15_photons_per_pulse,14.748,photons/pulse
+llr_diffuse_regolith_photons_per_pulse,2.297938e-04,photons/pulse

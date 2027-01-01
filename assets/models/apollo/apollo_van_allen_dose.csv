@@ -1,0 +1,4 @@
+scenario,inclination_deg,shielding_gcm2,transit_to_6RE_hr,one_way_rad,round_trip_rad
+Apollo 11 Inclined Nominal,30.5,7.0,1.96,2.822,5.644
+Equatorial Worst-Case,0.0,7.0,1.96,4.829,9.659
+Thin Hull (2 g/cm2),30.5,2.0,1.96,12.264,24.528

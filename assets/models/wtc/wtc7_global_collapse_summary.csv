@@ -1,0 +1,4 @@
+case,cascade_column_failures,peak_drop_m,freefall_duration_ge_0p9g_s,mean_acc_0_to_2p25s_g,max_roof_tilt_deg
+Case A: Col 79 Only (Live Cascade),14,32.17,1.11,0.45,4.54
+Case B: East Core 79-81 (Live Cascade),101,30.05,1.26,0.798,12.4
+Case C: Simultaneous Full-Width Release,0,32.21,1.28,1.009,0.0
