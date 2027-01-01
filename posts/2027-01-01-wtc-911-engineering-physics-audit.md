@@ -198,3 +198,25 @@ Critics of Hulsey's study rightly point out that it was advocacy-funded, has not
 First-principles physics refuses to cooperate with either lazy debunking or sweeping conspiracy claims. For the Twin Towers, the numbers are unambiguous: an aircraft impact delivering 6x to 11x the design kinetic energy, localized steel heating that cannot conduct away faster than a foot per hour, a 4x to 9x first-story crush-down energy surplus, and independent primer-paint microscopy dismantle the core controlled-demolition physics claims.
 
 For WTC 7 and institutional transparency, the official record fails basic scientific reproducibility. Zero structural steel from WTC 7 was preserved, FEMA's Appendix C sulfidation anomaly was never experimentally closed, 2.25 seconds of free fall appeared in the federal report only after outside video tracking forced a revision, and the raw finite-element input files behind NIST's Column 79 simulation remain sealed from independent audit. Until those input files are open to independent structural engineers, WTC 7 remains an unresolved computational dispute rather than a closed experimental proof.
+
+## Primary sources and research files
+
+### Companion files
+- [Download Full 6-Page Research Paper (PDF)](/assets/papers/wtc-first-principles-audit.pdf) (includes 3 vector physics figures, the complete 18-claim scorecard, formal verification registry, and primary source list)
+- [Inspect Lean 4 Algebraic Proofs (.lean)](/assets/papers/WtcPhysicsVerification.lean) (18 theorems, zero `sorry`, zero external axioms, all 17 numeric `omega` bounds verified via exact integer arithmetic)
+
+### Primary federal reports, independent engineering studies, and audited documentaries
+- [NIST Final Reports Hub (WTC Disaster Investigation)](https://www.nist.gov/el/final-reports-nist-world-trade-center-disaster-investigation)
+- [NIST NCSTAR 1: Final Report on the Collapse of the WTC Towers (PDF)](https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar1.pdf)
+- [NIST NCSTAR 1-3: Mechanical and Metallurgical Analysis of Structural Steel (PDF)](https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar1-3.pdf)
+- [NIST NCSTAR 1-5F: Computer Simulation of the Fires in the WTC Towers (PDF)](https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar1-5f.pdf)
+- [NIST NCSTAR 1-6B: UL ASTM E119 Floor Truss Fire Resistance Tests (PDF)](https://www.govinfo.gov/content/pkg/GOVPUB-C13-23e14f0c930d6bccd20bc1a8f3dcf6a6/pdf/GOVPUB-C13-23e14f0c930d6bccd20bc1a8f3dcf6a6.pdf)
+- [NIST NCSTAR 1A: Final Report on the Collapse of WTC Building 7 (PDF)](https://www.govinfo.gov/content/pkg/GOVPUB-C13-4d4c17460292ee57ef313f6491fa8d1e/pdf/GOVPUB-C13-4d4c17460292ee57ef313f6491fa8d1e.pdf)
+- [NIST NCSTAR 1-9: Structural Fire Response and Probable Collapse Sequence of WTC 7 (PDF)](https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar1-9.pdf)
+- [NIST 2008 Draft WTC 7 Public Comments (PDF, incl. David Chandler)](https://www.nist.gov/system/files/documents/2017/05/09/combined2008publicComments-2.pdf)
+- [FEMA 403 World Trade Center Building Performance Study (incl. Appendix C)](https://people.duke.edu/~hpgavin/cee421/fema403_index.html)
+- [Bažant, Le, Greening, and Benson (2008): Collapse of WTC Towers](https://www.researchgate.net/publication/228929194_Collapse_of_world_trade_center_towers_what_did_and_did_not_cause_it)
+- [Hulsey et al. (March 2020, University of Alaska Fairbanks): Structural Reevaluation of WTC 7 (PDF)](https://files.wtc7report.org/file/public-download/A-Structural-Reevaluation-of-the-Collapse-of-World-Trade-Center-7-March2020.pdf)
+- [AE911Truth v. Raimondo (D.D.C. 2022, FOIA / NCST Act 15 U.S.C. § 7306(d))](https://law.justia.com/cases/federal/district-courts/district-of-columbia/dcdce/1:2021cv02365/235302/22/)
+- [Audited Presentation #1: 9/11: Blueprint for Truth (2008 Studio Edition)](https://www.youtube.com/watch?v=b6SimTOd2xE)
+- [Audited Presentation #2: 9/11: Explosive Evidence: Experts Speak Out (2011)](https://www.youtube.com/watch?v=X-V1CiuGMJo)
