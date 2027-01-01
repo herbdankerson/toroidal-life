@@ -9,6 +9,8 @@ og_image: /assets/images/og-wtc-audit.png
 credit: "Diagram: Toroidal.life Engineering Audit (Python + Lean 4 Bounds)"
 stats: "18 | Claims Audited; 6.2x-11.2x | 767 vs. 1964 707 KE; < 0.38 m | Steel Heat Diffusion (102m); 2.25 s / 0 | WTC 7 Free Fall / Saved Steel"
 summary: "We tested every technical claim from Architects & Engineers for 9/11 Truth using raw mechanics, heat conduction, Lean 4 bounds, NIST NCSTAR data, and the 2020 UAF WTC 7 study."
+read_aloud: /assets/audio/wtc-911-article-narration-kore.m4a
+read_aloud_title: "Listen to the Full 9/11 Audit (26-Min Read-Aloud)"
 pdf: /assets/papers/wtc-first-principles-audit.pdf
 lean: /assets/papers/WtcPhysicsVerification.lean
 ads: true
