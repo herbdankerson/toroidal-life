@@ -601,13 +601,29 @@ def build() -> None:
         }
         if p["tags"]:
             article_ld["keywords"] = p["tags"]
+        media_objs: list[dict[str, object]] = []
         if p["audio"]:
-            article_ld["associatedMedia"] = {
-                "@type": "AudioObject",
-                "name": p["audio_title"],
-                "contentUrl": f"{base_url}{p['audio']}",
-                "encodingFormat": "audio/mp4",
-            }
+            media_objs.append(
+                {
+                    "@type": "AudioObject",
+                    "name": p["audio_title"],
+                    "contentUrl": f"{base_url}{p['audio']}",
+                    "encodingFormat": "audio/mp4",
+                    "inLanguage": "en-US",
+                }
+            )
+        if p["read_aloud"]:
+            media_objs.append(
+                {
+                    "@type": "AudioObject",
+                    "name": p["read_aloud_title"],
+                    "contentUrl": f"{base_url}{p['read_aloud']}",
+                    "encodingFormat": "audio/mp4",
+                    "inLanguage": "en-US",
+                }
+            )
+        if media_objs:
+            article_ld["associatedMedia"] = media_objs if len(media_objs) > 1 else media_objs[0]
         breadcrumb_ld = {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",

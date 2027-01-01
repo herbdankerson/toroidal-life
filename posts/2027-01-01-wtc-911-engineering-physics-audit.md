@@ -8,7 +8,7 @@ cover: /assets/images/cover-wtc-audit.svg
 og_image: /assets/images/og-wtc-audit.png
 credit: "Diagram: Toroidal.life Engineering Audit (Python + Lean 4 Bounds)"
 stats: "18 | Claims Audited; 6.2x-11.2x | 767 vs. 1964 707 KE; < 0.38 m | Steel Heat Diffusion (102m); 2.25 s / 0 | WTC 7 Free Fall / Saved Steel"
-summary: "We tested every technical claim from Architects & Engineers for 9/11 Truth using raw mechanics, heat conduction, Lean 4 bounds, NIST NCSTAR data, and the 2020 UAF WTC 7 study."
+summary: "We audited 18 engineering claims from Architects & Engineers for 9/11 Truth using raw mechanics, Lean 4 bounds, OpenSeesPy models, and NIST/UAF data."
 read_aloud: /assets/audio/wtc-911-article-narration-kokoro.m4a
 read_aloud_title: "Listen to the Full 9/11 Audit (39-Min Read-Aloud)"
 pdf: /assets/papers/wtc-first-principles-audit.pdf
@@ -314,6 +314,23 @@ Because NIST NCSTAR 1-1 stopped modeling WTC 1 and WTC 2 at collapse initiation,
 First-principles physics refuses to cooperate with either lazy debunking or sweeping conspiracy claims. For the Twin Towers, the numbers are unambiguous: an aircraft impact delivering 6x to 11x the design kinetic energy, localized steel heating that cannot conduct away faster than a foot per hour, a 4x to 9x first-story crush-down energy surplus, and independent primer-paint microscopy dismantle the core controlled-demolition physics claims.
 
 For WTC 7 and institutional transparency, the official record fails basic scientific reproducibility. Zero structural steel from WTC 7 was preserved, FEMA's Appendix C sulfidation anomaly was never experimentally closed, 2.25 seconds of free fall appeared in the federal report only after outside video tracking forced a revision, and the raw finite-element input files behind NIST's Column 79 simulation remain sealed from independent audit. Until those input files are open to independent structural engineers, WTC 7 remains an unresolved computational dispute rather than a closed experimental proof.
+
+## Frequently asked questions
+
+### Did the 1964 Boeing 707 design check match a Boeing 767 impact?
+No. The 1964 structural check modeled a Boeing 707 on landing approach at 180 mph (0.39 GJ). American Flight 11 and United Flight 175 delivered 2.40 to 4.31 GJ, which is 6.2x to 11.2x the design kinetic energy.
+
+### Could the Twin Towers' steel frame conduct fire heat away like a heat sink?
+No. By Fourier's law of heat conduction, thermal diffusion in structural carbon steel travels only 0.28 m (0.91 ft) in 56 minutes and 0.37 m (1.23 ft) in 102 minutes, leaving heated office bays thermally isolated.
+
+### Did NIST confirm a free-fall stage during WTC 7's collapse?
+Yes. After public comments from David Chandler, NIST revised NCSTAR 1A (Figure 3-15) to add a 2.25-second Stage 2 interval at full gravitational acceleration (9.81 m/s^2) over roughly 32 meters (about 8 stories).
+
+### Why is WTC 7 still considered an open computational dispute?
+Zero structural steel from WTC 7 was preserved for metallurgical testing, NIST withheld its raw WTC 7 finite-element input files under FOIA (15 U.S.C. § 7306(d)), and our 1,058-solve OpenSeesPy sweep shows adding Frankel Drawing #9114 stiffeners drops Girder A2001 walk-off to 0.8% at 6.25 inches.
+
+### Were the red-gray chips in WTC dust proven to be nano-thermite?
+Independent microscopy by Dr. James Millette (MVA Scientific Consultants, 2012) using SEM-EDS and FTIR matched the red layer to an epoxy resin binder with iron oxide pigment and kaolin clay consistent with structural steel primer paint.
 
 ## Primary sources and research files
 
