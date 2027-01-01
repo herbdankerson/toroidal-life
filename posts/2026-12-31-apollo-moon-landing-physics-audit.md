@@ -70,6 +70,9 @@ Run the exact same grain at the exact same launch speed in Earth air (gravity 9.
 
 That is a **105.0x difference in horizontal distance**. On Earth, fine dust kicked off a rover wheel stops dead in midair and hangs in a turbulent billowing cloud. In Apollo 15, 16, and 17 rover footage, every dust grain arcs cleanly outward and slams back to the ground in a sharp sheet with zero lingering cloud. To film that on Earth, you would need a hard-vacuum chamber hundreds of meters wide in 1971, which did not exist then and still does not exist today.
 
+![Apollo 15 Lunar Roving Vehicle and Hadley Rille soil tracks in vacuum regolith (AS15-82-11121)](/assets/images/apollo/nasa-as15-hadley-rover.webp)
+*Apollo 15 Commander David Scott at the Lunar Roving Vehicle along Hadley Rille, showing crisp vacuum soil tracks and the exact horizon ridge later matched in 3D by Japan's Kaguya orbiter. Photo: NASA / Project Apollo Archive ([AS15-82-11121 on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AS15-82-11121_(21496829299).jpg), Public Domain).*
+
 ### 2. Van Allen radiation belts: path integral vs. peak flux
 
 A viral claim insists the Van Allen belts are a lethal wall of radiation that would have killed the crew and ruined their film. This confuses instantaneous peak flux inside the inner belt with the total integrated dose absorbed along an inclined, high-speed trajectory.
@@ -87,6 +90,9 @@ Apollo trajectories intentionally climbed north or south of the densest inner pr
 
 Even the highest mission dose (Apollo 14 at 1.14 rad) sat more than 390 times below the acute lethal dose and under a quarter of the annual legal limit for a nuclear plant worker.
 
+![NASA cutaway diagram of Earth's inner proton and outer electron Van Allen radiation belts](/assets/images/apollo/nasa-van-allen-belts.webp)
+*Cutaway of Earth's inner proton belt (red) and outer electron belt (blue). Apollo trajectories climbed past the densest inner core at roughly 10 km/s instead of lingering inside peak flux. Diagram: NASA / JHUAPL ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rendering_of_Van_Allen_radiation_belts_of_Earth_2.jpg), Public Domain).*
+
 ### 3. Why no stars appear in daylight lunar photos
 
 Every Apollo surface landing took place during the lunar morning, with the Sun shining directly on gray regolith and white spacesuits with zero atmospheric haze to soften it. Astronauts shot their Hasselblad 70mm cameras at daylight exposures (typically 1/250 s at f/11 on ISO 160 film).
@@ -99,11 +105,22 @@ Running the optical radiometry for a 60 mm f/11 lens (assuming a 25-micrometer p
 
 Color reversal film from 1969 had roughly 5 to 6 stops of usable dynamic range. Any exposure fast enough to keep the ground and suits from blowing out into solid white drops stars below the film's recording floor. You can verify this tonight: step under a bright stadium floodlight, expose your phone camera for a friend in a white jacket, and try to capture stars in the dark sky behind them.
 
+![Apollo 16 Far-Ultraviolet Camera photograph of Earth and background stars from the lunar surface (AS16-123-19657)](/assets/images/apollo/nasa-as16-uv-stars.webp)
+*When Apollo 16 Commander John Young used a tripod-mounted Far-Ultraviolet Camera/Spectrograph with long exposures from the lunar surface, Earth's auroral bands and background stars registered clearly—proving the missing stars in handheld daylight shots are pure exposure physics. Photo: NASA / John W. Young ([AS16-123-19657 on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Far-ultraviolet_photo_of_Earth_by_Apollo_16_(AS16-123-19657).jpg), Public Domain).*
+
 ### 4. Diverging shadows from a single light source
 
 Critics point to photographs where shadows of astronauts and rocks angle in different directions and argue that studio spotlights caused the spread. Parallel 3D rays cast onto uneven 3D terrain do not stay parallel in a 2D photograph.
 
 With a low morning Sun at 14 degrees elevation, a 15-degree cross-slope in the lunar ground produces more than **7.6 degrees of apparent 2D shadow divergence** from a single distant light source. You can reproduce the exact same effect outdoors on any sunny morning by standing next to a hill or curb.
+
+:::gallery
+![Apollo 11 Neil Armstrong working at Lunar Module Eagle on sloped terrain showing perspective shadow angles (AS11-40-5886)](/assets/images/apollo/nasa-as11-shadows.webp)
+*Neil Armstrong at Eagle (`AS11-40-5886`): low-angle sunlight crossing uneven crater slopes creates diverging 2D shadow angles from a single distant Sun. Photo: NASA JSC ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:As11-40-5886,_uncropped.jpg), Public Domain).*
+
+![Apollo 11 Buzz Aldrin beside the U.S. flag held out by its horizontal aluminum crossbar (AS11-40-5875)](/assets/images/apollo/nasa-as11-flag.webp)
+*Buzz Aldrin beside the U.S. flag (`AS11-40-5875`): the horizontal telescoping rod holds the nylon cloth upright, and the ripples froze in place once the pole stopped vibrating in vacuum. Photo: NASA / Neil Armstrong ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NASA_AS-11-40-5875.jpg), Public Domain).*
+:::
 
 ## Lander and suit engineering specs that fool millions online
 
@@ -114,6 +131,14 @@ With a low morning Sun at 14 degrees elevation, a 15-degree cross-slope in the l
 The Lunar Module Descent Engine (LMDE) could produce 10,125 pounds of thrust at full power, yet the regolith beneath the lander shows no deep crater. By final hover and touchdown, the engine throttled down to roughly 3,000 lbf (13,345 N) to balance the lander's lunar weight.
 
 Spread across the 1.37-meter exit nozzle, the average exit pressure is only **9.05 kPa (1.31 psi)**, less than one-tenth of Earth's sea-level air pressure. Because there is zero atmospheric backpressure on the Moon, the exhaust plume expands rapidly sideways the instant it leaves the bell. That low-pressure radial flow scoured away the thin layer of loose surface dust (leaving a bright reflectance halo visible from orbit) while leaving the densely compacted sub-regolith underneath untouched, soil locked together by billions of years of micrometeoroid impacts.
+
+:::gallery
+![Close-up of Apollo 11 Lunar Module Eagle footpad resting on compacted lunar regolith with zero blast crater (AS11-40-5917)](/assets/images/apollo/nasa-as11-footpad.webp)
+*Eagle's footpad and lunar surface sensing probe (`AS11-40-5917`): at 1.31 psi exit pressure in vacuum, the descent exhaust swept fine loose dust sideways without excavating a crater in the compacted sub-regolith. Photo: NASA JSC ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:View_of_footpad_of_Apollo_11_Lunar_Module_as_it_rested_on_lunar_surface_(as11-40-5917).jpg), Public Domain).*
+
+![Buzz Aldrin's ribbed ILC Lunar Overshoe bootprint in cohesive angular lunar regolith (AS11-40-5877)](/assets/images/apollo/nasa-as11-bootprint.webp)
+*Buzz Aldrin's ribbed bootprint (`AS11-40-5877`): made by slip-on silicone-rubber ILC Lunar Overshoes worn over the smooth inner A7L pressure boots, pressing sharp, unweathered regolith grains together with zero moisture needed. Photo: NASA JSC ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Buzz_Aldrin%27s_bootprint_on_the_Moon,_AS11-40-5877.jpg), Public Domain).*
+:::
 
 ### Armstrong's smooth Smithsonian boot vs. the ribbed Moon footprints
 
@@ -142,6 +167,9 @@ Because it never flew through Earth's atmosphere, engineers chemically milled th
 - **The "C" rock:** A famous Apollo 16 image appears to show a letter "C" stamped on a lunar rock, supposedly a movie prop label. Inspecting the [Lunar and Planetary Institute original flight film scan (AS16-107-17446)](https://www.lpi.usra.edu/resources/apollo/frame/?AS16-107-17446) shows clean rock with zero markings. A tiny hair or fiber landed on a later copy negative during photo lab duplication.
 - **Film melting at 250 degrees Fahrenheit:** Lunar surface temperatures reach 250 degrees Fahrenheit only at lunar noon. Apollo landed during lunar morning when the Sun was low, and vacuum prevents convective heat transfer. Reflective camera housings and thermal blankets kept the 70mm film stock well inside its safe operating range.
 
+![Original uncropped Apollo 11 Hasselblad photograph of Buzz Aldrin showing Neil Armstrong and Lunar Module Eagle reflected in the gold visor (AS11-40-5903)](/assets/images/apollo/nasa-as11-visor.webp)
+*Original uncropped 70mm Hasselblad exposure (`AS11-40-5903`) showing crisp Réseau crosshairs, Lunar Module Eagle, and Neil Armstrong reflected in Buzz Aldrin's gold visor—with a single hard shadow source and zero studio light rigs. Photo: NASA / Neil Armstrong ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AS11-40-5903_-_Buzz_Aldrin_by_Neil_Armstrong_(full_frame).jpg), Public Domain).*
+
 ## Media, history, and technology claims
 
 ![Media, history, and technology panel covering lost telemetry tapes, Nixon landline call, lander power systems, 1972 program cancellation, and Apollo computer power](/assets/images/apollo/media-history-tech-panel.webp)
@@ -151,6 +179,9 @@ Because it never flew through Earth's atmosphere, engineers chemically milled th
 - **"Car-battery AC" and the Dutch petrified-wood rock:** The Lunar Module did not run a compressor air conditioner off car batteries. It used high-density silver-zinc batteries for power and cooled the cabin with a **water sublimator**, which exposed water to the vacuum of space through a porous metal plate so it froze and sublimated directly into vapor, dumping waste heat overboard. Separately, the petrified-wood rock discovered at the Rijksmuseum in 2009 was a private ambassadorial gift handed to former Dutch Prime Minister Willem Drees in 1969, mislabeled by his family after his death; it was never part of NASA's verified lunar sample distribution.
 - **Why we stopped going after 1972:** Funding ended the program, not physics. NASA's share of the U.S. federal budget peaked near 4.4 percent in 1966 during the Cold War space race and fell below 1 percent by 1974. Congress canceled Apollo 18, 19, and 20 before Apollo 17 even launched.
 - **"Less computing power than an iPhone":** Comparing the Apollo Guidance Computer (AGC) to a smartphone confuses deterministic real-time control with modern multimedia overhead. Integrating orbital state vectors and firing thrusters takes kilobytes of priority-scheduled code, not gigabytes of touchscreens, video codecs, and web browsers.
+
+![High-angle launch tower photograph of the Apollo 11 Saturn V rocket lifting off from Kennedy Space Center (S69-39961)](/assets/images/apollo/nasa-saturn-v-launch.webp)
+*Apollo 11 lifting off atop the 363-foot, 6.4-million-pound Saturn V at Launch Complex 39A on July 16, 1969 (`S69-39961`). We didn't "lose" the physics—Congress cut NASA's budget from 4.4% to under 1% and scrapped the specialized Saturn V production tooling after 1972. Photo: NASA Marshall Space Flight Center ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Apollo_11_Launched_Via_the_Saturn_V_Rocket-High_Angle_View.jpg), Public Domain).*
 
 ## Formal Lean 4.37.1 verification
 
@@ -194,9 +225,41 @@ Even if you discard every photograph and telemetry log NASA ever published, five
 
 1. **Lunar Laser Ranging (LLR):** University observatories fire pulsed lasers at the Apollo 11, 14, and 15 corner-cube retroreflectors and time the returning photons at 2.378 seconds (perigee, 356,500 km) to 2.713 seconds (apogee, 406,700 km). See the [Apache Point Observatory (APOLLO) Lunar Laser Ranging overview](https://www.apo.nmsu.edu/mainpage/apollo/lunarranging/).
 2. **Japan's JAXA SELENE (Kaguya) orbiter:** In 2008, JAXA reconstructed 3D terrain maps from its independent stereo camera and matched the horizon ridge profiles in Apollo 15 surface photos, while also photographing the bright rocket-exhaust halo at the Apollo 15 landing site. See the [JAXA Kaguya press release](https://global.jaxa.jp/press/2008/05/20080520_kaguya_e.html).
-3. **India's ISRO Chandrayaan-2 orbiter:** ISRO's Orbiter High Resolution Camera (OHRC) captured raw public imagery of the Apollo 11 and 12 descent stages and shadows at 0.32 meters per pixel. Anyone can download and inspect the raw files using the [ISRO Chandrayaan-2 OHRC raw processing guide](https://www.backyardastronomyguy.com/apollo-isro).
+3. **India's ISRO Chandrayaan-2 orbiter:** ISRO's Orbiter High Resolution Camera (OHRC) captured raw public imagery of the Apollo 11 and 12 descent stages and shadows at 0.32 meters per pixel. Anyone can download and inspect the raw files from [ISRO's PRADAN archive](https://www.isro.gov.in/media_isro/pdf/science/science_results_from_ch.pdf) using the [ISRO Chandrayaan-2 OHRC raw processing guide](https://www.backyardastronomyguy.com/apollo-isro).
 4. **High-resolution orbital mapping (LROC):** Multi-angle orbital images resolve descent stages, rover tracks, footpaths, and scientific instrument packages at the exact landing coordinates ([LROC Apollo 11](http://lroc.sese.asu.edu/featured_sites/59), [LROC Apollo 16](https://lroc.im-ldi.com/images/529), and [LROC landing site coordinates](http://lroc.sese.asu.edu/images/938)).
 5. **Cold War radio tracking and Antarctic lunar meteorites:** The USSR (NIP-16 Crimea), Jodrell Bank (UK), and Bochum Observatory tracked Apollo S-band Doppler signals from the Moon, and naturally fallen lunar meteorites discovered decades later in Antarctica (starting with ALHA 81005 in 1982) match the anhydrous mineralogy and oxygen-isotope ratios of the 382 kg Apollo sample archive.
+
+### Independent photographic gallery: India (ISRO), NASA LROC, and Apache Point
+
+:::gallery
+![India ISRO Chandrayaan-2 OHRC 0.32 m/px orbital photograph of the Apollo 11 Tranquility Base landing site](/assets/images/apollo/isro-ch2-apollo11.webp)
+*India's ISRO Chandrayaan-2 Orbiter High Resolution Camera (OHRC, 0.32 m/px) showing the Apollo 11 Eagle descent stage and its cast shadow in the Sea of Tranquility. Data: [ISRO / ISSDC PRADAN](https://www.isro.gov.in/media_isro/pdf/science/science_results_from_ch.pdf), processed from raw PDS4 OHRC files by [Marty McGuire](https://www.backyardastronomyguy.com/apollo-isro).*
+
+![India ISRO Chandrayaan-2 OHRC 0.32 m/px orbital photograph of the Apollo 12 Ocean of Storms landing site](/assets/images/apollo/isro-ch2-apollo12.webp)
+*ISRO Chandrayaan-2 OHRC (0.32 m/px) view of the Apollo 12 Intrepid descent stage, crater rim, and surrounding surface tracks in Oceanus Procellarum. Data: [ISRO / ISSDC PRADAN](https://www.isro.gov.in/media_isro/pdf/science/science_results_from_ch.pdf), processed by [Marty McGuire](https://www.backyardastronomyguy.com/apollo-isro).*
+:::
+
+:::gallery
+![Apache Point Observatory 3.5-meter telescope firing a 532 nm green laser beam toward the Moon for Lunar Laser Ranging](/assets/images/apollo/apo-laser-ranging.webp)
+*Apache Point Observatory's 3.5 m telescope in Sunspot, New Mexico, firing pulsed 532 nm green laser light at Apollo retroreflectors. Photo: Dan Long / [APOLLO Collaboration](http://physics.ucsd.edu/~tmurphy/apollo/) ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:D70050914_15_ApolloLLR.jpg)).*
+
+![Apollo 15 Laser Ranging Retroreflector (LRRR) array deployed on the lunar surface (AS15-85-11468)](/assets/images/apollo/nasa-as15-lrrr.webp)
+*The Apollo 15 corner-cube Laser Ranging Retroreflector (LRRR) sitting on the Moon (`AS15-85-11468`), still returning timed photon pulses to Earth observatories more than five decades later. Photo: NASA / David Scott ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ALSEP_AS15-85-11468.jpg), Public Domain).*
+:::
+
+:::gallery
+![NASA Lunar Reconnaissance Orbiter Camera (LROC) image of the Apollo 11 Tranquility Base landing site](/assets/images/apollo/lroc-apollo11.webp)
+*NASA LROC orbital image of Apollo 11 Tranquility Base showing the Eagle descent stage casting its shadow across Mare Tranquillitatis. Credit: NASA / GSFC / [Arizona State University LROC](https://lroc.im-ldi.com/image_tags/Apollo) ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:LRO_Apollo11_landing_site_369440main_lroc_apollo11_lrg.jpg), Public Domain).*
+
+![NASA LROC 2011 low-altitude orbital image of the Apollo 12 landing site showing Intrepid, Surveyor 3, and astronaut footpaths](/assets/images/apollo/lroc-apollo12.webp)
+*NASA LROC (2011 low-altitude pass) over Apollo 12 resolving the Intrepid descent stage, ALSEP instruments, Surveyor 3 crater, and dark astronaut footpaths in the dust. Credit: NASA / GSFC / ASU ([Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:LM-6_Intrepid), Public Domain).*
+
+![NASA LROC orbital image of the Apollo 14 Fra Mauro landing site showing Antares and equipment cart tracks](/assets/images/apollo/lroc-apollo14.webp)
+*NASA LROC view of Apollo 14 at Fra Mauro showing the Antares descent stage and twin tracks from the Modularized Equipment Transporter (MET). Credit: NASA / GSFC / ASU ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:LRO_Apollo14_landing_site_369441main_lroc_apollo14_lrg.jpg), Public Domain).*
+
+![NASA LROC 2011 low-altitude orbital image of the Apollo 17 Taurus-Littrow landing site showing Challenger, Lunar Rover, and rover tracks](/assets/images/apollo/lroc-apollo17.webp)
+*NASA LROC (2011 low-periapse pass) over Apollo 17 in Taurus-Littrow Valley resolving the Challenger descent stage, parked Lunar Roving Vehicle, ALSEP array, and twin wheel tracks across the valley floor. Credit: NASA / GSFC / ASU ([NASA Science APOD](https://science.nasa.gov/image-article/apod-2011-september-8-apollo-17-site-a-sharper-view/), Public Domain).*
+:::
 
 ## Frequently asked questions
 

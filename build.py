@@ -16,7 +16,7 @@ POSTS_DIR = ROOT / "posts"
 ASSETS_DIR = ROOT / "assets"
 DIST_DIR = ROOT / "dist"
 CONFIG_PATH = ROOT / "site.config.json"
-CSS_VERSION = "v5"
+CSS_VERSION = "v6"
 INDEXNOW_KEY = "7f1e23f19c00ede5959030777ef4227b"
 
 
@@ -73,6 +73,34 @@ def render_markdown(md: str) -> str:
         stripped = lines[i].strip()
         if not stripped:
             i += 1
+            continue
+        if stripped == ":::gallery":
+            gal_lines = []
+            i += 1
+            while i < n and lines[i].strip() != ":::":
+                gal_lines.append(lines[i])
+                i += 1
+            i += 1
+            out.append(f'<div class="photo-grid-2">{render_markdown(chr(10).join(gal_lines))}</div>')
+            continue
+        m_img = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", stripped)
+        if m_img:
+            alt_txt, src_url = m_img.group(1), m_img.group(2)
+            caption_html = ""
+            j = i + 1
+            while j < n and not lines[j].strip():
+                j += 1
+            if j < n and lines[j].strip().startswith("*") and lines[j].strip().endswith("*") and not lines[j].strip().startswith("**") and len(lines[j].strip()) > 2:
+                cap_raw = lines[j].strip()[1:-1].strip()
+                caption_html = f"<figcaption>{render_inline(cap_raw)}</figcaption>"
+                i = j + 1
+            else:
+                i += 1
+            out.append(
+                f'<figure class="editorial-figure">'
+                f'<img src="{html.escape(src_url, quote=True)}" alt="{html.escape(alt_txt, quote=True)}" loading="lazy">'
+                f'{caption_html}</figure>'
+            )
             continue
         if stripped.startswith("```"):
             code_lines = []
@@ -136,6 +164,18 @@ def render_markdown(md: str) -> str:
             i += 1
         out.append(f"<p>{render_inline(' '.join(para))}</p>")
     return "\n".join(out)
+
+
+def extract_images(md: str) -> list[tuple[str, str]]:
+    """Extract (src, alt) pairs for all embedded Markdown images for JSON-LD and Google Image Sitemap."""
+    imgs: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for m in re.finditer(r"!\[([^\]]*)\]\(([^)]+)\)", md):
+        alt_txt, src = m.group(1).strip(), m.group(2).strip()
+        if src not in seen:
+            seen.add(src)
+            imgs.append((src, alt_txt))
+    return imgs
 
 
 def extract_faqs(md: str) -> list[tuple[str, str]]:
@@ -327,6 +367,7 @@ def load_posts(cfg: dict) -> list[dict]:
                 "ads": ads_flag,
                 "body_md": body,
                 "faqs": extract_faqs(body),
+                "images": extract_images(body),
                 "body_html": render_markdown(body),
             }
         )
@@ -523,12 +564,17 @@ def build() -> None:
     # 3. Article pages (Article + BreadcrumbList + AudioObject + FAQPage JSON-LD)
     for p in posts:
         og_img_abs = p["og_image"] if p["og_image"].startswith("http") else f"{base_url}{p['og_image']}"
+        ld_images = [og_img_abs] + [
+            (src if src.startswith("http") else f"{base_url}{src}")
+            for src, _ in p["images"]
+            if (src if src.startswith("http") else f"{base_url}{src}") != og_img_abs
+        ]
         article_ld: dict[str, object] = {
             "@context": "https://schema.org",
             "@type": "Article",
             "headline": p["title"],
             "description": p["summary"],
-            "image": og_img_abs,
+            "image": ld_images if len(ld_images) > 1 else og_img_abs,
             "datePublished": p["date"],
             "dateModified": today_iso,
             "wordCount": p["words"],
@@ -684,18 +730,28 @@ def build() -> None:
 
     # 5. RSS, Sitemap (with lastmod), robots.txt (all AI crawlers), llms.txt & llms-full.txt
     write_rss(DIST_DIR / "feed.xml", cfg, cfg["site_name"], main_posts)
-    sitemap_entries = [
-        ("/", today_iso),
-        ("/about/", today_iso),
-    ] + [(f"/{c['slug']}/", today_iso) for c in cfg["categories"]] + [
-        (p["url"], p["date"]) for p in posts
-    ] + [
-        ("/assets/papers/apollo-first-principles-audit.pdf", "2026-12-31"),
-    ]
+    sitemap_urls: list[str] = []
+    for u, lm in [("/", today_iso), ("/about/", today_iso)] + [(f"/{c['slug']}/", today_iso) for c in cfg["categories"]]:
+        sitemap_urls.append(f"  <url><loc>{base_url}{u}</loc><lastmod>{lm}</lastmod></url>")
+    for p in posts:
+        img_tags = []
+        for src, alt_txt in p["images"]:
+            img_abs = src if src.startswith("http") else f"{base_url}{src}"
+            cap_xml = f"<image:caption>{html.escape(alt_txt)}</image:caption>" if alt_txt else ""
+            img_tags.append(f"    <image:image><image:loc>{html.escape(img_abs)}</image:loc>{cap_xml}</image:image>")
+        if img_tags:
+            sitemap_urls.append(
+                f"  <url>\n    <loc>{base_url}{p['url']}</loc>\n    <lastmod>{today_iso}</lastmod>\n"
+                + "\n".join(img_tags)
+                + "\n  </url>"
+            )
+        else:
+            sitemap_urls.append(f"  <url><loc>{base_url}{p['url']}</loc><lastmod>{p['date']}</lastmod></url>")
+    sitemap_urls.append(f"  <url><loc>{base_url}/assets/papers/apollo-first-principles-audit.pdf</loc><lastmod>2026-12-31</lastmod></url>")
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "\n".join(f"  <url><loc>{base_url}{u}</loc><lastmod>{lm}</lastmod></url>" for u, lm in sitemap_entries)
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+        + "\n".join(sitemap_urls)
         + "\n</urlset>\n"
     )
     (DIST_DIR / "sitemap.xml").write_text(sitemap, encoding="utf-8")

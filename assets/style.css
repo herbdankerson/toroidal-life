@@ -634,3 +634,57 @@ a {
   border-color: var(--cat-cosmology);
   color: var(--cat-cosmology);
 }
+
+/* Archival Figures & Side-by-Side Photo Grids */
+.editorial-figure {
+  margin: 22px 0 28px;
+  border: 1px solid var(--rule);
+  background: var(--bg-subtle);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.editorial-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: var(--bg-dark);
+}
+.editorial-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--ink-muted);
+  padding: 10px 14px;
+  border-top: 1px solid var(--rule);
+}
+.editorial-figure figcaption a {
+  color: var(--cat-cosmology);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.photo-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 22px 0 28px;
+}
+.photo-grid-2 .editorial-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.photo-grid-2 .editorial-figure img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.photo-grid-2 .editorial-figure figcaption {
+  flex: 1;
+}
+@media (max-width: 680px) {
+  .photo-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
