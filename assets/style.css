@@ -574,3 +574,55 @@ a {
 }
 .site-footer a { color: var(--ink-on-dark-muted); }
 .site-footer a:hover { color: #ffffff; }
+
+/* Audio Briefing & Research Downloads */
+.audio-card {
+  margin: 18px 0 28px;
+  padding: 16px 18px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--cat-cosmology);
+}
+.audio-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.audio-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cat-cosmology);
+}
+.audio-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.audio-card audio {
+  width: 100%;
+  height: 38px;
+}
+.rail-files {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rail-file-link {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 9px 11px;
+  border: 1px solid var(--rule);
+  background: var(--bg-subtle);
+  color: var(--ink);
+  transition: border-color 0.2s ease;
+}
+.rail-file-link:hover {
+  border-color: var(--cat-cosmology);
+  color: var(--cat-cosmology);
+}

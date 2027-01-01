@@ -16,7 +16,7 @@ POSTS_DIR = ROOT / "posts"
 ASSETS_DIR = ROOT / "assets"
 DIST_DIR = ROOT / "dist"
 CONFIG_PATH = ROOT / "site.config.json"
-CSS_VERSION = "v3"
+CSS_VERSION = "v4"
 
 
 def load_config() -> dict:
@@ -242,6 +242,7 @@ def page_shell(
         <a href="/macro/">Macro &amp; Data</a> &middot;
         <a href="/loops/">Systems</a> &middot;
         <a href="/cannabis/">Cannabis Notes</a> &middot;
+        <a href="/llms.txt">llms.txt</a> &middot;
         <a href="/feed.xml">RSS</a>
       </div>
     </div>
@@ -276,6 +277,10 @@ def load_posts(cfg: dict) -> list[dict]:
                 "credit": str(meta.get("credit", "")),
                 "stats": parse_stats(str(meta.get("stats", ""))),
                 "summary": str(meta.get("summary", "")),
+                "audio": str(meta.get("audio", "")),
+                "audio_title": str(meta.get("audio_title", "Audio Deep Dive")),
+                "pdf": str(meta.get("pdf", "")),
+                "lean": str(meta.get("lean", "")),
                 "read_min": read_min,
                 "ads": ads_flag,
                 "body_html": render_markdown(body),
@@ -397,8 +402,8 @@ def build() -> None:
             <div class="ledger-lbl">Initial capital floor to launch a bank</div>
           </div>
           <div class="ledger-item" style="border-left-color:#60a5fa;">
-            <div class="ledger-val">T&sup3; Topology</div>
-            <div class="ledger-lbl">Closed-loop boundary geometry focus</div>
+            <div class="ledger-val">105.0x Gap</div>
+            <div class="ledger-lbl">Lunar vacuum vs. Earth air regolith range</div>
           </div>
         </div>
       </div>
@@ -459,6 +464,29 @@ def build() -> None:
             f'<div class="rail-stat"><div class="rail-stat-val">{html.escape(v)}</div><div class="rail-stat-lbl">{html.escape(l)}</div></div>'
             for v, l in p["stats"]
         )
+        rail_files = []
+        if p["pdf"]:
+            rail_files.append(f'<a class="rail-file-link" href="{html.escape(p["pdf"], quote=True)}" download>Download Technical Paper (PDF)</a>')
+        if p["lean"]:
+            rail_files.append(f'<a class="rail-file-link" href="{html.escape(p["lean"], quote=True)}" download>Inspect Lean 4.37.1 Proofs (.lean)</a>')
+        if p["audio"]:
+            rail_files.append(f'<a class="rail-file-link" href="{html.escape(p["audio"], quote=True)}" download>Download Audio Deep Dive (.m4a)</a>')
+        rail_files_html = ""
+        if rail_files:
+            rail_files_html = f'<div class="rail-files"><div class="rail-title" style="margin-top:22px;">Research Files</div>{"".join(rail_files)}</div>'
+
+        audio_html = ""
+        if p["audio"]:
+            audio_html = f"""<div class="audio-card">
+              <div class="audio-card-head">
+                <span class="audio-badge">Audio Briefing</span>
+                <span class="audio-title">{html.escape(p['audio_title'])}</span>
+              </div>
+              <audio controls preload="metadata" src="{html.escape(p['audio'], quote=True)}">
+                Your browser does not support embedded audio. <a href="{html.escape(p['audio'], quote=True)}">Download the recording</a>.
+              </audio>
+            </div>"""
+
         credit_html = f'<div class="photo-credit">{html.escape(p["credit"])}</div>' if p["credit"] else ""
         ad_slot = ""
         if p["ads"] and cfg["monetization"].get("display_ads_slot_html"):
@@ -477,12 +505,14 @@ def build() -> None:
                 <img src="{html.escape(p['cover'], quote=True)}" alt="{html.escape(p['title'], quote=True)}">
               </div>
               {credit_html}
+              {audio_html}
               <div class="article-body">{p['body_html']}</div>
               {ad_slot}
             </div>
             <aside class="article-rail">
               <div class="rail-title">Key Figures</div>
               {rail_stats or '<div class="rail-stat-lbl">Primary-source dispatch</div>'}
+              {rail_files_html}
               <div style="margin-top:20px;">
                 <a class="byline" href="/{p['category']}/">&larr; Back to {html.escape(p['category_name'])}</a>
               </div>
@@ -524,7 +554,7 @@ def build() -> None:
         encoding="utf-8",
     )
 
-    # 5. RSS & Sitemap
+    # 5. RSS, Sitemap, robots.txt & llms.txt
     write_rss(DIST_DIR / "feed.xml", cfg, cfg["site_name"], main_posts)
     base_url = cfg["base_url"].rstrip("/")
     urls = ["/", "/about/"] + [f"/{c['slug']}/" for c in cfg["categories"]] + [p["url"] for p in posts]
@@ -535,7 +565,29 @@ def build() -> None:
         + "\n</urlset>\n"
     )
     (DIST_DIR / "sitemap.xml").write_text(sitemap, encoding="utf-8")
-    (DIST_DIR / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base_url}/sitemap.xml\n", encoding="utf-8")
+    robots = (
+        "User-agent: *\nAllow: /\n\n"
+        "User-agent: GPTBot\nAllow: /\n\n"
+        "User-agent: ChatGPT-User\nAllow: /\n\n"
+        "User-agent: ClaudeBot\nAllow: /\n\n"
+        "User-agent: PerplexityBot\nAllow: /\n\n"
+        "User-agent: Google-Extended\nAllow: /\n\n"
+        f"Sitemap: {base_url}/sitemap.xml\n"
+    )
+    (DIST_DIR / "robots.txt").write_text(robots, encoding="utf-8")
+
+    llms_lines = [
+        f"# {cfg['site_name']}",
+        "",
+        f"> {cfg['tagline']}",
+        "",
+        f"Author: {cfg['author']} ({cfg['contact_email']})",
+        "",
+        "## Published Articles",
+    ]
+    for p in main_posts:
+        llms_lines.append(f"- [{p['title']}]({base_url}{p['url']}): {p['summary']}")
+    (DIST_DIR / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
     print(f"Built {len(main_posts)} main posts + {len(posts) - len(main_posts)} isolated posts")
 
 

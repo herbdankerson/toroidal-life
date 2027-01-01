@@ -1,0 +1,243 @@
+---
+title: "Moon Landing Physics Audit: 20 Viral Claims"
+date: 2026-12-31
+category: cosmology
+featured: true
+cover: /assets/images/cover-apollo-audit.svg
+credit: "Diagram: Toroidal.life Physics Audit (SciPy ODE + Lean 4.37.1)"
+stats: "20 | Viral Claims Audited; 105.0x | Moon vs. Earth Dust Range; 0.18-1.14 rad | Apollo Crew Doses (LD50 ~450); 0 sorry | Lean 4.37.1 Proof Gaps"
+summary: "A zero-NASA first-principles physics, engineering, and third-party orbital audit of the 20 most shared Apollo Moon landing claims, backed by Python ballistics, Lean 4.37.1 proofs, and a 63-minute audio deep dive."
+audio: /assets/audio/why-moon-landing-hoaxes-fail-physics.m4a
+audio_title: "Why Moon Landing Hoaxes Fail Physics (63-Min NotebookLM Deep Dive)"
+pdf: /assets/papers/apollo-first-principles-audit.pdf
+lean: /assets/papers/ApolloPhysicsVerification.lean
+ads: true
+tags: apollo, moon-landing, physics, ballistics, lean4, optics, radiation, primary-data
+---
+
+In July 1969, at the height of the Cold War, the Soviet Union operated a classified deep-space radar and radio tracking station in Crimea known as NIP-16. Soviet engineers tracked Apollo 11 all the way to lunar orbit and listened to its S-band telemetry directly from the Moon. If the United States had staged the landing in a studio, Moscow had both the instruments to prove it and every political incentive on Earth to expose it immediately. They never disputed a single mission.
+
+You do not have to trust NASA, or even Cold War history, to verify whether astronauts walked on the Moon. Every major argument against the Apollo landings makes a testable claim about basic physics, camera exposure, engineering specs, or orbital data. When you run the numbers yourself, verify the core inequalities in a formal proof assistant, and cross-check independent lunar missions from Japan, India, and university observatories, all 20 of the most shared Moon landing skepticism claims fail on measurable math.
+
+## Audio chapter guide (63-minute deep dive)
+
+The embedded audio briefing above walks through every calculation and source in this audit. Every figure spoken in the recording was transcribed with local speech-to-text and cross-checked against our Python calculations and Lean 4.37.1 bounds.
+
+- **00:00** Cold War verification: Soviet NIP-16 radar in Crimea and why the "zero-NASA" rule works
+- **05:00** Why vacuum intuition breaks down: mass, light, and heat without air
+- **10:00** The 105x dust ballistics proof: why slow-motion Earth footage mathematically collapses
+- **15:00** Nozzle exit pressure (1.31 psi) and compacted sub-regolith: why there is no blast crater
+- **20:00** The "floppy" Lunar Module hatch, Whipple-style sacrificial bumper skin, and smooth Smithsonian boots
+- **25:00** Silver-zinc power, vacuum water sublimators, and fabric-restrained 3.7 psi spacesuits
+- **30:00** Daylight Hasselblad optics: why stars sit 6 to 10+ stops below sunlit lunar dirt
+- **35:00** Sloped lunar terrain and why one Sun casts diverging 2D shadows
+- **40:00** Van Allen radiation path integrals: 0.18 to 1.14 rad in medical and occupational context
+- **45:00** "Lost technology," scrapped Saturn V tooling, and post-1972 budget economics
+- **55:00** Independent orbital proof: India's Chandrayaan-2 (0.32 m/px), Japan's Kaguya, and weekly Lunar Laser Ranging
+
+## Why this audit starts from zero institutional trust
+
+Scroll through Instagram Reels, YouTube, or Facebook groups today and anti-Apollo clips outnumber physics explanations by roughly ten to one. Several single Reels questioning the landings carry more than 300,000 likes and tens of thousands of comments. Most rebuttals fail because they ask readers to take an agency's word for it.
+
+We used a stricter standard. Every claim below is tested against three checks:
+
+1. First-principles physics and engineering math that anyone can reproduce in Python, paired with machine-checked algebraic bounds in Lean 4.37.1 ([ApolloPhysicsVerification.lean](/assets/papers/ApolloPhysicsVerification.lean)).
+2. Primary flight hardware documentation from Grumman, ILC, and museum archives.
+3. Independent third-party data collected by foreign space agencies and ground observatories.
+
+## Physics and ballistics tests anyone can run at home
+
+![Physics and ballistics audit panel covering Van Allen belts, star exposure, shadow divergence, flag motion, and vacuum dust parabolas](/assets/images/apollo/physics-ballistics-panel.webp)
+
+### 1. Vacuum dust ballistics vs. slow-motion Earth footage
+
+One of the oldest claims says Apollo rover and walking clips were filmed on Earth at 1g and slowed down by half, or assisted by hidden wires. You cannot fake lunar dust with slow motion on Earth because air drag changes the shape of a dust arc, not just its playback speed.
+
+Take a typical 70-micrometer lunar regolith grain (density 3,000 kg/m^3) kicked up at 3.5 m/s at a 45-degree angle. In a lunar vacuum (gravity 1.62 m/s^2, zero air drag), the grain follows a clean parabola:
+
+- Horizontal range: **7.562 meters**
+- Peak height: **1.890 meters**
+- Flight time: **3.055 seconds**
+
+Run the exact same grain at the exact same launch speed in Earth air (gravity 9.81 m/s^2, standard Schiller-Naumann aerodynamic drag). Air resistance kills its forward velocity almost immediately:
+
+- Horizontal range: **0.072 meters** (7.2 centimeters)
+- Peak height: **0.049 meters** (4.9 centimeters)
+- Flight time: **0.236 seconds**
+- Terminal settling velocity: **0.443 m/s**
+
+That is a **105.0x difference in horizontal distance**. On Earth, fine dust kicked off a rover wheel stops dead in midair and hangs in a turbulent billowing cloud. In Apollo 15, 16, and 17 rover footage, every dust grain arcs cleanly outward and slams back to the ground in a sharp sheet with zero lingering cloud. To film that on Earth, you would need a hard-vacuum chamber hundreds of meters wide in 1971, which did not exist then and still does not exist today.
+
+### 2. Van Allen radiation belts: path integral vs. peak flux
+
+A viral claim insists the Van Allen belts are a lethal wall of radiation that would have killed the crew and ruined their film. This confuses instantaneous peak flux inside the inner belt with the total integrated dose absorbed along an inclined, high-speed trajectory.
+
+Apollo trajectories intentionally climbed north or south of the densest inner proton core and crossed the belts at roughly 10 km/s, spending less than an hour in the main flux region. Total dose is the time integral of flux attenuated by the aluminum hull and equipment bays. According to [NASA's Space Faring: The Radiation Challenge](https://www.nasa.gov/wp-content/uploads/2017/04/radiationchallenge.pdf), the measured skin doses for Apollo crews were:
+
+| Mission | Measured crew skin dose (rad) | Reference benchmark |
+| :--- | :--- | :--- |
+| Apollo 11 | 0.18 | Chest CT scan: ~0.7 rad |
+| Apollo 12 | 0.58 | Annual U.S. radiation worker limit: 5.0 rad |
+| Apollo 14 | 1.14 | Acute lethal dose (LD50): ~450 rad |
+| Apollo 15 | 0.30 | |
+| Apollo 16 | 0.51 | |
+| Apollo 17 | 0.55 | |
+
+Even the highest mission dose (Apollo 14 at 1.14 rad) sat more than 390 times below the acute lethal dose and under a quarter of the annual legal limit for a nuclear plant worker.
+
+### 3. Why no stars appear in daylight lunar photos
+
+Every Apollo surface landing took place during the lunar morning, with the Sun shining directly on gray regolith and white spacesuits with zero atmospheric haze to soften it. Astronauts shot their Hasselblad 70mm cameras at daylight exposures (typically 1/250 s at f/11 on ISO 160 film).
+
+Running the optical radiometry for a 60 mm f/11 lens (assuming a 25-micrometer point-spread spot on film) gives the exact irradiance gap:
+
+- Sunlit lunar regolith (albedo 0.12, 127,000 lux illumination): **31.49 lux** at the film plane.
+- Sirius, the brightest star in the night sky (visual magnitude -1.46): **0.464 lux** at the film plane, which is 67.9 times dimmer (**6.08 stops** below the dirt and roughly 8.9 stops below a white spacesuit).
+- A standard bright magnitude +2.0 star: **0.019 lux** at the film plane, which is 1,643 times dimmer (**10.68 stops** below the dirt and roughly 13.5 stops below a white suit).
+
+Color reversal film from 1969 had roughly 5 to 6 stops of usable dynamic range. Any exposure fast enough to keep the ground and suits from blowing out into solid white drops stars below the film's recording floor. You can verify this tonight: step under a bright stadium floodlight, expose your phone camera for a friend in a white jacket, and try to capture stars in the dark sky behind them.
+
+### 4. Diverging shadows from a single light source
+
+Critics point to photographs where shadows of astronauts and rocks angle in different directions and argue that studio spotlights caused the spread. Parallel 3D rays cast onto uneven 3D terrain do not stay parallel in a 2D photograph.
+
+With a low morning Sun at 14 degrees elevation, a 15-degree cross-slope in the lunar ground produces more than **7.6 degrees of apparent 2D shadow divergence** from a single distant light source. You can reproduce the exact same effect outdoors on any sunny morning by standing next to a hill or curb.
+
+## Lander and suit engineering specs that fool millions online
+
+![Lander and suit engineering specs panel covering missing blast crater, smooth boot soles, thin hatch structure, tinfoil MLI, and suit pressure integrity](/assets/images/apollo/lander-suit-panel.webp)
+
+### Touchdown nozzle pressure and compacted sub-regolith
+
+The Lunar Module Descent Engine (LMDE) could produce 10,125 pounds of thrust at full power, yet the regolith beneath the lander shows no deep crater. By final hover and touchdown, the engine throttled down to roughly 3,000 lbf (13,345 N) to balance the lander's lunar weight.
+
+Spread across the 1.37-meter exit nozzle, the average exit pressure is only **9.05 kPa (1.31 psi)**, less than one-tenth of Earth's sea-level air pressure. Because there is zero atmospheric backpressure on the Moon, the exhaust plume expands rapidly sideways the instant it leaves the bell. That low-pressure radial flow scoured away the thin layer of loose surface dust (leaving a bright reflectance halo visible from orbit) while leaving the densely compacted sub-regolith underneath untouched, soil locked together by billions of years of micrometeoroid impacts.
+
+### Armstrong's smooth Smithsonian boot vs. the ribbed Moon footprints
+
+A viral photo compares Neil Armstrong's ribbed footprint on the Moon with the smooth-soled spacesuit boot displayed at the Smithsonian National Air and Space Museum. Both are real, and there is no contradiction.
+
+The smooth boot on display is the inner A7L pressure boot. Before stepping onto the lunar surface, astronauts slipped heavy, blue-gray silicone-rubber **ILC Lunar Overshoes** with deep horizontal tread ribs right over their inner pressure boots. Those overshoes were left behind on the lunar surface to save weight for the ascent back to orbit.
+
+### The "floppy" thin Lunar Module hatch and sacrificial bumper skin
+
+Several high-engagement clips mock video of astronauts closing the Lunar Module hatch, pointing out how thin and flexible the outer panels look. As documented in the [Grumman / NASA Lunar Module structural specifications (LM04)](https://apollojournals.org/alsj/LM04_Lunar_Module_ppLV1-17.pdf) and the [Aircraft Engine Historical Society Lunar Module hatch seal archive](https://www.enginehistory.org/Rockets/RPE09.40/RPE09.40.shtml), the Lunar Module was the first crewed spacecraft engineered to operate exclusively in vacuum.
+
+Because it never flew through Earth's atmosphere, engineers chemically milled the outer micrometeoroid skin down to 0.004 to 0.008 inches thick. That outer skin was not the pressure hull; its job was to act as a Whipple-style sacrificial bumper that shattered high-speed micrometeoroids before they could reach the rigid pressure hull behind it. The hatch itself was an inward-opening aircraft plug door: once the crew closed it and repressurized the cabin to roughly 5 psi, internal air pressure forced the door harder against its silicone gasket, sealing it tight.
+
+### Bursting rubber seals and "tinfoil" walls
+
+- **Bursting rubber suit seals:** Critics argue that rubber bladders should inflate like a balloon and pop in a hard vacuum. A7L spacesuits did not use unrestrained rubber. They operated at only 3.7 psi of pure oxygen inside a braided nylon and Dacron restraint layer engineered to hold the suit's shape against pressure.
+- **"Tinfoil" lander walls:** The gold foil wrapped around the descent stage was multi-layer insulation (MLI) made of crinkled Kapton and aluminized Mylar. In vacuum, heat moves mainly by radiation, not air currents. Crinkling the layers minimized point-to-point conductive contact while reflecting solar heat.
+
+## Photography and optics myths
+
+![Photography and optics evidence panel covering Apollo 17 liftoff camera tracking, first step MESA camera, crosshair bleed, the C rock, and film heat resistance](/assets/images/apollo/photography-optics-panel.webp)
+
+- **The Apollo 17 liftoff camera pan:** The lunar rover carried a Ground-Commanded Television Assembly controlled by Ed Fendell in Houston. Because the liftoff countdown was known to the second, Fendell sent the tilt-up command roughly 1.3 seconds early to cancel out the one-way radio light delay. Apollo 15 and 16 attempts partially missed the frame; Apollo 17 nailed the timing on the third try.
+- **Who filmed Armstrong stepping off the ladder?** No camera operator was standing on the Moon. Armstrong pulled a D-ring lanyard that dropped the Modularized Equipment Stowage Assembly (MESA) tray from the side of the descent stage, swinging a pre-aimed black-and-white TV camera into position.
+- **Crosshairs behind objects:** The black Réseau fiducial crosses etched onto the camera's glass plate sometimes disappear behind bright white suit edges or rover antennas. This is silver-halide emulsion halation: bright white highlights overexpose and bleed laterally across the thin black line, especially on lower-resolution prints.
+- **The "C" rock:** A famous Apollo 16 image appears to show a letter "C" stamped on a lunar rock, supposedly a movie prop label. Inspecting the [Lunar and Planetary Institute original flight film scan (AS16-107-17446)](https://www.lpi.usra.edu/resources/apollo/frame/?AS16-107-17446) shows clean rock with zero markings. A tiny hair or fiber landed on a later copy negative during photo lab duplication.
+- **Film melting at 250 degrees Fahrenheit:** Lunar surface temperatures reach 250 degrees Fahrenheit only at lunar noon. Apollo landed during lunar morning when the Sun was low, and vacuum prevents convective heat transfer. Reflective camera housings and thermal blankets kept the 70mm film stock well inside its safe operating range.
+
+## Media, history, and technology claims
+
+![Media, history, and technology panel covering lost telemetry tapes, Nixon landline call, lander power systems, 1972 program cancellation, and Apollo computer power](/assets/images/apollo/media-history-tech-panel.webp)
+
+- **"Lost technology" and erased tapes:** NASA did not lose the blueprint to reach the Moon, nor did it erase the mission archive. What got overwritten during a 1980s tape shortage were the backup 1-inch magnetic telemetry tapes carrying raw Apollo 11 slow-scan TV (SSTV) data, while broadcast recordings, 70mm film, and 16mm data film survived intact. We cannot simply build another Saturn V because the specialized factory tooling and supplier lines were scrapped after 1972.
+- **Nixon's "landline" phone call:** The Oval Office desk handset did not dial the Moon directly. The White House telephone line patched into Mission Control in Houston, where audio engineers routed the signal onto NASA's Unified S-band radio link and beamed it to the Lunar Module through 210-foot deep-space parabolic dishes at Goldstone and Parkes.
+- **"Car-battery AC" and the Dutch petrified-wood rock:** The Lunar Module did not run a compressor air conditioner off car batteries. It used high-density silver-zinc batteries for power and cooled the cabin with a **water sublimator**, which exposed water to the vacuum of space through a porous metal plate so it froze and sublimated directly into vapor, dumping waste heat overboard. Separately, the petrified-wood rock discovered at the Rijksmuseum in 2009 was a private ambassadorial gift handed to former Dutch Prime Minister Willem Drees in 1969, mislabeled by his family after his death; it was never part of NASA's verified lunar sample distribution.
+- **Why we stopped going after 1972:** Funding ended the program, not physics. NASA's share of the U.S. federal budget peaked near 4.4 percent in 1966 during the Cold War space race and fell below 1 percent by 1974. Congress canceled Apollo 18, 19, and 20 before Apollo 17 even launched.
+- **"Less computing power than an iPhone":** Comparing the Apollo Guidance Computer (AGC) to a smartphone confuses deterministic real-time control with modern multimedia overhead. Integrating orbital state vectors and firing thrusters takes kilobytes of priority-scheduled code, not gigabytes of touchscreens, video codecs, and web browsers.
+
+## Formal Lean 4.37.1 verification
+
+To separate exact algebraic inequalities from numerical ODE modeling, we formalized the core bounds of this audit in Lean 4.37.1 ([ApolloPhysicsVerification.lean](/assets/papers/ApolloPhysicsVerification.lean), zero `sorry`, zero external axioms). The file machine-checks six results:
+
+1. **Vacuum ballistics & drag gap:** Exact lunar vacuum range lies strictly inside `(7.56, 7.57) m`, peak height lies inside `(1.890, 1.891) m`, gravity alone exceeds a `6x` range multiplier, and Schiller-Naumann Earth air drag (`72 mm`) pushes the ratio strictly above `105x`.
+2. **Van Allen dose bounds:** Fast transit monotonically lowers integrated dose bounds, and all six measured Apollo 11 to 17 crew skin doses (`0.18` to `1.14 rad`) sit strictly more than `390x` below acute `LD50` (`450 rad`) and well below the `5.0 rad` annual occupational limit.
+3. **Photographic stop gap:** Sirius (`0.464 lux`) is strictly more than `6` stops (`2^6 = 64x`) dimmer than sunlit lunar regolith (`31.49 lux`), and a mag `+2.0` star (`0.019 lux`) is strictly more than `10` stops (`2^10 = 1024x`) dimmer.
+4. **Nozzle exit pressure:** `13,345 N` over `1.474 m^2` sits strictly inside `(9.05, 9.06) kPa`, less than `1/10` of Earth sea-level atmospheric pressure.
+5. **Inward plug door seal:** Positive cabin pressure differential `(P_in - P_out) > 0` over hatch area `A > 0` yields a strictly positive and monotonically increasing inward gasket seating force.
+6. **Lunar Laser Ranging light time:** Round-trip photon time `2d/c` sits strictly inside `(2.378, 2.379) s` at perigee (`356,500 km`) and `(2.713, 2.714) s` at apogee (`406,700 km`).
+
+## Complete 20-claim viral audit table
+
+| # | Viral claim | Physical or historical reality | Quantitative check |
+| :--- | :--- | :--- | :--- |
+| 1 | Van Allen radiation belts | Fast inclined transit integral, not stationary exposure | Crew doses 0.18 to 1.14 rad vs. ~450 rad LD50 |
+| 2 | No stars in lunar sky | Daylight exposure (1/250 s, f/11) on bright regolith | Sirius is 6.08 stops dimmer; mag +2 stars 10.68 stops dimmer |
+| 3 | Diverging shadows | 3D perspective on sloped lunar terrain | 15 deg cross-slope at 14 deg Sun yields 7.6+ deg divergence |
+| 4 | Waving flag | Horizontal crossbar plus zero air drag | Oscillates after touch, then sits motionless across frames |
+| 5 | Slow-motion / wires | Vacuum ballistics vs. Earth aerodynamic drag | 70 um dust flies 7.562 m on Moon vs. 0.072 m in Earth air (105x) |
+| 6 | No blast crater | Low-pressure vacuum plume + compacted sub-regolith | Touchdown nozzle exit pressure is 9.05 kPa (1.31 psi) |
+| 7 | Smooth Smithsonian boot | Inner A7L pressure boot vs. slip-on overshoe | Ribbed ILC Lunar Overshoes slipped over boot and stayed on Moon |
+| 8 | "Floppy" thin LM hatch | Sacrificial bumper skin + inward-opening plug door | 0.004 to 0.008 in outer skin; 5 psi cabin pushes hatch into seal |
+| 9 | "Tinfoil" lander | Multi-layer Kapton/Mylar thermal insulation (MLI) | Crinkled layers cut conduction in radiation-dominated vacuum |
+| 10 | Apollo 17 camera pan | Ground-Commanded TV Assembly from Houston | Ed Fendell led 1.3 s lag using countdown; A15/A16 partially missed |
+| 11 | Who filmed Armstrong? | Exterior fold-down MESA TV camera | Released via lanyard from the descent stage exterior |
+| 12 | Crosshairs behind objects | Silver-halide emulsion halation / bleed | Bright white highlights wash out thin black lines on low-res copies |
+| 13 | The "C" rock | Copy-negative dust/hair artifact | Original LPI flight scan AS16-107-17446 shows no "C" |
+| 14 | Film melting at 250 F | Lunar morning landings plus zero air convection | Low Sun angles and thermal housings kept film well below limits |
+| 15 | "Lost tech" / tapes | SSTV backup tape reuse plus scrapped tooling | Only A11 SSTV backups reused in 1980s; Saturn V tooling scrapped |
+| 16 | Bursting rubber seals | Fabric-restrained pressure bladder vs. balloon | Braided nylon/Dacron restraint held 3.7 psi pure O2 |
+| 17 | Nixon's "landline" call | Telephone patch to S-band deep-space dishes | Oval Office line routed via Houston to 210-ft Goldstone/Parkes dishes |
+| 18 | "Car-battery AC" & wood rock | Vacuum water sublimator & private gift | Silver-zinc batteries + sublimator; Dutch wood rock never NASA's |
+| 19 | Why stop after 1972? | Budgetary and geopolitical cancellation | NASA dropped from ~4.4% federal budget (1966) to <1% (1974) |
+| 20 | Less power than an iPhone | Real-time guidance vs. modern multimedia UI | Orbital math needs kilobytes of real-time code, not gigabytes of UI |
+
+## The "zero-NASA" third-party evidence stack
+
+Even if you discard every photograph and telemetry log NASA ever published, five independent third-party datasets confirm the landings:
+
+1. **Lunar Laser Ranging (LLR):** University observatories fire pulsed lasers at the Apollo 11, 14, and 15 corner-cube retroreflectors and time the returning photons at 2.378 seconds (perigee, 356,500 km) to 2.713 seconds (apogee, 406,700 km). See the [Apache Point Observatory (APOLLO) Lunar Laser Ranging overview](https://www.apo.nmsu.edu/mainpage/apollo/lunarranging/).
+2. **Japan's JAXA SELENE (Kaguya) orbiter:** In 2008, JAXA reconstructed 3D terrain maps from its independent stereo camera and matched the horizon ridge profiles in Apollo 15 surface photos, while also photographing the bright rocket-exhaust halo at the Apollo 15 landing site. See the [JAXA Kaguya press release](https://global.jaxa.jp/press/2008/05/20080520_kaguya_e.html).
+3. **India's ISRO Chandrayaan-2 orbiter:** ISRO's Orbiter High Resolution Camera (OHRC) captured raw public imagery of the Apollo 11 and 12 descent stages and shadows at 0.32 meters per pixel. Anyone can download and inspect the raw files using the [ISRO Chandrayaan-2 OHRC raw processing guide](https://www.backyardastronomyguy.com/apollo-isro).
+4. **High-resolution orbital mapping (LROC):** Multi-angle orbital images resolve descent stages, rover tracks, footpaths, and scientific instrument packages at the exact landing coordinates ([LROC Apollo 11](http://lroc.sese.asu.edu/featured_sites/59), [LROC Apollo 16](https://lroc.im-ldi.com/images/529), and [LROC landing site coordinates](http://lroc.sese.asu.edu/images/938)).
+5. **Cold War radio tracking and Antarctic lunar meteorites:** The USSR (NIP-16 Crimea), Jodrell Bank (UK), and Bochum Observatory tracked Apollo S-band Doppler signals from the Moon, and naturally fallen lunar meteorites discovered decades later in Antarctica (starting with ALHA 81005 in 1982) match the anhydrous mineralogy and oxygen-isotope ratios of the 382 kg Apollo sample archive.
+
+## Frequently asked questions
+
+### Could slow-motion filming on Earth match Apollo lunar dust?
+No. Slowing down Earth footage stretches time, but air resistance still halts 70-micrometer dust grains within 7.2 centimeters and suspends them in a billowing cloud. In lunar vacuum, the same grain travels 7.562 meters in a clean ballistic arc with zero lingering cloud.
+
+### Why didn't the Van Allen radiation belts kill the Apollo astronauts?
+The crews flew an inclined trajectory through the thinner edge of the belts at roughly 10 km/s, spending less than an hour in peak flux. Measured skin doses ranged from 0.18 to 1.14 rad, compared to roughly 450 rad for an acute lethal dose.
+
+### Why are Neil Armstrong's boots smooth in the Smithsonian?
+The Smithsonian displays the inner A7L pressure boot. The ribbed footprints on the Moon were made by slip-on silicone-rubber ILC Lunar Overshoes worn over those boots and left on the Moon to save mass.
+
+### Why did the Lunar Module hatch look so thin?
+The Lunar Module never flew in Earth's atmosphere, so Grumman milled the outer sacrificial micrometeoroid bumper skin to 0.004 to 0.008 inches thick. The hatch was an inward-opening plug door forced tight against its silicone seal by 5 psi of cabin air pressure.
+
+### Can you verify the Moon landings without trusting NASA?
+Yes. University laser observatories bounce photons off Apollo retroreflectors every week, Japan's Kaguya orbiter matched Apollo 15 horizon terrain in 3D, and India's Chandrayaan-2 orbiter photographed the Apollo 11 and 12 landers at 0.32 meters per pixel.
+
+### Why hasn't anyone gone back to the Moon since 1972?
+Congress cut NASA's funding from roughly 4.4 percent of the federal budget in 1966 to under 1 percent by 1974 and canceled Apollo 18, 19, and 20 after the Cold War space race was won.
+
+## Primary sources, downloads, and audited viral posts
+
+### Companion files
+- [Download Technical Paper (PDF)](/assets/papers/apollo-first-principles-audit.pdf)
+- [Inspect Lean 4.37.1 Formal Proofs (.lean)](/assets/papers/ApolloPhysicsVerification.lean)
+- [Download 63-Minute Audio Deep Dive (.m4a)](/assets/audio/why-moon-landing-hoaxes-fail-physics.m4a)
+- [Read Full Speech-to-Text Transcript (.txt)](/assets/papers/apollo-audio-transcript.txt)
+
+### Primary scientific and engineering sources
+- [NASA: Space Faring, The Radiation Challenge (PDF)](https://www.nasa.gov/wp-content/uploads/2017/04/radiationchallenge.pdf)
+- [Apache Point Observatory (APOLLO): Lunar Laser Ranging Basics](https://www.apo.nmsu.edu/mainpage/apollo/lunarranging/)
+- [JAXA: SELENE (Kaguya) 3D Terrain Match and Apollo 15 Exhaust Halo](https://global.jaxa.jp/press/2008/05/20080520_kaguya_e.html)
+- [ISRO Chandrayaan-2 OHRC Raw Data Guide (Apollo 11 and 12)](https://www.backyardastronomyguy.com/apollo-isro)
+- [Grumman / NASA: Lunar Module Structural and Hatch Specifications (LM04 PDF)](https://apollojournals.org/alsj/LM04_Lunar_Module_ppLV1-17.pdf)
+- [Aircraft Engine Historical Society: Lunar Module Hatch Seal Specs](https://www.enginehistory.org/Rockets/RPE09.40/RPE09.40.shtml)
+- [LROC Featured Site: Apollo 11](http://lroc.sese.asu.edu/featured_sites/59)
+- [LROC Image 529: Apollo 16](https://lroc.im-ldi.com/images/529)
+- [LROC Image 938: Apollo Landing Site Coordinates](http://lroc.sese.asu.edu/images/938)
+- [Lunar and Planetary Institute: Original Flight Scan AS16-107-17446](https://www.lpi.usra.edu/resources/apollo/frame/?AS16-107-17446)
+
+### High-engagement viral skepticism posts audited (December 2026 snapshot)
+- **Instagram Reels:** [@worldstagescript](https://www.instagram.com/p/DI1YQ-hODS6/) (338K likes, 19K comments); [@patrickwcutler_official](https://www.instagram.com/p/DgLDCZ5NW57/) (326K likes, 11K comments); [@cmdrdavenport post 1](https://www.instagram.com/p/Dd7sdNsiO7g/) (119K likes, 9.4K comments), [@cmdrdavenport post 2](https://www.instagram.com/p/DbCiDL2Nvhg/) (79K likes), [@cmdrdavenport rubber-seal post](https://www.instagram.com/p/Dg-816Syzbl/) (30K likes); [@thebrainrotreels](https://www.instagram.com/p/DckFDIRBwBG/) (72K likes, 6.4K comments); [@ladle.tv](https://www.instagram.com/p/DaMfmQ3S_JH/) (53K likes, 3.6K comments).
+- **YouTube:** [JRE #2141 with Bart Sibrel](https://www.youtube.com/watch?v=P7xu0t9dTbI) (1.9M+ views) and [JRE Clips](https://www.youtube.com/watch?v=3k-MxFFZurY); [MostAmazingTop10](https://www.youtube.com/watch?v=ak0oShyZG3M); [nasasdeception Full Documentary](https://www.youtube.com/watch?v=POek-jtp6sg); [Bill Maher and Candace Owens](https://www.youtube.com/watch?v=Cx_qtG_mfrU) (101K+ views).
+- **Facebook groups:** [The Moon Landing Conspiracy Theory Group](https://www.facebook.com/groups/1027452384823701/) (19K members); [Moon Landing Hoax](https://www.facebook.com/groups/1842692022608212/) (14K members).
+- **Reddit and Stack Exchange:** [r/conspiracy "C" Rock thread](https://www.reddit.com/r/conspiracy/comments/1pyohp2/the_word_s_t_a_g_e_can_be_seen_on_nasas_original/); [r/savedyouaclick Smooth Boot thread](https://www.reddit.com/r/savedyouaclick/comments/a7ob76/the_truth_behind_why_the_first_footprints_on_the/); [Space Stack Exchange Apollo 17 Pan discussion](https://space.stackexchange.com/questions/33233/how-did-nasa-get-the-video-camera-on-the-moon-to-track-the-lm-ascent-stage-cons).
