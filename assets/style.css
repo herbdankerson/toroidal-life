@@ -500,6 +500,14 @@ a {
 }
 
 .article-body p { margin: 0 0 18px; }
+.article-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 18px 0 24px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
 .article-body a { color: var(--cat-cosmology); text-decoration: underline; }
 .article-body ul, .article-body ol { margin: 0 0 20px; padding-left: 24px; }
 .article-body li { margin-bottom: 8px; }
