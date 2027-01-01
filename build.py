@@ -300,6 +300,7 @@ def page_shell(
     <div class="container utility-inner">
       <div>Independent Science, Cosmology &amp; Primary Data</div>
       <div class="utility-links">
+        <a href="/methods/">Methods &amp; Proofs</a>
         <a href="/about/">About</a>
         <a href="/llms.txt">llms.txt</a>
         <a href="/feed.xml">RSS</a>
@@ -373,6 +374,8 @@ def load_posts(cfg: dict) -> list[dict]:
                 "tags": str(meta.get("tags", "")),
                 "audio": str(meta.get("audio", "")),
                 "audio_title": str(meta.get("audio_title", "Audio Deep Dive")),
+                "read_aloud": str(meta.get("read_aloud", "")),
+                "read_aloud_title": str(meta.get("read_aloud_title", "Listen to This Article")),
                 "pdf": str(meta.get("pdf", "")),
                 "lean": str(meta.get("lean", "")),
                 "words": words,
@@ -643,7 +646,11 @@ def build() -> None:
         if p["pdf"]:
             rail_files.append(f'<a class="rail-file-link" href="{html.escape(p["pdf"], quote=True)}" download>Download Technical Paper (PDF)</a>')
         if p["lean"]:
-            rail_files.append(f'<a class="rail-file-link" href="{html.escape(p["lean"], quote=True)}" download>Inspect Lean 4.37.1 Proofs (.lean)</a>')
+            rail_files.append(f'<a class="rail-file-link" href="{html.escape(p["lean"], quote=True)}" download>Inspect Lean 4 Proofs (.lean)</a>')
+            rail_files.append('<a class="rail-file-link" href="/methods/lean-4-formal-verification/">What is Lean 4 &amp; "0 sorry"?</a>')
+            rail_files.append('<a class="rail-file-link" href="/methods/reading-our-physics-proofs/">How to Read Our Physics Proofs</a>')
+        if p["read_aloud"]:
+            rail_files.append(f'<a class="rail-file-link" href="{html.escape(p["read_aloud"], quote=True)}" download>Download Article Narration (.m4a)</a>')
         if p["audio"]:
             rail_files.append(f'<a class="rail-file-link" href="{html.escape(p["audio"], quote=True)}" download>Download Audio Deep Dive (.m4a)</a>')
         rail_files_html = ""
@@ -705,9 +712,19 @@ def build() -> None:
         top_share_html = build_share_bar("", "Share")
         bottom_share_html = build_share_bar("share-bar-bottom", "Share this dispatch")
 
-        audio_html = ""
+        audio_blocks = []
+        if p["read_aloud"]:
+            audio_blocks.append(f"""<div class="audio-card">
+              <div class="audio-card-head">
+                <span class="audio-badge">Listen to Article</span>
+                <span class="audio-title">{html.escape(p['read_aloud_title'])}</span>
+              </div>
+              <audio controls preload="metadata" src="{html.escape(p['read_aloud'], quote=True)}">
+                Your browser does not support embedded audio. <a href="{html.escape(p['read_aloud'], quote=True)}">Download the narration</a>.
+              </audio>
+            </div>""")
         if p["audio"]:
-            audio_html = f"""<div class="audio-card">
+            audio_blocks.append(f"""<div class="audio-card">
               <div class="audio-card-head">
                 <span class="audio-badge">Audio Briefing</span>
                 <span class="audio-title">{html.escape(p['audio_title'])}</span>
@@ -715,7 +732,8 @@ def build() -> None:
               <audio controls preload="metadata" src="{html.escape(p['audio'], quote=True)}">
                 Your browser does not support embedded audio. <a href="{html.escape(p['audio'], quote=True)}">Download the recording</a>.
               </audio>
-            </div>"""
+            </div>""")
+        audio_html = "\n".join(audio_blocks)
 
         credit_html = f'<div class="photo-credit">{html.escape(p["credit"])}</div>' if p["credit"] else ""
         ad_slot = ""
@@ -789,10 +807,53 @@ def build() -> None:
         encoding="utf-8",
     )
 
+    # 4b. Methods & Proof Reference Guides (/methods/ and /methods/<slug>/)
+    from methods_pages import METHODS_PAGES
+    methods_cards = []
+    for mp in METHODS_PAGES:
+        mp_url = f"/methods/{mp['slug']}/"
+        methods_cards.append(f"""<div style="border:1px solid var(--border);border-radius:8px;padding:18px 20px;margin-bottom:16px;background:var(--card-bg,transparent);">
+          <div class="kicker k-cosmology" style="margin-bottom:6px;">{html.escape(mp['kicker'])}</div>
+          <h2 style="margin:4px 0 8px 0;font-size:1.25rem;"><a href="{mp_url}">{html.escape(mp['title'])}</a></h2>
+          <p style="margin:0 0 10px 0;">{html.escape(mp['standfirst'])}</p>
+          <a href="{mp_url}" style="font-weight:600;">Read guide &rarr;</a>
+        </div>""")
+        mp_body = f"""<article class="container article-wrap">
+          <header class="article-head">
+            <a class="kicker k-cosmology" href="/methods/">{html.escape(mp['kicker'])}</a>
+            <h1>{html.escape(mp['title'])}</h1>
+            <p class="article-standfirst">{html.escape(mp['standfirst'])}</p>
+            <div class="byline">Toroidal.life Reference Guide &middot; <a href="/methods/">All Methods Guides</a></div>
+          </header>
+          <div class="article-body" style="max-width:740px;">{mp['body_html']}</div>
+        </article>"""
+        mp_dir = DIST_DIR / "methods" / mp["slug"]
+        mp_dir.mkdir(parents=True, exist_ok=True)
+        (mp_dir / "index.html").write_text(
+            page_shell(cfg, title=mp["seo_title"], description=mp["description"], canonical_path=mp_url, body_html=mp_body, active_nav="methods", allow_ads=True),
+            encoding="utf-8",
+        )
+    methods_hub_body = f"""<article class="container article-wrap">
+      <header class="article-head">
+        <span class="kicker k-cosmology">Reference Guides</span>
+        <h1>Methods &amp; Proof Guides</h1>
+        <p class="article-standfirst">Short, plain-English explainers on Lean 4 formal verification, first-principles physics checks, and how we audit primary records.</p>
+      </header>
+      <div class="article-body" style="max-width:740px;">
+        {''.join(methods_cards)}
+      </div>
+    </article>"""
+    methods_dir = DIST_DIR / "methods"
+    methods_dir.mkdir(parents=True, exist_ok=True)
+    (methods_dir / "index.html").write_text(
+        page_shell(cfg, title="Methods & Proof Guides", description="Plain-English guides to Lean 4 formal proofs, zero-institutional-trust physics audits, and primary source verification on Toroidal.life.", canonical_path="/methods/", body_html=methods_hub_body, active_nav="methods", allow_ads=True),
+        encoding="utf-8",
+    )
+
     # 5. RSS, Sitemap (with lastmod), robots.txt (all AI crawlers), llms.txt & llms-full.txt
     write_rss(DIST_DIR / "feed.xml", cfg, cfg["site_name"], main_posts)
     sitemap_urls: list[str] = []
-    for u, lm in [("/", today_iso), ("/about/", today_iso)] + [(f"/{c['slug']}/", today_iso) for c in cfg["categories"]]:
+    for u, lm in [("/", today_iso), ("/about/", today_iso), ("/methods/", today_iso)] + [(f"/methods/{mp['slug']}/", today_iso) for mp in METHODS_PAGES] + [(f"/{c['slug']}/", today_iso) for c in cfg["categories"]]:
         sitemap_urls.append(f"  <url><loc>{base_url}{u}</loc><lastmod>{lm}</lastmod></url>")
     for p in posts:
         img_tags = []
@@ -809,6 +870,7 @@ def build() -> None:
         else:
             sitemap_urls.append(f"  <url><loc>{base_url}{p['url']}</loc><lastmod>{p['date']}</lastmod></url>")
     sitemap_urls.append(f"  <url><loc>{base_url}/assets/papers/apollo-first-principles-audit.pdf</loc><lastmod>2026-12-31</lastmod></url>")
+    sitemap_urls.append(f"  <url><loc>{base_url}/assets/papers/wtc-first-principles-audit.pdf</loc><lastmod>2027-01-01</lastmod></url>")
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
@@ -856,6 +918,8 @@ def build() -> None:
             llms_lines.append(f"  - Technical Paper (PDF): {base_url}{p['pdf']}")
         if p["lean"]:
             llms_lines.append(f"  - Formal Proof (Lean 4.37.1): {base_url}{p['lean']}")
+        if p["read_aloud"]:
+            llms_lines.append(f"  - Article Narration (Kore): {base_url}{p['read_aloud']}")
         if p["audio"]:
             llms_lines.append(f"  - Audio Deep Dive: {base_url}{p['audio']}")
     llms_lines += [
