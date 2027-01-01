@@ -1,18 +1,20 @@
 ---
-title: "Moon Landing Physics Audit: 20 Viral Claims"
+title: "Forget NASA: We Tested 20 Moon Landing Hoax Claims With Raw Physics"
+seo_title: "Forget NASA: 20 Moon Landing Claims Tested"
 date: 2026-12-31
 category: cosmology
 featured: true
 cover: /assets/images/cover-apollo-audit.svg
+og_image: /assets/images/og-apollo-audit.png
 credit: "Diagram: Toroidal.life Physics Audit (SciPy ODE + Lean 4.37.1)"
 stats: "20 | Viral Claims Audited; 105.0x | Moon vs. Earth Dust Range; 0.18-1.14 rad | Apollo Crew Doses (LD50 ~450); 0 sorry | Lean 4.37.1 Proof Gaps"
-summary: "A zero-NASA first-principles physics, engineering, and third-party orbital audit of the 20 most shared Apollo Moon landing claims, backed by Python ballistics, Lean 4.37.1 proofs, and a 63-minute audio deep dive."
+summary: "We audited 20 viral Moon landing hoax claims with zero NASA trust using vacuum dust math, radiation integrals, Lean 4 proofs, and non-U.S. lunar orbiters."
 audio: /assets/audio/why-moon-landing-hoaxes-fail-physics.m4a
 audio_title: "Why Moon Landing Hoaxes Fail Physics (63-Min NotebookLM Deep Dive)"
 pdf: /assets/papers/apollo-first-principles-audit.pdf
 lean: /assets/papers/ApolloPhysicsVerification.lean
 ads: true
-tags: apollo, moon-landing, physics, ballistics, lean4, optics, radiation, primary-data
+tags: moon landing hoax debunked, apollo physics audit, vacuum dust ballistics, van allen radiation belt math, lean 4 physics proofs, zero-nasa proof
 ---
 
 In July 1969, at the height of the Cold War, the Soviet Union operated a classified deep-space radar and radio tracking station in Crimea known as NIP-16. Soviet engineers tracked Apollo 11 all the way to lunar orbit and listened to its S-band telemetry directly from the Moon. If the United States had staged the landing in a studio, Moscow had both the instruments to prove it and every political incentive on Earth to expose it immediately. They never disputed a single mission.
@@ -241,3 +243,7 @@ Congress cut NASA's funding from roughly 4.4 percent of the federal budget in 19
 - **YouTube:** [JRE #2141 with Bart Sibrel](https://www.youtube.com/watch?v=P7xu0t9dTbI) (1.9M+ views) and [JRE Clips](https://www.youtube.com/watch?v=3k-MxFFZurY); [MostAmazingTop10](https://www.youtube.com/watch?v=ak0oShyZG3M); [nasasdeception Full Documentary](https://www.youtube.com/watch?v=POek-jtp6sg); [Bill Maher and Candace Owens](https://www.youtube.com/watch?v=Cx_qtG_mfrU) (101K+ views).
 - **Facebook groups:** [The Moon Landing Conspiracy Theory Group](https://www.facebook.com/groups/1027452384823701/) (19K members); [Moon Landing Hoax](https://www.facebook.com/groups/1842692022608212/) (14K members).
 - **Reddit and Stack Exchange:** [r/conspiracy "C" Rock thread](https://www.reddit.com/r/conspiracy/comments/1pyohp2/the_word_s_t_a_g_e_can_be_seen_on_nasas_original/); [r/savedyouaclick Smooth Boot thread](https://www.reddit.com/r/savedyouaclick/comments/a7ob76/the_truth_behind_why_the_first_footprints_on_the/); [Space Stack Exchange Apollo 17 Pan discussion](https://space.stackexchange.com/questions/33233/how-did-nasa-get-the-video-camera-on-the-moon-to-track-the-lm-ascent-stage-cons).
+
+## More from Toroidal.life
+
+This audit is part of our [Cosmology and first-principles physics](/cosmology/) lane. If you want to see how the same primary-data and closed-loop modeling approach applies to broader physics and institutional systems, read [Why Closed Loops Rule the Universe](/posts/why-closed-loops-rule-the-universe/), explore [Seeing the Torus Across Everyday Systems](/posts/seeing-the-torus-in-everyday-systems/), browse [Systems research](/loops/), or check our [About page](/about/) and plain-text [llms.txt research index](/llms.txt).

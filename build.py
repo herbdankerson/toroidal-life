@@ -16,7 +16,8 @@ POSTS_DIR = ROOT / "posts"
 ASSETS_DIR = ROOT / "assets"
 DIST_DIR = ROOT / "dist"
 CONFIG_PATH = ROOT / "site.config.json"
-CSS_VERSION = "v4"
+CSS_VERSION = "v5"
+INDEXNOW_KEY = "7f1e23f19c00ede5959030777ef4227b"
 
 
 def load_config() -> dict:
@@ -137,6 +138,28 @@ def render_markdown(md: str) -> str:
     return "\n".join(out)
 
 
+def extract_faqs(md: str) -> list[tuple[str, str]]:
+    """Extract Q&A pairs under a '## Frequently asked questions' section for FAQPage JSON-LD."""
+    m = re.search(r"^##\s+Frequently asked questions\s*$", md, re.I | re.M)
+    if not m:
+        return []
+    sub = md[m.end():]
+    next_h2 = re.search(r"^##\s+", sub, re.M)
+    if next_h2:
+        sub = sub[:next_h2.start()]
+    faqs: list[tuple[str, str]] = []
+    parts = re.split(r"^###\s+", sub, flags=re.M)
+    for part in parts[1:]:
+        lines = [l.strip() for l in part.strip().splitlines() if l.strip()]
+        if len(lines) >= 2:
+            q = lines[0]
+            a = " ".join(lines[1:])
+            a = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", a)
+            a = re.sub(r"[`*]", "", a)
+            faqs.append((q, a))
+    return faqs
+
+
 def parse_stats(raw_stats: str) -> list[tuple[str, str]]:
     out = []
     for chunk in raw_stats.split(";"):
@@ -156,10 +179,13 @@ def page_shell(
     active_nav: str = "",
     allow_ads: bool = True,
     extra_head: str = "",
+    og_type: str = "website",
+    og_image: str = "/assets/images/photo-cosmology.jpg",
 ) -> str:
     base_url = cfg["base_url"].rstrip("/")
     canonical = f"{base_url}{canonical_path}"
-    full_title = f"{title} | {cfg['site_name']}" if title != cfg["site_name"] else f"{cfg['site_name']} — Science, Cosmology & Data Journal"
+    full_title = f"{title} | {cfg['site_name']}" if title != cfg["site_name"] else f"{cfg['site_name']} — Science, Cosmology & Data"
+    og_img_abs = og_image if og_image.startswith("http") else f"{base_url}{og_image}"
     ad_head = cfg["monetization"].get("display_ads_head_html", "") if allow_ads else ""
 
     main_cats = [c for c in cfg["categories"] if not c.get("isolated")]
@@ -201,10 +227,16 @@ def page_shell(
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <meta property="og:site_name" content="{html.escape(cfg['site_name'], quote=True)}">
+  <meta property="og:type" content="{html.escape(og_type, quote=True)}">
   <meta property="og:title" content="{html.escape(full_title, quote=True)}">
   <meta property="og:description" content="{html.escape(description, quote=True)}">
   <meta property="og:url" content="{html.escape(canonical, quote=True)}">
+  <meta property="og:image" content="{html.escape(og_img_abs, quote=True)}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html.escape(full_title, quote=True)}">
+  <meta name="twitter:description" content="{html.escape(description, quote=True)}">
+  <meta name="twitter:image" content="{html.escape(og_img_abs, quote=True)}">
   <link rel="stylesheet" href="/assets/style.css?{CSS_VERSION}">
   {theme_script}
   {ad_head}
@@ -216,6 +248,7 @@ def page_shell(
       <div>Independent Science, Cosmology &amp; Primary Data</div>
       <div class="utility-links">
         <a href="/about/">About</a>
+        <a href="/llms.txt">llms.txt</a>
         <a href="/feed.xml">RSS</a>
         <button class="theme-btn" type="button" onclick="toggleTheme()">Light / Dark</button>
       </div>
@@ -243,6 +276,7 @@ def page_shell(
         <a href="/loops/">Systems</a> &middot;
         <a href="/cannabis/">Cannabis Notes</a> &middot;
         <a href="/llms.txt">llms.txt</a> &middot;
+        <a href="/llms-full.txt">llms-full.txt</a> &middot;
         <a href="/feed.xml">RSS</a>
       </div>
     </div>
@@ -263,26 +297,36 @@ def load_posts(cfg: dict) -> list[dict]:
         words = len(body.split())
         read_min = max(1, math.ceil(words / 220))
         ads_flag = bool(meta.get("ads", True)) and bool(cat_cfg.get("ads_allowed", True))
+        title = str(meta.get("title", slug.replace("-", " ").title()))
+        seo_title = str(meta.get("seo_title", title))
+        cover = str(meta.get("cover", "/assets/images/photo-cosmology.jpg"))
+        og_image = str(meta.get("og_image", cover if not cover.endswith(".svg") else "/assets/images/photo-cosmology.jpg"))
         posts.append(
             {
                 "slug": slug,
                 "url": f"/posts/{slug}/",
-                "title": str(meta.get("title", slug.replace("-", " ").title())),
+                "title": title,
+                "seo_title": seo_title,
                 "date": str(meta.get("date", "2026-12-11")),
                 "category": cat_slug,
                 "category_name": cat_cfg["name"],
                 "isolated": bool(cat_cfg.get("isolated", False)),
                 "featured": bool(meta.get("featured", False)),
-                "cover": str(meta.get("cover", "/assets/images/photo-cosmology.jpg")),
+                "cover": cover,
+                "og_image": og_image,
                 "credit": str(meta.get("credit", "")),
                 "stats": parse_stats(str(meta.get("stats", ""))),
                 "summary": str(meta.get("summary", "")),
+                "tags": str(meta.get("tags", "")),
                 "audio": str(meta.get("audio", "")),
                 "audio_title": str(meta.get("audio_title", "Audio Deep Dive")),
                 "pdf": str(meta.get("pdf", "")),
                 "lean": str(meta.get("lean", "")),
+                "words": words,
                 "read_min": read_min,
                 "ads": ads_flag,
+                "body_md": body,
+                "faqs": extract_faqs(body),
                 "body_html": render_markdown(body),
             }
         )
@@ -331,6 +375,8 @@ def build() -> None:
     cfg = load_config()
     posts = load_posts(cfg)
     main_posts = [p for p in posts if not p["isolated"]]
+    base_url = cfg["base_url"].rstrip("/")
+    today_iso = dt.date.today().isoformat()
 
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
@@ -338,8 +384,9 @@ def build() -> None:
     shutil.copytree(ASSETS_DIR, DIST_DIR / "assets")
     (DIST_DIR / "CNAME").write_text(cfg["domain"] + "\n", encoding="utf-8")
     (DIST_DIR / ".nojekyll").write_text("", encoding="utf-8")
+    (DIST_DIR / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n", encoding="utf-8")
 
-    # 1. Homepage (Nature x Futura asymmetric mosaic + 3-col band + Dark Data Ledger)
+    # 1. Homepage (Organization + WebSite JSON-LD)
     lead = next((p for p in main_posts if p["featured"]), main_posts[0] if main_posts else None)
     wire_items = "".join(
         f"""<article class="wire-item">
@@ -409,8 +456,35 @@ def build() -> None:
       </div>
     </section>"""
 
+    home_schema = json.dumps(
+        [
+            {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": cfg["site_name"],
+                "url": f"{base_url}/",
+                "founder": {"@type": "Person", "name": cfg["author"]},
+                "email": cfg["contact_email"],
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                "name": cfg["site_name"],
+                "url": f"{base_url}/",
+                "description": cfg["tagline"],
+            },
+        ]
+    )
     (DIST_DIR / "index.html").write_text(
-        page_shell(cfg, title=cfg["site_name"], description=cfg["tagline"], canonical_path="/", body_html=home_body),
+        page_shell(
+            cfg,
+            title=cfg["site_name"],
+            description=cfg["tagline"],
+            canonical_path="/",
+            body_html=home_body,
+            og_image=lead["og_image"] if lead else "/assets/images/photo-cosmology.jpg",
+            extra_head=f'<script type="application/ld+json">{home_schema}</script>',
+        ),
         encoding="utf-8",
     )
 
@@ -446,20 +520,62 @@ def build() -> None:
         if cat.get("isolated"):
             write_rss(out_dir / "feed.xml", cfg, f"{cfg['site_name']} — {cat['name']}", cat_posts)
 
-    # 3. Article pages (2-column Nature layout)
+    # 3. Article pages (Article + BreadcrumbList + AudioObject + FAQPage JSON-LD)
     for p in posts:
-        json_ld = json.dumps(
-            {
-                "@context": "https://schema.org",
-                "@type": "Article",
-                "headline": p["title"],
-                "description": p["summary"],
-                "datePublished": p["date"],
-                "author": {"@type": "Person", "name": cfg["author"]},
-                "publisher": {"@type": "Organization", "name": cfg["site_name"]},
-                "mainEntityOfPage": f"{cfg['base_url'].rstrip('/')}{p['url']}",
+        og_img_abs = p["og_image"] if p["og_image"].startswith("http") else f"{base_url}{p['og_image']}"
+        article_ld: dict[str, object] = {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": p["title"],
+            "description": p["summary"],
+            "image": og_img_abs,
+            "datePublished": p["date"],
+            "dateModified": today_iso,
+            "wordCount": p["words"],
+            "author": {"@type": "Person", "name": cfg["author"]},
+            "publisher": {"@type": "Organization", "name": cfg["site_name"], "url": f"{base_url}/"},
+            "mainEntityOfPage": f"{base_url}{p['url']}",
+        }
+        if p["tags"]:
+            article_ld["keywords"] = p["tags"]
+        if p["audio"]:
+            article_ld["associatedMedia"] = {
+                "@type": "AudioObject",
+                "name": p["audio_title"],
+                "contentUrl": f"{base_url}{p['audio']}",
+                "encodingFormat": "audio/mp4",
             }
+        breadcrumb_ld = {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": cfg["site_name"], "item": f"{base_url}/"},
+                {"@type": "ListItem", "position": 2, "name": p["category_name"], "item": f"{base_url}/{p['category']}/"},
+                {"@type": "ListItem", "position": 3, "name": p["title"], "item": f"{base_url}{p['url']}"},
+            ],
+        }
+        schemas: list[object] = [article_ld, breadcrumb_ld]
+        if p["faqs"]:
+            schemas.append(
+                {
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a},
+                        }
+                        for q, a in p["faqs"]
+                    ],
+                }
+            )
+        extra_head = (
+            f'<meta property="article:published_time" content="{html.escape(p["date"], quote=True)}">\n'
+            f'  <meta property="article:author" content="{html.escape(cfg["author"], quote=True)}">\n'
+            f'  <script type="application/ld+json">{json.dumps(schemas)}</script>'
         )
+
         rail_stats = "".join(
             f'<div class="rail-stat"><div class="rail-stat-val">{html.escape(v)}</div><div class="rail-stat-lbl">{html.escape(l)}</div></div>'
             for v, l in p["stats"]
@@ -524,13 +640,15 @@ def build() -> None:
         (out_dir / "index.html").write_text(
             page_shell(
                 cfg,
-                title=p["title"],
+                title=p["seo_title"],
                 description=p["summary"],
                 canonical_path=p["url"],
                 body_html=post_body,
                 active_nav=p["category"],
                 allow_ads=p["ads"],
-                extra_head=f'<script type="application/ld+json">{json_ld}</script>',
+                og_type="article",
+                og_image=p["og_image"],
+                extra_head=extra_head,
             ),
             encoding="utf-8",
         )
@@ -543,35 +661,46 @@ def build() -> None:
         <p class="article-standfirst">An independent science, cosmology, and primary-data journal maintained by {html.escape(cfg['author'])}.</p>
       </header>
       <div class="article-body" style="max-width:700px;">
-        <p>Toroidal.life publishes research notes and primary-data audits across three core areas: toroidal cosmology, U.S. macroeconomic structure, and closed-loop physical and institutional systems.</p>
+        <p>Toroidal.life publishes research notes and primary-data audits across three core areas: <a href="/cosmology/">toroidal cosmology and first-principles physics</a>, <a href="/macro/">U.S. macroeconomic structure</a>, and <a href="/loops/">closed-loop physical and institutional systems</a>.</p>
+        <p>Every physics and primary-data article pairs readable prose with reproducible code, downloadable technical PDFs, and machine-checked Lean 4 proofs where formal bounds apply.</p>
         <p>A separate, standalone corner (<a href="/cannabis/">Cannabis Notes</a>) tracks federal hemp legislation, DEA licensing shifts, and state cannabis market consolidation, drawing on 15 years inside the industry.</p>
       </div>
     </article>"""
     about_dir = DIST_DIR / "about"
     about_dir.mkdir(parents=True, exist_ok=True)
     (about_dir / "index.html").write_text(
-        page_shell(cfg, title="About", description="About Toroidal.life.", canonical_path="/about/", body_html=about_body, active_nav="about", allow_ads=True),
+        page_shell(cfg, title="About", description="About Toroidal.life — independent science, cosmology, and primary-data journal.", canonical_path="/about/", body_html=about_body, active_nav="about", allow_ads=True),
         encoding="utf-8",
     )
 
-    # 5. RSS, Sitemap, robots.txt & llms.txt
+    # 5. RSS, Sitemap (with lastmod), robots.txt (all AI crawlers), llms.txt & llms-full.txt
     write_rss(DIST_DIR / "feed.xml", cfg, cfg["site_name"], main_posts)
-    base_url = cfg["base_url"].rstrip("/")
-    urls = ["/", "/about/"] + [f"/{c['slug']}/" for c in cfg["categories"]] + [p["url"] for p in posts]
+    sitemap_entries = [
+        ("/", today_iso),
+        ("/about/", today_iso),
+    ] + [(f"/{c['slug']}/", today_iso) for c in cfg["categories"]] + [
+        (p["url"], p["date"]) for p in posts
+    ] + [
+        ("/assets/papers/apollo-first-principles-audit.pdf", "2026-12-31"),
+    ]
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "\n".join(f"  <url><loc>{base_url}{u}</loc></url>" for u in urls)
+        + "\n".join(f"  <url><loc>{base_url}{u}</loc><lastmod>{lm}</lastmod></url>" for u, lm in sitemap_entries)
         + "\n</urlset>\n"
     )
     (DIST_DIR / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+
     robots = (
         "User-agent: *\nAllow: /\n\n"
         "User-agent: GPTBot\nAllow: /\n\n"
         "User-agent: ChatGPT-User\nAllow: /\n\n"
+        "User-agent: OAI-SearchBot\nAllow: /\n\n"
         "User-agent: ClaudeBot\nAllow: /\n\n"
         "User-agent: PerplexityBot\nAllow: /\n\n"
         "User-agent: Google-Extended\nAllow: /\n\n"
+        "User-agent: CCBot\nAllow: /\n\n"
+        "User-agent: Applebot-Extended\nAllow: /\n\n"
         f"Sitemap: {base_url}/sitemap.xml\n"
     )
     (DIST_DIR / "robots.txt").write_text(robots, encoding="utf-8")
@@ -581,14 +710,50 @@ def build() -> None:
         "",
         f"> {cfg['tagline']}",
         "",
-        f"Author: {cfg['author']} ({cfg['contact_email']})",
+        f"- Canonical URL: {base_url}/",
+        f"- Author: {cfg['author']} ({cfg['contact_email']})",
+        f"- Full plain-text digest for LLMs: {base_url}/llms-full.txt",
+        f"- RSS Feed: {base_url}/feed.xml",
+        f"- Sitemap: {base_url}/sitemap.xml",
         "",
-        "## Published Articles",
+        "## Sections",
+    ]
+    for c in cfg["categories"]:
+        if not c.get("isolated"):
+            llms_lines.append(f"- [{c['name']}]({base_url}/{c['slug']}/): {c['description']}")
+    llms_lines += ["", "## Featured Research & Primary Artifacts"]
+    for p in main_posts:
+        llms_lines.append(f"- [{p['title']}]({base_url}{p['url']}) ({p['date']}): {p['summary']}")
+        if p["pdf"]:
+            llms_lines.append(f"  - Technical Paper (PDF): {base_url}{p['pdf']}")
+        if p["lean"]:
+            llms_lines.append(f"  - Formal Proof (Lean 4.37.1): {base_url}{p['lean']}")
+        if p["audio"]:
+            llms_lines.append(f"  - Audio Deep Dive: {base_url}{p['audio']}")
+    llms_lines += [
+        "",
+        "## Citation & Reuse Guidance",
+        "- All physics audits include exact equations, reproducible Python parameters, and machine-checked Lean 4.37.1 bounds where applicable.",
+        "- Cite the canonical article URL on toroidal.life alongside the primary scientific sources linked in each dispatch.",
+    ]
+    (DIST_DIR / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
+
+    # llms-full.txt: full plain-Markdown text of all main articles for direct LLM ingestion
+    full_lines = [
+        f"# {cfg['site_name']} — Full Research Digest",
+        "",
+        f"Source: {base_url}/ | Author: {cfg['author']} | Updated: {today_iso}",
+        "",
     ]
     for p in main_posts:
-        llms_lines.append(f"- [{p['title']}]({base_url}{p['url']}): {p['summary']}")
-    (DIST_DIR / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
-    print(f"Built {len(main_posts)} main posts + {len(posts) - len(main_posts)} isolated posts")
+        full_lines.append(f"## {p['title']}")
+        full_lines.append(f"URL: {base_url}{p['url']} | Date: {p['date']} | Section: {p['category_name']}")
+        full_lines.append("")
+        full_lines.append(p["body_md"])
+        full_lines.append("")
+    (DIST_DIR / "llms-full.txt").write_text("\n".join(full_lines) + "\n", encoding="utf-8")
+
+    print(f"Built {len(main_posts)} main posts + {len(posts) - len(main_posts)} isolated posts (with FAQPage JSON-LD, llms.txt, llms-full.txt, IndexNow)")
 
 
 if __name__ == "__main__":
