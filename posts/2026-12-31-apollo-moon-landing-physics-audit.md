@@ -229,7 +229,15 @@ Even if you discard every photograph and telemetry log NASA ever published, five
 4. **High-resolution orbital mapping (LROC):** Multi-angle orbital images resolve descent stages, rover tracks, footpaths, and scientific instrument packages at the exact landing coordinates ([LROC Apollo 11](http://lroc.sese.asu.edu/featured_sites/59), [LROC Apollo 16](https://lroc.im-ldi.com/images/529), and [LROC landing site coordinates](http://lroc.sese.asu.edu/images/938)).
 5. **Cold War radio tracking and Antarctic lunar meteorites:** The USSR (NIP-16 Crimea), Jodrell Bank (UK), and Bochum Observatory tracked Apollo S-band Doppler signals from the Moon, and naturally fallen lunar meteorites discovered decades later in Antarctica (starting with ALHA 81005 in 1982) match the anhydrous mineralogy and oxygen-isotope ratios of the 382 kg Apollo sample archive.
 
-### Independent photographic gallery: India (ISRO), NASA LROC, and Apache Point
+### Independent photographic gallery: India (ISRO), Japan (JAXA), NASA LROC, and Apache Point
+
+:::gallery
+![Japan JAXA SELENE Kaguya Terrain Camera image showing the bright rocket exhaust halo at the Apollo 15 landing site](/assets/images/apollo/jaxa-kaguya-halo.webp)
+*Japan's JAXA SELENE (Kaguya) Terrain Camera confirming the bright rocket-exhaust reflectance halo around the Apollo 15 landing site (red circle) where the descent plume swept loose surface dust sideways. Credit: [JAXA / SELENE (2008 Press Release)](https://global.jaxa.jp/press/2008/05/20080520_kaguya_e.html).*
+
+![Side-by-side comparison of JAXA SELENE Kaguya 3D stereo terrain reconstruction (left) and Apollo 15 astronaut surface photograph (right)](/assets/images/apollo/jaxa-kaguya-3d-match.webp)
+*Side-by-side verification: JAXA's independent 3D terrain reconstruction from Kaguya stereo-pair orbital data (left) matching the exact distant mountain ridges photographed by Apollo 15 astronauts on the surface in 1971 (right). Credit: [JAXA / SELENE](https://global.jaxa.jp/press/2008/05/20080520_kaguya_e.html) & NASA.*
+:::
 
 :::gallery
 ![India ISRO Chandrayaan-2 OHRC 0.32 m/px orbital photograph of the Apollo 11 Tranquility Base landing site](/assets/images/apollo/isro-ch2-apollo11.webp)
