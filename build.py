@@ -16,7 +16,7 @@ POSTS_DIR = ROOT / "posts"
 ASSETS_DIR = ROOT / "assets"
 DIST_DIR = ROOT / "dist"
 CONFIG_PATH = ROOT / "site.config.json"
-CSS_VERSION = "v9"
+CSS_VERSION = "v10"
 INDEXNOW_KEY = "7f1e23f19c00ede5959030777ef4227b"
 
 
@@ -98,7 +98,7 @@ def render_markdown(md: str) -> str:
                 if m_hot:
                     rows_html.append(
                         f'<div class="htcf-row htcf-hot">'
-                        f'<span class="htcf-label">Hot Take</span>'
+                        f'<span class="htcf-label"><img class="htcf-icon" src="/assets/images/logo-hot-takes.webp" alt="" width="20" height="20" loading="lazy">Hot Take</span>'
                         f'<p>{render_inline(m_hot.group(1))}</p>'
                         f'</div>'
                     )
@@ -106,7 +106,7 @@ def render_markdown(md: str) -> str:
                     lbl = m_cold.group(1)
                     rows_html.append(
                         f'<div class="htcf-row htcf-cold">'
-                        f'<span class="htcf-label">{html.escape(lbl)}</span>'
+                        f'<span class="htcf-label"><img class="htcf-icon" src="/assets/images/logo-cold-facts.webp" alt="" width="20" height="20" loading="lazy">{html.escape(lbl)}</span>'
                         f'<p>{render_inline(m_cold.group(2))}</p>'
                         f'</div>'
                     )
@@ -307,6 +307,10 @@ def page_shell(
   <title>{html.escape(full_title)}</title>
   <meta name="description" content="{html.escape(description, quote=True)}">
   <link rel="canonical" href="{html.escape(canonical, quote=True)}">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/images/favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="{html.escape(cfg['site_name'])} RSS" href="/feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -342,7 +346,7 @@ def page_shell(
   <header class="masthead">
     <div class="container">
       <div class="masthead-top">
-        <a class="wordmark" href="/">toroidal<span>.</span>life</a>
+        <a class="wordmark" href="/"><img class="wordmark-icon" src="/assets/images/logo-toroidal.webp" alt="" width="38" height="38">toroidal<span>.</span>life</a>
         <div class="masthead-tagline">{html.escape(cfg['tagline'])}</div>
       </div>
       <nav class="section-nav" aria-label="Primary">
@@ -474,6 +478,9 @@ def build() -> None:
         shutil.rmtree(DIST_DIR)
     DIST_DIR.mkdir(parents=True)
     shutil.copytree(ASSETS_DIR, DIST_DIR / "assets")
+    fav_src = ASSETS_DIR / "images" / "favicon.ico"
+    if fav_src.exists():
+        shutil.copy2(fav_src, DIST_DIR / "favicon.ico")
     (DIST_DIR / "CNAME").write_text(cfg["domain"] + "\n", encoding="utf-8")
     (DIST_DIR / ".nojekyll").write_text("", encoding="utf-8")
     (DIST_DIR / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n", encoding="utf-8")
@@ -555,6 +562,7 @@ def build() -> None:
                 "@type": "Organization",
                 "name": cfg["site_name"],
                 "url": f"{base_url}/",
+                "logo": f"{base_url}/assets/images/logo-toroidal.png",
                 "founder": {"@type": "Person", "name": cfg["author"]},
                 "email": cfg["contact_email"],
             },
@@ -585,8 +593,17 @@ def build() -> None:
         cat_posts = [p for p in posts if p["category"] == cat["slug"]]
         cards = "".join(render_ed_story(p) for p in cat_posts) or "<p>First dispatches coming soon.</p>"
         eyebrow = "Separate Personal Archive" if cat.get("isolated") else "Journal Section"
+        series_marks = ""
+        if cat["slug"] == "hot-takes-cold-facts":
+            series_marks = (
+                '<div class="cat-brand-marks">'
+                '<img src="/assets/images/logo-hot-takes.webp" alt="Hot Takes" width="44" height="44">'
+                '<img src="/assets/images/logo-cold-facts.webp" alt="Cold Facts" width="44" height="44">'
+                '</div>'
+            )
         cat_body = f"""<section class="cat-banner">
           <div class="container">
+            {series_marks}
             <span class="kicker k-{cat['slug']}">{eyebrow}</span>
             <h1>{html.escape(cat['name'])}</h1>
             <p>{html.escape(cat['description'])}</p>
@@ -630,7 +647,7 @@ def build() -> None:
             "dateModified": today_iso,
             "wordCount": p["words"],
             "author": {"@type": "Person", "name": cfg["author"]},
-            "publisher": {"@type": "Organization", "name": cfg["site_name"], "url": f"{base_url}/"},
+            "publisher": {"@type": "Organization", "name": cfg["site_name"], "url": f"{base_url}/", "logo": f"{base_url}/assets/images/logo-toroidal.png"},
             "mainEntityOfPage": f"{base_url}{p['url']}",
         }
         if p["tags"]:
