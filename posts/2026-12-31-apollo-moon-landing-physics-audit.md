@@ -75,7 +75,7 @@ Run the exact same grain at the exact same launch speed in Earth air (gravity 9.
 - Flight time: **0.236 seconds**
 - Terminal settling velocity: **0.443 m/s**
 
-That is a **105.0x difference in horizontal distance**. On Earth, fine dust kicked off a rover wheel stops dead in midair and hangs in a turbulent billowing cloud. In Apollo 15, 16, and 17 rover footage, every dust grain arcs cleanly outward and slams back to the ground in a sharp sheet with zero lingering cloud. To film that on Earth, you would need a hard-vacuum chamber hundreds of meters wide in 1971, which did not exist then and still does not exist today.
+That is a **105.0x difference in horizontal distance**. On Earth, fine dust kicked off a rover wheel stops dead in midair and hangs in a turbulent billowing cloud. In Apollo 15, 16, and 17 rover footage, every dust grain arcs cleanly outward and slams back to the ground in a sharp sheet with zero lingering cloud. To film that on Earth, you would need a hard-vacuum chamber hundreds of meters wide in 1971, which did not exist then and still does not exist today. Slow-motion playback also fails a basic 1969 broadcast hardware constraint: Apollo 11 transmitted more than two hours of continuous live 30 fps video from the lunar surface, whereas the most advanced slow-motion magnetic disk recorder of 1969 (the Ampex HS-100 used for instant sports replays) could store only about 30 seconds of video at a time.
 
 ![Apollo 15 Lunar Roving Vehicle and Hadley Rille soil tracks in vacuum regolith (AS15-82-11121)](/assets/images/apollo/nasa-as15-hadley-rover.webp)
 *Apollo 15 Commander David Scott at the Lunar Roving Vehicle along Hadley Rille, showing crisp vacuum soil tracks and the exact horizon ridge later matched in 3D by Japan's Kaguya orbiter. Photo: NASA / Project Apollo Archive ([AS15-82-11121 on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AS15-82-11121_(21496829299).jpg), Public Domain).*
@@ -84,7 +84,7 @@ That is a **105.0x difference in horizontal distance**. On Earth, fine dust kick
 
 :::take
 Hot Take: The Van Allen belts are a lethal wall of radiation that would have killed the astronauts and ruined their camera film.
-Cold Facts: Apollo flew an inclined path past the densest inner proton core at roughly 10 km/s, spending under an hour in the main flux region. Measured crew skin doses ran 0.18 to 1.14 rad, more than 390x below the acute lethal dose (~450 rad).
+Cold Facts: Apollo flew an inclined path past the densest inner proton core at roughly 10 km/s, spending under an hour in the main flux region. Measured crew skin doses ran 0.18 to 1.14 rad, more than 390x below the acute lethal dose (~450 rad) and well below the fogging threshold of slow-to-medium speed film stored inside aluminum magazines.
 :::
 
 A viral claim insists the Van Allen belts are a lethal wall of radiation that would have killed the crew and ruined their film. This confuses instantaneous peak flux inside the inner belt with the total integrated dose absorbed along an inclined, high-speed trajectory.
@@ -101,6 +101,8 @@ Apollo trajectories intentionally climbed north or south of the densest inner pr
 | Apollo 17 | 0.55 | |
 
 Even the highest mission dose (Apollo 14 at 1.14 rad) sat more than 390 times below the acute lethal dose and under a quarter of the annual legal limit for a nuclear plant worker.
+
+The same dose math answers the camera film claim. Apollo crews carried Kodak 70mm Ektachrome (ISO 160) and Panatomic-X (ISO 64 to 80) inside sealed aluminum Hasselblad magazines stowed within the shielded Command Module cabin. Noticeable radiation fogging starts around 1 to 2 rad on fast ISO 400+ film and roughly 5 to 10+ rad on slower ISO 64 to 160 emulsions, leaving the flight film well inside safe exposure limits.
 
 ![NASA cutaway diagram of Earth's inner proton and outer electron Van Allen radiation belts](/assets/images/apollo/nasa-van-allen-belts.webp)
 *Cutaway of Earth's inner proton belt (red) and outer electron belt (blue). Apollo trajectories climbed past the densest inner core at roughly 10 km/s instead of lingering inside peak flux. Diagram: NASA / JHUAPL ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rendering_of_Van_Allen_radiation_belts_of_Earth_2.jpg), Public Domain).*
@@ -176,16 +178,16 @@ Spread across the 1.37-meter exit nozzle, the average exit pressure is only **9.
 *Buzz Aldrin's ribbed bootprint (`AS11-40-5877`): made by slip-on silicone-rubber ILC Lunar Overshoes worn over the smooth inner A7L pressure boots, pressing sharp, unweathered regolith grains together with zero moisture needed. Photo: NASA JSC ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Buzz_Aldrin%27s_bootprint_on_the_Moon,_AS11-40-5877.jpg), Public Domain).*
 :::
 
-### 7. Armstrong's smooth Smithsonian boot vs. the ribbed Moon footprints
+### 7. Smooth Smithsonian boots, ribbed overshoes, and crisp dry-dust footprints
 
 :::take
-Hot Take: Neil Armstrong's boot in the Smithsonian has a smooth sole, so it could not have made the ribbed footprints on the Moon.
-Cold Fact: The Smithsonian displays the inner A7L pressure boot. On the Moon, astronauts slipped heavy ribbed silicone-rubber ILC Lunar Overshoes over those boots and left the overshoes behind on the surface to save ascent weight.
+Hot Take: Neil Armstrong's boot in the Smithsonian has a smooth sole, and dry lunar dust with zero water could never hold a crisp wet-sand footprint.
+Cold Facts: The Smithsonian displays the inner A7L pressure boot; astronauts wore ribbed silicone-rubber ILC Lunar Overshoes on the Moon and left them behind to save ascent weight. Unweathered lunar regolith consists of sharp, fractured microscopic shards that mechanically interlock under pressure without moisture.
 :::
 
-A viral photo compares Neil Armstrong's ribbed footprint on the Moon with the smooth-soled spacesuit boot displayed at the Smithsonian National Air and Space Museum. Both are real, and there is no contradiction.
+A viral photo compares Buzz Aldrin's ribbed footprint on the Moon with the smooth-soled spacesuit boot displayed at the Smithsonian National Air and Space Museum. Both are real. The smooth boot on display is the inner A7L pressure boot; before stepping onto the surface, astronauts slipped heavy, blue-gray silicone-rubber **ILC Lunar Overshoes** with deep horizontal tread ribs over those boots, then left the overshoes behind on the Moon to save mass for liftoff.
 
-The smooth boot on display is the inner A7L pressure boot. Before stepping onto the lunar surface, astronauts slipped heavy, blue-gray silicone-rubber **ILC Lunar Overshoes** with deep horizontal tread ribs right over their inner pressure boots. Those overshoes were left behind on the lunar surface to save weight for the ascent back to orbit.
+The crispness of the print also needs zero water. On Earth, wind and flowing water polish sand grains into smooth, rounded spheres that slump apart unless wet. On an airless Moon, billions of years of micrometeoroid impacts shattered rock into jagged, microscopic glass and mineral shards. Press sharp dry powder together (like dry flour or talc) and the angular faces mechanically lock into a sharp mold.
 
 ### 8. The "floppy" thin Lunar Module hatch and sacrificial bumper skin
 
@@ -205,7 +207,7 @@ Hot Take: A pressurized spacesuit in a hard vacuum should inflate like a balloon
 Cold Fact: A7L spacesuits did not use unrestrained rubber; they operated at just 3.7 psi of pure oxygen inside a braided nylon and Dacron restraint layer engineered to hold the suit's shape against pressure.
 :::
 
-Critics argue that rubber bladders should inflate like a balloon and pop in a hard vacuum. A7L spacesuits did not use unrestrained rubber. They operated at only 3.7 psi of pure oxygen inside a braided nylon and Dacron restraint layer engineered to hold the suit's shape against pressure.
+Critics argue that rubber bladders should inflate like a balloon and pop in a hard vacuum. A7L spacesuits did not use unrestrained rubber: they operated at 3.7 psi of pure oxygen, roughly a quarter of sea-level air pressure (14.7 psi) and about one-eighth the pressure inside an ordinary car tire (~32 psi). A braided nylon and Dacron restraint layer carried the entire tensile load, while molded rubberized bellows joints at the elbows, shoulders, and knees kept the suit bendable under pressure.
 
 ### 10. "Tinfoil" lander walls
 
@@ -214,7 +216,7 @@ Hot Take: The Lunar Module is wrapped in cheap crinkled gold tinfoil and tape.
 Cold Fact: That gold wrap is multi-layer insulation (MLI) made of crinkled Kapton and aluminized Mylar. In vacuum, heat moves mainly by radiation, and crinkling the layers minimizes conductive contact while reflecting solar heat.
 :::
 
-The gold foil wrapped around the descent stage was multi-layer insulation (MLI) made of crinkled Kapton and aluminized Mylar. In vacuum, heat moves mainly by radiation, not air currents. Crinkling the layers minimized point-to-point conductive contact while reflecting solar heat.
+The gold wrap around the descent stage was multi-layer insulation (MLI) built from up to 25 alternating sheets of crinkled Kapton and aluminized Mylar. In vacuum, heat travels by radiation rather than air convection. Smoothly stacked sheets would conduct heat directly across their touching faces, so engineers deliberately crinkled the layers to leave tiny vacuum gaps between sheets while reflecting incoming solar radiation. Because the descent stage never flew through Earth's atmosphere, aerodynamic fairing panels would have been dead weight.
 
 ## Photography and optics myths
 
@@ -263,7 +265,7 @@ Hot Take: The Moon hits 250 degrees Fahrenheit in sunlight, which would have mel
 Cold Facts: Lunar surface temperatures reach 250 F only at lunar noon, while Apollo landed in lunar morning with a low Sun. Without air convection in vacuum, reflective camera housings and thermal blankets kept the 70mm film stock well inside its safe operating range.
 :::
 
-Lunar surface temperatures reach 250 degrees Fahrenheit only at lunar noon. Apollo landed during lunar morning when the Sun was low, and vacuum prevents convective heat transfer. Reflective camera housings and thermal blankets kept the 70mm film stock well inside its safe operating range.
+Lunar surface temperatures hit 250°F (121°C) only near lunar noon after days of direct overhead sun. Every Apollo mission landed in lunar morning at low Sun angles (roughly 10 to 15 degrees above the horizon on Apollo 11), when sunlit soil temperatures sat closer to 70 to 140°F (20 to 60°C). With zero air to carry heat by convection, silver-painted Hasselblad bodies reflected incoming sunlight and kept the 70mm polyester-base film magazines well inside their safe thermal envelope.
 
 ![Original uncropped Apollo 11 Hasselblad photograph of Buzz Aldrin showing Neil Armstrong and Lunar Module Eagle reflected in the gold visor (AS11-40-5903)](/assets/images/apollo/nasa-as11-visor.webp)
 *Original uncropped 70mm Hasselblad exposure (`AS11-40-5903`) showing crisp Réseau crosshairs, Lunar Module Eagle, and Neil Armstrong reflected in Buzz Aldrin's gold visor, with a single hard shadow source and zero studio light rigs. Photo: NASA / Neil Armstrong ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AS11-40-5903_-_Buzz_Aldrin_by_Neil_Armstrong_(full_frame).jpg), Public Domain).*
@@ -315,7 +317,7 @@ Hot Take: You can't fly to the Moon on a 1969 computer weaker than a modern smar
 Cold Fact: Integrating orbital state vectors and firing thrusters takes kilobytes of deterministic, priority-scheduled real-time code, not gigabytes of touchscreens, video codecs, and web browsers.
 :::
 
-Comparing the Apollo Guidance Computer (AGC) to a smartphone confuses deterministic real-time control with modern multimedia overhead. Integrating orbital state vectors and firing thrusters takes kilobytes of priority-scheduled code, not gigabytes of touchscreens, video codecs, and web browsers.
+Comparing the Apollo Guidance Computer (AGC) to a smartphone confuses deterministic real-time control with modern multimedia overhead. The AGC ran at 2.048 MHz with 74 KB of hand-woven core-rope ROM and 4 KB of erasable magnetic-core RAM, driven by a priority-scheduled real-time executive. During Apollo 11's descent, that priority scheduler automatically shed low-priority rendezvous-radar tasks during the famous 1202 and 1201 alarms while keeping powered-descent guidance running without a missed cycle. Orbital state-vector integration takes kilobytes of clean math, not gigabytes of touchscreens, video codecs, and web browsers.
 
 ![High-angle launch tower photograph of the Apollo 11 Saturn V rocket lifting off from Kennedy Space Center (S69-39961)](/assets/images/apollo/nasa-saturn-v-launch.webp)
 *Apollo 11 lifting off atop the 363-foot, 6.4-million-pound Saturn V at Launch Complex 39A on July 16, 1969 (`S69-39961`). We didn't "lose" the physics: Congress cut NASA's budget from 4.4% to under 1% and scrapped the specialized Saturn V production tooling after 1972. Photo: NASA Marshall Space Flight Center ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Apollo_11_Launched_Via_the_Saturn_V_Rocket-High_Angle_View.jpg), Public Domain).*
@@ -335,26 +337,26 @@ To separate exact algebraic inequalities from numerical ODE modeling, we formali
 
 | # | Viral claim | Physical or historical reality | Quantitative check |
 | :--- | :--- | :--- | :--- |
-| 1 | Van Allen radiation belts | Fast inclined transit integral, not stationary exposure | Crew doses 0.18 to 1.14 rad vs. ~450 rad LD50 |
-| 2 | No stars in lunar sky | Daylight exposure (1/250 s, f/11) on bright regolith | Sirius is 6.08 stops dimmer; mag +2 stars 10.68 stops dimmer |
-| 3 | Diverging shadows | 3D perspective on sloped lunar terrain | 15 deg cross-slope at 14 deg Sun yields 7.6+ deg divergence |
-| 4 | Waving flag | Horizontal crossbar plus zero air drag | Oscillates after touch, then sits motionless across frames |
-| 5 | Slow-motion / wires | Vacuum ballistics vs. Earth aerodynamic drag | 70 um dust flies 7.562 m on Moon vs. 0.072 m in Earth air (105x) |
+| 1 | Slow-motion / wires | Vacuum ballistics vs. Earth drag + 1969 recorder limit | 70 um dust flies 7.562 m on Moon vs. 0.072 m in Earth air (105x); 1969 Ampex HS-100 held ~30 s |
+| 2 | Van Allen radiation belts & film | Fast inclined transit integral + aluminum magazines | Crew doses 0.18 to 1.14 rad vs. ~450 rad LD50 and 5 to 10+ rad ISO 64-160 film fogging |
+| 3 | No stars in lunar sky | Daylight exposure (1/250 s, f/11) on bright regolith | Sirius is 6.08 stops dimmer; mag +2 stars 10.68 stops dimmer |
+| 4 | Diverging shadows | 3D perspective on sloped lunar terrain | 15 deg cross-slope at 14 deg Sun yields 7.6+ deg divergence |
+| 5 | Waving flag | Horizontal crossbar plus zero air drag | Oscillates after touch, then sits motionless across frames |
 | 6 | No blast crater | Low-pressure vacuum plume + compacted sub-regolith | Touchdown nozzle exit pressure is 9.05 kPa (1.31 psi) |
-| 7 | Smooth Smithsonian boot | Inner A7L pressure boot vs. slip-on overshoe | Ribbed ILC Lunar Overshoes slipped over boot and stayed on Moon |
+| 7 | Smooth boot & crisp dry prints | Inner A7L boot vs. ribbed overshoe + angular regolith | ILC overshoes left on Moon; jagged unweathered shards interlock dry |
 | 8 | "Floppy" thin LM hatch | Sacrificial bumper skin + inward-opening plug door | 0.004 to 0.008 in outer skin; 5 psi cabin pushes hatch into seal |
-| 9 | "Tinfoil" lander | Multi-layer Kapton/Mylar thermal insulation (MLI) | Crinkled layers cut conduction in radiation-dominated vacuum |
-| 10 | Apollo 17 camera pan | Ground-Commanded TV Assembly from Houston | Ed Fendell led 1.3 s lag using countdown; A15/A16 partially missed |
-| 11 | Who filmed Armstrong? | Exterior fold-down MESA TV camera | Released via lanyard from the descent stage exterior |
-| 12 | Crosshairs behind objects | Silver-halide emulsion halation / bleed | Bright white highlights wash out thin black lines on low-res copies |
-| 13 | The "C" rock | Copy-negative dust/hair artifact | Original LPI flight scan AS16-107-17446 shows no "C" |
-| 14 | Film melting at 250 F | Lunar morning landings plus zero air convection | Low Sun angles and thermal housings kept film well below limits |
-| 15 | "Lost tech" / tapes | SSTV backup tape reuse plus scrapped tooling | Only A11 SSTV backups reused in 1980s; Saturn V tooling scrapped |
-| 16 | Bursting rubber seals | Fabric-restrained pressure bladder vs. balloon | Braided nylon/Dacron restraint held 3.7 psi pure O2 |
+| 9 | Bursting rubber seals | Fabric-restrained pressure bladder vs. balloon | Braided nylon/Dacron restraint held 3.7 psi pure O2 (~1/8 car tire) |
+| 10 | "Tinfoil" lander | Multi-layer Kapton/Mylar thermal insulation (MLI) | Up to 25 crinkled layers cut conduction in radiation-dominated vacuum |
+| 11 | Apollo 17 camera pan | Ground-Commanded TV Assembly from Houston | Ed Fendell led 1.3 s lag using countdown; A15/A16 partially missed |
+| 12 | Who filmed Armstrong? | Exterior fold-down MESA TV camera | Released via lanyard from the descent stage exterior |
+| 13 | Crosshairs behind objects | Silver-halide emulsion halation / bleed | Bright white highlights wash out thin black lines on low-res copies |
+| 14 | The "C" rock | Copy-negative dust/hair artifact | Original LPI flight scan AS16-107-17446 shows no "C" |
+| 15 | Film melting at 250 F | Lunar morning landings plus zero air convection | ~70 to 140 F morning soil; reflective housings and vacuum stop convection |
+| 16 | "Lost tech" / tapes | SSTV backup tape reuse plus scrapped tooling | Only A11 SSTV backups reused in 1980s; Saturn V tooling scrapped |
 | 17 | Nixon's "landline" call | Telephone patch to S-band deep-space dishes | Oval Office line routed via Houston to 210-ft Goldstone/Parkes dishes |
 | 18 | "Car-battery AC" & wood rock | Vacuum water sublimator & private gift | Silver-zinc batteries + sublimator; Dutch wood rock never NASA's |
 | 19 | Why stop after 1972? | Budgetary and geopolitical cancellation | NASA dropped from ~4.4% federal budget (1966) to <1% (1974) |
-| 20 | Less power than an iPhone | Real-time guidance vs. modern multimedia UI | Orbital math needs kilobytes of real-time code, not gigabytes of UI |
+| 20 | Less power than an iPhone | Real-time guidance vs. modern multimedia UI | 2.048 MHz AGC (74 KB ROM / 4 KB RAM) handled 1202/1201 alarms live |
 
 ## The "zero-NASA" third-party evidence stack
 
@@ -406,29 +408,15 @@ Even if you discard every photograph and telemetry log NASA ever published, five
 *NASA LROC (2011 low-periapse pass) over Apollo 17 in Taurus-Littrow Valley resolving the Challenger descent stage, parked Lunar Roving Vehicle, ALSEP array, and twin wheel tracks across the valley floor. Credit: NASA / GSFC / ASU ([NASA Science APOD](https://science.nasa.gov/image-article/apod-2011-september-8-apollo-17-site-a-sharper-view/), Public Domain).*
 :::
 
-## Frequently asked questions
-
-### Could slow-motion filming on Earth match Apollo lunar dust?
-No. Slowing down Earth footage stretches time, but air resistance still halts 70-micrometer dust grains within 7.2 centimeters and suspends them in a billowing cloud. In lunar vacuum, the same grain travels 7.562 meters in a clean ballistic arc with zero lingering cloud.
-
-### Why didn't the Van Allen radiation belts kill the Apollo astronauts?
-The crews flew an inclined trajectory through the thinner edge of the belts at roughly 10 km/s, spending less than an hour in peak flux. Measured skin doses ranged from 0.18 to 1.14 rad, compared to roughly 450 rad for an acute lethal dose.
-
-### Why are Neil Armstrong's boots smooth in the Smithsonian?
-The Smithsonian displays the inner A7L pressure boot. The ribbed footprints on the Moon were made by slip-on silicone-rubber ILC Lunar Overshoes worn over those boots and left on the Moon to save mass.
-
-### Why did the Lunar Module hatch look so thin?
-The Lunar Module never flew in Earth's atmosphere, so Grumman milled the outer sacrificial micrometeoroid bumper skin to 0.004 to 0.008 inches thick. The hatch was an inward-opening plug door forced tight against its silicone seal by 5 psi of cabin air pressure.
-
-### Can you verify the Moon landings without trusting NASA?
-Yes. University laser observatories bounce photons off Apollo retroreflectors every week, Japan's Kaguya orbiter matched Apollo 15 horizon terrain in 3D, and India's Chandrayaan-2 orbiter photographed the Apollo 11 and 12 landers at 0.32 meters per pixel.
-
-### Why hasn't anyone gone back to the Moon since 1972?
-Congress cut NASA's funding from roughly 4.4 percent of the federal budget in 1966 to under 1 percent by 1974 and canceled Apollo 18, 19, and 20 after the Cold War space race was won.
-
 ## Independent Open-Source Physics and Trajectory Models
 
 To let any reader reproduce the core Apollo flight, radiation, surface ballistics, and laser-ranging math without trusting NASA summary tables, we built three open-source Python physics solvers and published every script and CSV dataset below.
+
+| Model | Engine | What it simulates | What it simplifies |
+| :--- | :--- | :--- | :--- |
+| **Model 1** | Python (RK4 ODE) | Apollo 11 LM-5 *Eagle* 2D curved-moon powered descent (P63 to P66) and Tsiolkovsky propellant reserve | 2D planar trajectory without full 6-DOF attitude thrusters |
+| **Model 2** | Python (ODE + AP-8/AE-8) | Translunar Van Allen belt transit dose at 30.5° inclination vs. 0° equatorial worst case | Conservative uniform 7 g/cm² hull shell rather than full 3D ray-traced cabin geometry |
+| **Model 3** | Python (Drag ODE + Optics) | 100-micron rover dust drag vs. lunar vacuum, plus Apache Point 3.5 m LLR photon return budget | Single-grain trajectories (no multi-grain plume turbulence) and nominal clear-sky atmospheric seeing |
 
 ### Model 1: Apollo 11 Lunar Module Powered Descent (P63 to P66) and Tsiolkovsky Fuel Budget
 
@@ -448,7 +436,7 @@ Integrating the 2D curved-moon equations of motion for LM-5 *Eagle* (initial mas
 Propagating Apollo 11's inclined translunar trajectory (30.5° inclination, ~1.96 hours to 6 Earth radii) through a conservative dipole AP-8/AE-8 proton and electron belt model behind 7.0 g/cm² aluminum spacecraft shielding confirms why rapid inclined transit is non-lethal:
 
 * **Apollo 11 Inclined Transit (30.5°, 7 g/cm²):** Conservative upper-bound round-trip belt dose = **5.64 rad** (actual Apollo 11 crew dosimeters measured **0.18 rad**, and Apollo 14's highest-dose flight measured **1.14 rad**, because propellant tanks and interior equipment add directional shielding up to 15 to 30 g/cm²).
-* **Worst-Case Equatorial Sensitivity (0°, 7 g/cm²):** Even flying straight through the densest magnetic equator core yields **9.66 rad** round-trip, still **more than 10x below** acute radiation sickness (100 rad) and **40x below** lethal LD50 (400 rad).
+* **Worst-Case Equatorial Sensitivity (0°, 7 g/cm²):** Even flying straight through the densest magnetic equator core yields **9.66 rad** round-trip, still **more than 10x below** acute radiation sickness (100 rad) and **more than 40x below** the conservative acute lethal threshold (400 to 450 rad LD50).
 
 ![Apollo Van Allen Belt Transit Radiation Dose Model](/assets/images/apollo/apollo_van_allen_dose.png)
 *Shielded cabin dose rate along TLI transit (left) and log-scale comparison against Apollo dosimetry and biomedical thresholds (right).*
@@ -457,11 +445,31 @@ Propagating Apollo 11's inclined translunar trajectory (30.5° inclination, ~1.9
 
 Two independent boundary tests rule out terrestrial studio fakery and verify physical hardware on the Moon:
 
-* **Apollo 15 Rover 100-Micron Dust Ballistics (`v0 = 3.8 m/s`, 45°):** In lunar vacuum (`1.625 m/s²`, 0 atm), basaltic regolith grains trace a sharp ballistic parabola reaching **8.88 m** horizontally and **2.22 m** high. In 1-atm Earth studio air (`1.225 kg/m³`), Stokes and quadratic aerodynamic drag stall the exact same 100-micron grain in **0.121 m (12 cm)**, a **73x collapse in range**. Slow-motion playback of an Earth-atmosphere recording cannot manufacture a vacuum ballistic dust arc.
+* **Apollo 15 Rover 100-Micron Dust Ballistics (`v0 = 3.8 m/s`, 45°):** Testing a coarser 100-micron basaltic grain (compared with the 70-micron, 3.5 m/s baseline in Section 1 that yields a 105x gap) confirms the vacuum signature holds across grain sizes. In lunar vacuum (`1.625 m/s²`, 0 atm), the grain traces a sharp ballistic parabola reaching **8.88 m** horizontally and **2.22 m** high. In 1-atm Earth studio air (`1.225 kg/m³`), Stokes and quadratic aerodynamic drag stall the exact same grain in **0.121 m (12 cm)**, still a **73x collapse in range**. Slow-motion playback of an Earth-atmosphere recording cannot manufacture a vacuum ballistic dust arc.
 * **Apache Point 3.5 m LLR Link Budget (532 nm, 115 mJ/pulse):** Corner-cube retroreflectors return **4.92 photons/pulse** for Apollo 11/14 (100 cubes) and **14.75 photons/pulse** for Apollo 15 (300 cubes), compared to **0.00023 photons/pulse** from diffuse natural lunar regolith, a **64,177x** signal-to-noise gap.
 
 ![Apollo Surface Vacuum Ballistics and LLR Link Audit](/assets/images/apollo/apollo_vacuum_llr_audit.png)
 *100-micron lunar rover dust trajectory in vacuum vs. 1-atm Earth air (left) and Apache Point LLR return photon link budget (right).*
+
+## Frequently asked questions
+
+### Could slow-motion filming on Earth match Apollo lunar dust?
+No. Slowing down Earth footage stretches time, but air resistance still halts 70-micrometer dust grains within 7.2 centimeters and suspends them in a billowing cloud, while 1969 slow-motion magnetic disk recorders (Ampex HS-100) could only hold about 30 seconds of video. In lunar vacuum, the same grain travels 7.562 meters in a clean ballistic arc with zero lingering cloud.
+
+### Why didn't the Van Allen radiation belts kill the Apollo astronauts or ruin their film?
+The crews flew an inclined trajectory through the thinner edge of the belts at roughly 10 km/s, spending less than an hour in peak flux. Measured skin doses ranged from 0.18 to 1.14 rad, compared to roughly 450 rad for an acute lethal dose and 5 to 10+ rad to noticeably fog slower ISO 64 to 160 film stored inside aluminum magazines.
+
+### Why are Neil Armstrong's boots smooth in the Smithsonian, and how did dry dust hold crisp footprints?
+The Smithsonian displays the inner A7L pressure boot; astronauts wore ribbed silicone-rubber ILC Lunar Overshoes on the Moon and left them behind to save mass. Unweathered lunar regolith is made of jagged, fractured microscopic shards that mechanically interlock under pressure without moisture.
+
+### Why did the Lunar Module hatch look so thin?
+The Lunar Module never flew in Earth's atmosphere, so Grumman milled the outer sacrificial micrometeoroid bumper skin to 0.004 to 0.008 inches thick. The hatch was an inward-opening plug door forced tight against its silicone seal by 5 psi of cabin air pressure.
+
+### Can you verify the Moon landings without trusting NASA?
+Yes. University laser observatories bounce photons off Apollo retroreflectors every week, Japan's Kaguya orbiter matched Apollo 15 horizon terrain in 3D, and India's Chandrayaan-2 orbiter photographed the Apollo 11 and 12 landers at 0.32 meters per pixel.
+
+### Why hasn't anyone gone back to the Moon since 1972?
+Congress cut NASA's funding from roughly 4.4 percent of the federal budget in 1966 to under 1 percent by 1974 and canceled Apollo 18, 19, and 20 after the Cold War space race was won.
 
 ## Primary sources, downloads, and audited viral posts
 
