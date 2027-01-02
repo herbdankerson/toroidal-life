@@ -788,10 +788,10 @@ html[data-theme="dark"] .wordmark-icon {
   background: var(--bg-subtle);
 }
 .htcf-row {
-  padding: 13px 18px;
+  padding: 15px 18px;
 }
 .htcf-row p {
-  margin: 4px 0 0;
+  margin: 6px 0 0;
   font-family: var(--font-sans);
   font-size: 0.98rem;
   line-height: 1.55;
@@ -807,18 +807,19 @@ html[data-theme="dark"] .wordmark-icon {
 .htcf-label {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 9px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.92rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
 }
 .article-body img.htcf-icon,
 .htcf-icon {
-  width: 20px !important;
-  height: 20px !important;
-  max-width: 20px !important;
+  width: 28px !important;
+  height: 28px !important;
+  max-width: 28px !important;
   object-fit: contain;
   flex-shrink: 0;
   display: inline-block !important;
