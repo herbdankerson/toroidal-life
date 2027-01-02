@@ -99,7 +99,7 @@ def render_markdown(md: str) -> str:
                 if m_hot:
                     rows_html.append(
                         f'<div class="htcf-row htcf-hot">'
-                        f'<span class="htcf-label"><img class="htcf-icon" src="/assets/images/logo-hot-takes.webp" alt="" width="20" height="20" loading="lazy">Hot Take</span>'
+                        f'<span class="htcf-label"><img class="htcf-icon" src="/assets/images/logo-hot-takes.svg" alt="" width="20" height="20" loading="lazy">Hot Take</span>'
                         f'<p>{render_inline(m_hot.group(1))}</p>'
                         f'</div>'
                     )
