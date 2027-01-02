@@ -16,7 +16,7 @@ POSTS_DIR = ROOT / "posts"
 ASSETS_DIR = ROOT / "assets"
 DIST_DIR = ROOT / "dist"
 CONFIG_PATH = ROOT / "site.config.json"
-CSS_VERSION = "v16"
+CSS_VERSION = "v17"
 INDEXNOW_KEY = "7f1e23f19c00ede5959030777ef4227b"
 WORDMARK_SVG = (ASSETS_DIR / "images" / "logo-toroidal.svg").read_text(encoding="utf-8").strip()
 
@@ -308,11 +308,11 @@ def page_shell(
   <title>{html.escape(full_title)}</title>
   <meta name="description" content="{html.escape(description, quote=True)}">
   <link rel="canonical" href="{html.escape(canonical, quote=True)}">
-  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="64x64" href="/assets/images/favicon-64.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg?{CSS_VERSION}">
+  <link rel="icon" href="/favicon.ico?{CSS_VERSION}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png?{CSS_VERSION}">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/images/favicon-64.png?{CSS_VERSION}">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png?{CSS_VERSION}">
   <link rel="alternate" type="application/rss+xml" title="{html.escape(cfg['site_name'])} RSS" href="/feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -348,7 +348,7 @@ def page_shell(
   <header class="masthead">
     <div class="container">
       <div class="masthead-top">
-        <a class="wordmark" href="/"><span class="wordmark-icon" aria-hidden="true">{WORDMARK_SVG}</span>toroidal<span>.</span>life</a>
+        <a class="wordmark" href="/"><span class="wordmark-icon" aria-hidden="true">{WORDMARK_SVG}</span><span class="wordmark-text">toroidal<span class="wordmark-dot">.</span>life</span></a>
         <div class="masthead-tagline">{html.escape(cfg['tagline'])}</div>
       </div>
       <nav class="section-nav" aria-label="Primary">

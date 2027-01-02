@@ -117,7 +117,7 @@ a {
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   font-family: var(--font-serif);
   font-size: clamp(2rem, 3.6vw, 2.75rem);
   font-weight: 700;
@@ -129,10 +129,11 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  overflow: hidden;
   flex-shrink: 0;
-  color: var(--ink);
 }
 .wordmark-icon svg {
   width: 100%;
@@ -140,9 +141,15 @@ a {
   display: block;
 }
 html[data-theme="dark"] .wordmark-icon {
-  color: #3b82f6;
+  box-shadow: 0 0 0 1px #1e293b;
 }
-.wordmark > span:not(.wordmark-icon) { color: var(--cat-cosmology); }
+.wordmark-text {
+  display: inline;
+  color: var(--ink);
+}
+.wordmark-dot {
+  color: var(--cat-cosmology);
+}
 
 .masthead-tagline {
   font-size: 0.88rem;
