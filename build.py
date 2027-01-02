@@ -16,7 +16,7 @@ POSTS_DIR = ROOT / "posts"
 ASSETS_DIR = ROOT / "assets"
 DIST_DIR = ROOT / "dist"
 CONFIG_PATH = ROOT / "site.config.json"
-CSS_VERSION = "v14"
+CSS_VERSION = "v15"
 INDEXNOW_KEY = "7f1e23f19c00ede5959030777ef4227b"
 WORDMARK_SVG = (ASSETS_DIR / "images" / "logo-toroidal.svg").read_text(encoding="utf-8").strip()
 
@@ -99,7 +99,7 @@ def render_markdown(md: str) -> str:
                 if m_hot:
                     rows_html.append(
                         f'<div class="htcf-row htcf-hot">'
-                        f'<span class="htcf-label"><img class="htcf-icon" src="/assets/images/logo-hot-takes.svg" alt="" width="46" height="46" loading="lazy">Hot Take</span>'
+                        f'<span class="htcf-label"><img class="htcf-icon" src="/assets/images/logo-hot-takes.svg?{CSS_VERSION}" alt="" width="46" height="46" loading="lazy">Hot Take</span>'
                         f'<p>{render_inline(m_hot.group(1))}</p>'
                         f'</div>'
                     )
@@ -107,7 +107,7 @@ def render_markdown(md: str) -> str:
                     lbl = m_cold.group(1)
                     rows_html.append(
                         f'<div class="htcf-row htcf-cold">'
-                        f'<span class="htcf-label"><img class="htcf-icon" src="/assets/images/logo-cold-facts.svg" alt="" width="46" height="46" loading="lazy">{html.escape(lbl)}</span>'
+                        f'<span class="htcf-label"><img class="htcf-icon" src="/assets/images/logo-cold-facts.svg?{CSS_VERSION}" alt="" width="46" height="46" loading="lazy">{html.escape(lbl)}</span>'
                         f'<p>{render_inline(m_cold.group(2))}</p>'
                         f'</div>'
                     )
