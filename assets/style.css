@@ -814,27 +814,17 @@ html[data-theme="dark"] .wordmark-icon {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
+.article-body img.htcf-icon,
 .htcf-icon {
-  width: 20px;
-  height: 20px;
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px !important;
   object-fit: contain;
   flex-shrink: 0;
   display: inline-block !important;
   margin: 0 !important;
   border: none !important;
   border-radius: 0 !important;
-}
-.cat-brand-marks {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-.cat-brand-marks img {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  filter: drop-shadow(0 1px 2px rgba(14, 17, 24, 0.16));
 }
 .htcf-hot .htcf-label {
   color: var(--cat-hot-takes-cold-facts);

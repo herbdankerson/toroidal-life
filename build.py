@@ -16,7 +16,7 @@ POSTS_DIR = ROOT / "posts"
 ASSETS_DIR = ROOT / "assets"
 DIST_DIR = ROOT / "dist"
 CONFIG_PATH = ROOT / "site.config.json"
-CSS_VERSION = "v11"
+CSS_VERSION = "v12"
 INDEXNOW_KEY = "7f1e23f19c00ede5959030777ef4227b"
 WORDMARK_SVG = (ASSETS_DIR / "images" / "logo-toroidal.svg").read_text(encoding="utf-8").strip()
 
@@ -595,17 +595,8 @@ def build() -> None:
         cat_posts = [p for p in posts if p["category"] == cat["slug"]]
         cards = "".join(render_ed_story(p) for p in cat_posts) or "<p>First dispatches coming soon.</p>"
         eyebrow = "Separate Personal Archive" if cat.get("isolated") else "Journal Section"
-        series_marks = ""
-        if cat["slug"] == "hot-takes-cold-facts":
-            series_marks = (
-                '<div class="cat-brand-marks">'
-                '<img src="/assets/images/logo-hot-takes.webp" alt="Hot Takes" width="44" height="44">'
-                '<img src="/assets/images/logo-cold-facts.svg" alt="Cold Facts" width="44" height="44">'
-                '</div>'
-            )
         cat_body = f"""<section class="cat-banner">
           <div class="container">
-            {series_marks}
             <span class="kicker k-{cat['slug']}">{eyebrow}</span>
             <h1>{html.escape(cat['name'])}</h1>
             <p>{html.escape(cat['description'])}</p>
