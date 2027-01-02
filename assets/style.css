@@ -827,6 +827,13 @@ html[data-theme="dark"] .wordmark-icon {
   border: none !important;
   border-radius: 0 !important;
 }
+.article-body .htcf-hot img.htcf-icon,
+.htcf-hot .htcf-icon {
+  width: 50px !important;
+  height: 50px !important;
+  max-width: 50px !important;
+  margin: -2px -2px !important;
+}
 .htcf-hot .htcf-label {
   color: var(--cat-hot-takes-cold-facts);
 }
