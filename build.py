@@ -16,8 +16,9 @@ POSTS_DIR = ROOT / "posts"
 ASSETS_DIR = ROOT / "assets"
 DIST_DIR = ROOT / "dist"
 CONFIG_PATH = ROOT / "site.config.json"
-CSS_VERSION = "v10"
+CSS_VERSION = "v11"
 INDEXNOW_KEY = "7f1e23f19c00ede5959030777ef4227b"
+WORDMARK_SVG = (ASSETS_DIR / "images" / "logo-toroidal.svg").read_text(encoding="utf-8").strip()
 
 
 def load_config() -> dict:
@@ -106,7 +107,7 @@ def render_markdown(md: str) -> str:
                     lbl = m_cold.group(1)
                     rows_html.append(
                         f'<div class="htcf-row htcf-cold">'
-                        f'<span class="htcf-label"><img class="htcf-icon" src="/assets/images/logo-cold-facts.webp" alt="" width="20" height="20" loading="lazy">{html.escape(lbl)}</span>'
+                        f'<span class="htcf-label"><img class="htcf-icon" src="/assets/images/logo-cold-facts.svg" alt="" width="20" height="20" loading="lazy">{html.escape(lbl)}</span>'
                         f'<p>{render_inline(m_cold.group(2))}</p>'
                         f'</div>'
                     )
@@ -307,6 +308,7 @@ def page_shell(
   <title>{html.escape(full_title)}</title>
   <meta name="description" content="{html.escape(description, quote=True)}">
   <link rel="canonical" href="{html.escape(canonical, quote=True)}">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/images/favicon-64.png">
@@ -346,7 +348,7 @@ def page_shell(
   <header class="masthead">
     <div class="container">
       <div class="masthead-top">
-        <a class="wordmark" href="/"><img class="wordmark-icon" src="/assets/images/logo-toroidal.webp" alt="" width="38" height="38">toroidal<span>.</span>life</a>
+        <a class="wordmark" href="/"><span class="wordmark-icon" aria-hidden="true">{WORDMARK_SVG}</span>toroidal<span>.</span>life</a>
         <div class="masthead-tagline">{html.escape(cfg['tagline'])}</div>
       </div>
       <nav class="section-nav" aria-label="Primary">
@@ -598,7 +600,7 @@ def build() -> None:
             series_marks = (
                 '<div class="cat-brand-marks">'
                 '<img src="/assets/images/logo-hot-takes.webp" alt="Hot Takes" width="44" height="44">'
-                '<img src="/assets/images/logo-cold-facts.webp" alt="Cold Facts" width="44" height="44">'
+                '<img src="/assets/images/logo-cold-facts.svg" alt="Cold Facts" width="44" height="44">'
                 '</div>'
             )
         cat_body = f"""<section class="cat-banner">
