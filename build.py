@@ -16,7 +16,7 @@ POSTS_DIR = ROOT / "posts"
 ASSETS_DIR = ROOT / "assets"
 DIST_DIR = ROOT / "dist"
 CONFIG_PATH = ROOT / "site.config.json"
-CSS_VERSION = "v20"
+CSS_VERSION = "v21"
 INDEXNOW_KEY = "7f1e23f19c00ede5959030777ef4227b"
 WORDMARK_SVG = (ASSETS_DIR / "images" / "logo-toroidal.svg").read_text(encoding="utf-8").strip()
 
@@ -713,24 +713,17 @@ def build() -> None:
             f'  <script type="application/ld+json">{json.dumps(schemas)}</script>'
         )
 
-        rail_stats = "".join(
-            f'<div class="rail-stat"><div class="rail-stat-val">{html.escape(v)}</div><div class="rail-stat-lbl">{html.escape(l)}</div></div>'
-            for v, l in p["stats"]
-        )
-        rail_files = []
-        if p["pdf"]:
-            rail_files.append(f'<a class="rail-file-link" href="{html.escape(p["pdf"], quote=True)}" download>Download Technical Paper (PDF)</a>')
+        methods_strip_html = ""
         if p["lean"]:
-            rail_files.append(f'<a class="rail-file-link" href="{html.escape(p["lean"], quote=True)}" download>Inspect Lean 4 Proofs (.lean)</a>')
-            rail_files.append('<a class="rail-file-link" href="/methods/lean-4-formal-verification/">What is Lean 4 &amp; "0 sorry"?</a>')
-            rail_files.append('<a class="rail-file-link" href="/methods/reading-our-physics-proofs/">How to Read Our Physics Proofs</a>')
-        if p["read_aloud"]:
-            rail_files.append(f'<a class="rail-file-link" href="{html.escape(p["read_aloud"], quote=True)}" download>Download Article Narration (.m4a)</a>')
-        if p["audio"]:
-            rail_files.append(f'<a class="rail-file-link" href="{html.escape(p["audio"], quote=True)}" download>Download Audio Deep Dive (.m4a)</a>')
-        rail_files_html = ""
-        if rail_files:
-            rail_files_html = f'<div class="rail-files"><div class="rail-title" style="margin-top:22px;">Research Files</div>{"".join(rail_files)}</div>'
+            methods_strip_html = (
+                '<div class="methods-strip" aria-label="Verification guides">'
+                '<span class="methods-strip-label">How we verify</span>'
+                '<div class="methods-strip-links">'
+                '<a href="/methods/lean-4-formal-verification/">What is Lean 4 &amp; "0 sorry"?</a>'
+                '<a href="/methods/reading-our-physics-proofs/">How to Read Our Physics Proofs</a>'
+                '<a href="/methods/">All Methods Guides &rarr;</a>'
+                '</div></div>'
+            )
 
         rail_related_html = ""
         keep_reading_html = ""
@@ -748,7 +741,7 @@ def build() -> None:
                     f'</a>'
                     for r in related
                 )
-                rail_related_html = f'<div class="rail-related"><div class="rail-title" style="margin-top:24px;">Read Next</div>{rail_items}</div>'
+                rail_related_html = f'<div class="rail-related"><div class="rail-title">Read Next</div>{rail_items}</div>'
 
                 kr_cards = "".join(
                     f'<a class="keep-reading-card" href="{html.escape(r["url"], quote=True)}">'
@@ -879,13 +872,11 @@ def build() -> None:
               {credit_html}
               {audio_html}
               <div class="article-body">{p['body_html']}</div>
+              {methods_strip_html}
               {bottom_share_html}
               {ad_slot}
             </div>
             <aside class="article-rail">
-              <div class="rail-title">Key Figures</div>
-              {rail_stats or '<div class="rail-stat-lbl">Primary-source dispatch</div>'}
-              {rail_files_html}
               {rail_related_html}
               <div style="margin-top:20px;">
                 <a class="byline" href="/{p['category']}/">&larr; Back to {html.escape(p['category_name'])}</a>
