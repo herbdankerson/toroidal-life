@@ -16,7 +16,7 @@ POSTS_DIR = ROOT / "posts"
 ASSETS_DIR = ROOT / "assets"
 DIST_DIR = ROOT / "dist"
 CONFIG_PATH = ROOT / "site.config.json"
-CSS_VERSION = "v17"
+CSS_VERSION = "v18"
 INDEXNOW_KEY = "7f1e23f19c00ede5959030777ef4227b"
 WORDMARK_SVG = (ASSETS_DIR / "images" / "logo-toroidal.svg").read_text(encoding="utf-8").strip()
 

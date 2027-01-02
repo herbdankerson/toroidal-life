@@ -129,11 +129,10 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 8px;
-  overflow: hidden;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
+  color: var(--ink);
 }
 .wordmark-icon svg {
   width: 100%;
@@ -141,7 +140,7 @@ a {
   display: block;
 }
 html[data-theme="dark"] .wordmark-icon {
-  box-shadow: 0 0 0 1px #1e293b;
+  color: #3b82f6;
 }
 .wordmark-text {
   display: inline;
