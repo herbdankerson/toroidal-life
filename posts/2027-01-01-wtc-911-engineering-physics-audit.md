@@ -29,7 +29,7 @@ Telling skeptical readers to trust a federal agency does not answer a mechanics 
 
 Every claim below faces three independent checks:
 
-1. Reproducible physics and structural mechanics calculations, backed by exact rational inequalities in [WtcPhysicsVerification.lean](/assets/papers/WtcPhysicsVerification.lean) and our [4-page technical PDF](/assets/papers/wtc-first-principles-audit.pdf).
+1. Reproducible physics and structural mechanics calculations, backed by exact rational inequalities in [WtcPhysicsVerification.lean](/assets/papers/WtcPhysicsVerification.lean) and our [6-page technical PDF](/assets/papers/wtc-first-principles-audit.pdf).
 2. Direct verification against primary federal reports ([NIST NCSTAR 1](https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar1.pdf), [NCSTAR 1-3](https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar1-3.pdf), [NCSTAR 1-6B](https://www.govinfo.gov/content/pkg/GOVPUB-C13-23e14f0c930d6bccd20bc1a8f3dcf6a6/pdf/GOVPUB-C13-23e14f0c930d6bccd20bc1a8f3dcf6a6.pdf), [NCSTAR 1A](https://www.govinfo.gov/content/pkg/GOVPUB-C13-4d4c17460292ee57ef313f6491fa8d1e/pdf/GOVPUB-C13-4d4c17460292ee57ef313f6491fa8d1e.pdf), [NCSTAR 1-9](https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar1-9.pdf), and [FEMA 403](https://people.duke.edu/~hpgavin/cee421/fema403_index.html)).
 3. Independent university and forensic lab work, including [Bažant, Le, Greening, and Benson (2008)](https://www.researchgate.net/publication/228929194_Collapse_of_world_trade_center_towers_what_did_and_did_not_cause_it), Dr. James Millette's 2012 MVA Scientific Consultants dust microscopy, and [Dr. J. Leroy Hulsey's 2020 University of Alaska Fairbanks WTC 7 report](https://files.wtc7report.org/file/public-download/A-Structural-Reevaluation-of-the-Collapse-of-World-Trade-Center-7-March2020.pdf).
 
@@ -85,6 +85,8 @@ In *Experts Speak Out*, Robert Podolski asserts that jet fuel burns at around 75
 
 Both films cite Underwriters Laboratories' ASTM E119 furnace tests ([NIST NCSTAR 1-6B](https://www.govinfo.gov/content/pkg/GOVPUB-C13-23e14f0c930d6bccd20bc1a8f3dcf6a6/pdf/GOVPUB-C13-23e14f0c930d6bccd20bc1a8f3dcf6a6.pdf)), where WTC floor trusses sagged only 4 to 6 inches at 2,000°F without collapsing. Those four UL specimens carried intact 3/4-inch spray-on fireproofing, not bare steel stripped by a 500 mph airliner impact. Similarly, the claim that NIST's paint-cracking study proved WTC steel never exceeded 250°C (452°F) leaves out NIST's explicit sampling limit in NCSTAR 1-3C: the 21 tested exterior panels made up only ~3% of fire-floor perimeter panels (and less than 1% of core columns), overwhelmingly recovered from cooler exterior areas.
 
+Temperature drives collapse initiation, while gravity drives the fall itself. Carbon steel expands by roughly 12 microns per meter per °C, so a 15-meter floor truss heated by 500°C tries to lengthen by about 9 cm (3.5 inches), pulling perimeter columns inward and shearing connections as the heated steel softens. Once the impact zone failed, the upper block dropped one story (3.7 m) onto cold, undamaged lower steel, delivering 3.9x to 8.7x the plastic stopping capacity of the story below. Heat started the failure; gravity crushed the cold steel underneath.
+
 ![NIST diagram of the WTC composite open-web steel floor truss system and perimeter connection](/assets/images/wtc/wtc-floor-truss-system.webp)
 *Public-domain diagram via [NIST / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wtc_floor_truss_system.png): Prefabricated WTC composite floor truss assembly connecting the 4-inch lightweight concrete floor slab to the exterior spandrel wall.*
 
@@ -118,14 +120,28 @@ As each 64 m by 64 m by 3.69 m story compressed in less than 0.1 seconds, conser
 ![Post-9/11 NOAA and NIST aerial view of the World Trade Center site with original building outlines overlaid](/assets/images/wtc/wtc-site-after-911.webp)
 *Public-domain aerial map via [NOAA / NIST / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:World_Trade_Center_Site_After_9-11_Attacks_With_Original_Building_Locations.jpg): Post-collapse debris distribution across the World Trade Center plaza with original building footprints overlaid.*
 
-### 6. Molten aluminum color
+### 6. Molten metal, the WTC 2 pour, and the melting-point spectrum
 
 :::take
-Hot Take: Molten aluminum looks silver like mercury, so the bright yellow-orange liquid pouring from WTC 2's 80th floor had to be molten iron from thermite.
-Cold Facts: Pure aluminum (melting point 660.3°C) looks silvery in a clean crucible because its emissivity is low (~0.12), but high-emissivity aluminum oxide slag, softened glass, and burning plastics glow bright orange-yellow above 525°C. Critics do have one fair point: NIST never ran a bench test to reproduce the pour.
+Hot Take: Molten aluminum looks silver like mercury, so the bright orange-yellow liquid pouring from WTC 2 and the glowing pools reported under the rubble for weeks had to be molten steel from thermite.
+Cold Facts: Glowing orange-yellow liquid at 700 to 1,000°C does not require melted structural steel (1,370 to 1,540°C). Lead (327°C), zinc (420°C), aircraft aluminum alloys (475 to 640°C), pure aluminum (660.3°C), window glass (700 to 850°C), and the iron-oxide-sulfide eutectic (925 to 988°C) all liquefy inside ordinary building fires. Thermite flashes in seconds to minutes and cannot sustain glowing rubble pools for weeks, though NIST never bench-tested the WTC 2 pour.
 :::
 
-Former aluminum smelter engineer Gary Warner argues in *Experts Speak Out* that molten aluminum looks silver like mercury, so the bright yellow-orange liquid pouring from WTC 2's 80th-floor corner could not be melted aircraft aluminum. Pure liquid aluminum (melting point 660.3 °C) has a low surface emissivity (~0.12), so it reflects daylight and looks silvery in a clean crucible. However, the Draper point where high-emissivity materials begin to glow visibly is ~525°C. Aluminum oxide slag (emissivity ~0.44), softened plate glass (~0.94), and entrained burning office plastics glow bright orange-yellow at 700 to 900°C. (Critics make one fair point here: NIST proposed mixed aluminum and burning organics without running a bench test to reproduce the continuous orange pour.)
+Former aluminum smelter engineer Gary Warner argues in *Experts Speak Out* that molten aluminum looks silver like mercury, so the bright orange-yellow stream pouring from WTC 2's northeast corner near the 80th floor had to be molten iron from thermite. Pure liquid aluminum (melting point 660.3°C) has a low surface emissivity (~0.12), so it reflects daylight and looks silvery in a clean crucible. Above the Draper point (~525°C), however, any high-emissivity material emits visible thermal radiation, shifting from dull red through bright orange to yellow-orange between 700 and 1,000°C. Aluminum oxide slag (emissivity ~0.44), softened soda-lime glass (~0.94), and entrained burning office plastics glow bright orange-yellow in daylight at ordinary office-fire temperatures.
+
+There is also a second low-melting-point metal source directly at the WTC 2 pour location that NIST never tested. Structural modification records in NIST NCSTAR 1-1H (Table 13.2) document multi-stage floor reinforcements on WTC 2 Floors 80, 81, and 82 for Fuji Bank, and NIST later confirmed an Uninterruptible Power Supply (UPS) system on the 81st floor, where former bank staff described a large lead-acid battery room directly in Flight 175's impact zone. Lead melts at 327°C (621°F), less than half the melting point of pure aluminum and under a quarter of structural steel.
+
+| Material present in WTC | Melting / flow range | Appearance at 800 to 1,000°C |
+| --- | --- | --- |
+| Lead (81st-floor UPS batteries, solder) | 327°C (621°F) | Liquid; glows orange-yellow with oxide slag |
+| Zinc (galvanized decking, hardware) | 420°C (787°F) | Liquid; glows orange-yellow |
+| Aircraft aluminum 2024 / 7075 | 475 to 640°C (890 to 1,185°F) | Liquid; silvery bare, orange-yellow with slag and debris |
+| Pure aluminum | 660.3°C (1,221°F) | Liquid; silvery bare (~0.12 emissivity), orange with slag |
+| Soda-lime window glass | 700 to 850°C (1,290 to 1,560°F) | Softened/flowing; bright orange (~0.94 emissivity) |
+| Fe-FeO-FeS eutectic (steel + sulfur) | 925 to 988°C (1,700 to 1,810°F) | Liquid grain-boundary slag; bright orange-yellow |
+| ASTM A36 structural steel | 1,370 to 1,540°C (2,500 to 2,800°F) | Solid at compartment-fire temperatures |
+
+The thermite claim also runs into a timing problem. Thermite is a rapid aluminothermic flash reaction that consumes its fuel in seconds to a few minutes and cools rapidly once spent; it cannot keep pools of metal glowing under the debris pile three to six weeks after September 11 (see Part 2, Section 3 below for the subterranean rubble-kiln and eutectic mechanism). Critics still have one fair point on the WTC 2 pour: NIST proposed mixed aluminum and burning organics without running a physical bench test to reproduce the stream, so its exact composition remains unverified.
 
 ### 7. Red-gray "nano-thermite" chips
 
@@ -177,7 +193,9 @@ Hot Take: FEMA's own metallurgists found unexplained high-temperature sulfidatio
 Cold Facts: Confirmed in FEMA 403 Appendix C. WPI metallurgists documented severe high-temperature sulfidation and intergranular melting on a WTC 7 beam and called for follow-up study, which NIST never resolved in its 2008 final report. Subterranean gypsum drywall fires remain a plausible non-explosive sulfur pathway, but NIST never closed it experimentally.
 :::
 
-In May 2002, Worcester Polytechnic Institute metallurgists Jonathan Barnett, Ronald Biederman, and Richard Sisson documented in [FEMA 403 Appendix C](https://people.duke.edu/~hpgavin/cee421/fema403_index.html) severe high-temperature corrosion, sulfidation, and intergranular melting ("Swiss cheese" thinning) on a recovered WTC 7 steel beam, calling for detailed follow-up study. NIST did not resolve or include a metallurgical follow-up on that WTC 7 specimen in its 2008 final report. While gypsum drywall (calcium sulfate, CaSO₄) reacting with steel in hot, oxygen-poor subterranean rubble fires is a plausible non-explosive sulfur pathway, NIST never closed it out experimentally.
+In May 2002, Worcester Polytechnic Institute metallurgists Jonathan Barnett, Ronald Biederman, and Richard Sisson documented in [FEMA 403 Appendix C](https://people.duke.edu/~hpgavin/cee421/fema403_index.html) severe high-temperature oxidation, sulfidation, and intergranular melting ("Swiss cheese" thinning) on a recovered WTC 7 steel beam. Their metallurgical summary reported that heating steel in a hot corrosive environment approaching **1,000°C (1,800°F)** formed a liquid eutectic mixture of iron, oxygen, and sulfur (Fe-FeO-FeS, which melts around **925 to 988°C / 1,700 to 1,810°F**, roughly 500°C below pure A36 steel), and they called for detailed follow-up study.
+
+That chemistry also explains how witness reports of glowing pools weeks later fit inside ordinary fire physics without requiring thermite. Buried under tens of thousands of tons of pulverized concrete, gypsum drywall (calcium sulfate, CaSO₄, an abundant sulfur source), and office fuel, smoldering pockets behaved like an insulated subterranean kiln: oxygen seeped in slowly enough to sustain combustion for weeks while the debris blanket trapped radiative heat at 800 to 1,000°C. NIST never ran a controlled rubble-kiln replication or included a metallurgical follow-up on the FEMA Appendix C beam in its 2008 final report, leaving a plausible non-explosive mechanism experimentally unclosed.
 
 ### 4. WTC 7's 2.25-second free-fall phase forced a real NIST revision
 
@@ -203,7 +221,7 @@ In its August 2008 draft report, NIST stated that WTC 7 fell 40% slower than fre
 ![NIST NCSTAR 1A Figure 3-15 graph showing WTC 7 Stage 1, Stage 2 free fall, and Stage 3 downward velocity](/assets/images/wtc/wtc7-freefall-fig3-15.webp)
 *Public-domain plot via [NIST NCSTAR 1A / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wtc7-nist1a-fig3-15.jpg): NIST's revised downward velocity curve for WTC 7's north roofline showing the 2.25-second Stage 2 free-fall interval.*
 
-NIST explained Stage 2 by noting that WTC 7's interior core had already collapsed roughly 7 seconds earlier (visible when the east penthouse dropped into the building), leaving the exterior facade as a hollow shell whose perimeter columns buckled simultaneously. However, NIST's finite-element visualization showed heavy kinking and distortion of the upper exterior shell that does not match the rigid, level roofline drop seen on video, and NIST stopped the animation less than two seconds into the global collapse.
+Free fall at `1.00g` is a structural load-path condition rather than a simple temperature threshold. To drop an entire 47-story facade at `9.81 m/s²` for 2.25 seconds using heat alone, fires would have to weaken every core and perimeter column across the full building width past roughly 750 to 1,000°C at the exact same instant, which migrating office fires do not do. NIST explained Stage 2 by arguing that WTC 7's interior core had already collapsed roughly 7 seconds earlier (visible when the east penthouse dropped into the building), stripping lateral bracing from roughly eight stories of perimeter columns so the hollow exterior shell hit its Euler buckling limit around all four facades at once. However, NIST's finite-element visualization showed heavy kinking and distortion of the upper exterior shell that does not match the rigid, level roofline drop seen on video, and NIST stopped the animation less than two seconds into the global collapse.
 
 ![NIST Building and Fire Research Laboratory diagram showing WTC 7 Column 79 buckling](/assets/images/wtc/wtc7-column-79-buckling.webp)
 *Public-domain illustration via [NIST / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NIST_Buckling_of_WTC7_Column_79.jpg): NIST's proposed collapse initiation at Column 79 on the east side of WTC 7.*
@@ -253,18 +271,26 @@ Critics of Hulsey's study rightly point out that it was advocacy-funded, has not
 | Dust clouds required 10x to 50x GPE | Concrete comminution takes <10% of GPE; compressed air exits at ~460+ mph | **Invalidated** |
 | Red-gray chips proved nano-thermite | Millette (2012) SEM-EDS/FTIR matched epoxy + iron oxide + kaolin structural primer paint | **Invalidated** |
 | Silverstein lease had terrorism rent escape clause | Lease required ~$102M/yr base rent and rebuilding obligations | **Invalidated** |
-| Molten WTC 2 pour could not be aluminum | Low-emissivity pure Al looks silver, but oxidized slag + glass + organics glow orange above 525°C; NIST never bench-tested it | **Mixed / Unclosed** |
+| Molten WTC 2 pour & rubble pools prove thermite | Lead (327°C, 81st-floor UPS batteries), Al (660°C) + slag/glass, and Fe-FeO-FeS eutectic (925 to 988°C) glow orange at 700 to 1,000°C; thermite flashes in seconds, not weeks; NIST never bench-tested the pour | **Mixed / Unclosed** |
 | High 1,3-diphenylpropane (1,3-DPP) in EPA dust | Real unexplained EPA anomaly; neither polystyrene nor thermite pathway fully proven | **Mixed / Unclosed** |
 | NIST stopped Twin Towers model at initiation | Confirmed verbatim in NCSTAR 1; global crush-down math came from Bažant et al. | **Validated** |
 | Zero WTC 7 steel preserved; >99% recycled | Confirmed: 236 pieces from WTC 1/2, zero structural steel from WTC 7 | **Validated** |
-| FEMA 403 Appendix C sulfidation unresolved | Confirmed: WPI high-temp sulfidation finding never experimentally closed by NIST | **Validated** |
+| FEMA 403 Appendix C sulfidation unresolved | Confirmed: WPI ~1,000°C Fe-FeO-FeS eutectic melting (925 to 988°C) and rubble-kiln pathway never experimentally closed by NIST | **Validated** |
 | WTC 7 fell at full free fall for 2.25 s | Confirmed: NIST revised NCSTAR 1A to add 2.25 s Stage 2 free fall over ~32 m (8 stories) | **Validated** |
 | NIST sealed WTC 7 finite-element inputs under FOIA | Confirmed: withheld under NCST Act 15 U.S.C. § 7306(d) (*AE911Truth v. Raimondo*, 2022) | **Validated** |
 | Column 79 walk-off vs. Girder A2001 trapping | 53-ft beam expands 4.45 to 5.34 in (500 to 600°C) vs. 6.25 in walk-off; our 1,058-solve OpenSeesPy sweep shows Frankel #9114 stiffeners + side-plate contact drop walk-off from 21.7% to 1.9% (0.8% at 6.25 in) | **Open Dispute** |
 
 ## Independent Open-Source Structural Models (OpenSeesPy)
 
-Both NIST (which withheld its raw ANSYS/LS-DYNA input decks under FOIA) and the University of Alaska Fairbanks study (which published a single deterministic run) leave a critical gap: neither gives the public an open-source, parameter-swept nonlinear model anyone can re-run. To close that gap, we built three reproducible structural solvers in **OpenSeesPy** (UC Berkeley's open-source nonlinear finite-element engine) and Python, sweeping full temperature and structural resistance spaces instead of relying on a single tuned input.
+Both NIST (which withheld its raw ANSYS/LS-DYNA input decks under FOIA) and the University of Alaska Fairbanks study (which published a single deterministic Abaqus/SAP2000 run) leave a practical gap: neither gives the public an open-source, parameter-swept nonlinear model anyone can re-run. To close that gap, we built three reproducible structural solvers in **OpenSeesPy** (UC Berkeley's open-source nonlinear finite-element engine) and Python, sweeping full temperature and structural resistance spaces instead of relying on a single tuned input.
+
+Each script isolates one link in the collapse chain. None of the three runs a coupled 3D fire-to-global-free-fall simulation (which requires either thermal-frame extensions such as OpenSees for Fire or full 3D fire-and-continuum stacks like NIST FDS paired with SAFIR, CalculiX, LS-DYNA, or Abaqus/Explicit to capture bolt tearing and debris-slab contact):
+
+| Model | Engine | What it simulates | What it does not include |
+| --- | --- | --- | --- |
+| **Model 1** | OpenSeesPy | Local Floor 13 Column 79 / Girder A2001 walk-off under Eurocode 3 `E(T)`, `fy(T)`, and thermal expansion (200 to 750°C) | Global 47-story collapse or free-fall timing |
+| **Model 2** | OpenSeesPy | 47-story nonlinear dynamic frame collapse under prescribed column removal vs. `1.0g` free fall | Coupled fire gas temperatures or thermal softening |
+| **Model 3** | Python | 110-story discrete inelastic crush-down across lower-tower resistance factor `alpha` (0.15 to 1.00) | Impact-zone fire temperatures or initiation |
 
 ### Model 1: WTC 7 Floor 13 Column 79 / Girder A2001 Phase-Space Sweep (1,058 Solves)
 
@@ -389,6 +415,9 @@ No. The 1964 structural check modeled a Boeing 707 on landing approach at 180 mp
 
 ### Could the Twin Towers' steel frame conduct fire heat away like a heat sink?
 No. By Fourier's law of heat conduction, thermal diffusion in structural carbon steel travels only 0.28 m (0.91 ft) in 56 minutes and 0.37 m (1.23 ft) in 102 minutes, leaving heated office bays thermally isolated.
+
+### Did the fires get hot enough to melt steel, and how hot does it take to cause free fall?
+Ventilation-controlled office fires reach 800 to 1,000°C, below structural A36 steel's melting point (1,370 to 1,540°C) but hot enough to cut steel's yield strength by half by 550 to 600°C and liquefy lead (327°C, including WTC 2's 81st-floor UPS battery room), aluminum (660°C), glass (700 to 850°C), and the Fe-FeO-FeS eutectic (925 to 988°C). Free fall itself is a load-path condition rather than a single temperature: in the Twin Towers, gravity crushed cold lower steel at 0.43g to 0.70g (not free fall), while WTC 7's 2.25-second free fall required near-simultaneous loss of resistance across the full facade width.
 
 ### Did NIST confirm a free-fall stage during WTC 7's collapse?
 Yes. After public comments from David Chandler, NIST revised NCSTAR 1A (Figure 3-15) to add a 2.25-second Stage 2 interval at full gravitational acceleration (9.81 m/s^2) over roughly 32 meters (about 8 stories).
