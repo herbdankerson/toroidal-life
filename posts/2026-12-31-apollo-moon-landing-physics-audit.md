@@ -229,7 +229,7 @@ Hot Take: Someone had to be left behind on the Moon to tilt the camera up and fo
 Cold Fact: Flight controller Ed Fendell panned the rover's Ground-Commanded TV camera from Houston, sending the tilt-up command 1.3 seconds early to cancel radio light delay. Apollo 15 and 16 attempts partially missed; Apollo 17 nailed the timing on the third try.
 :::
 
-The lunar rover carried a Ground-Commanded Television Assembly controlled by Ed Fendell in Houston. Because the liftoff countdown was known to the second, Fendell sent the tilt-up command roughly 1.3 seconds early to cancel out the one-way radio light delay. Apollo 15 and 16 attempts partially missed the frame; Apollo 17 nailed the timing on the third try.
+On the J-missions, the Lunar Roving Vehicle parked about 145 meters away from the lander with an RCA color TV camera mounted on a motorized pan-and-tilt head. Radio signals take roughly 1.28 seconds to travel one way from Earth to the Moon, so Houston flight controller Ed Fendell rehearsed the exact liftoff clock and hit the tilt-up switch ahead of ignition. His first try on Apollo 15 suffered a jammed clutch, Apollo 16's camera tilted slightly late and clipped the ascent, and Apollo 17 finally tracked the rocket cleanly into the black sky.
 
 ### 12. Who filmed Armstrong stepping off the ladder?
 
@@ -238,7 +238,7 @@ Hot Take: If Neil Armstrong was the first person on the Moon, who was standing o
 Cold Fact: Nobody. Armstrong pulled a D-ring lanyard that dropped the exterior MESA equipment tray from the side of the descent stage, swinging a pre-aimed black-and-white TV camera into position.
 :::
 
-No camera operator was standing on the Moon. Armstrong pulled a D-ring lanyard that dropped the Modularized Equipment Stowage Assembly (MESA) tray from the side of the descent stage, swinging a pre-aimed black-and-white TV camera into position.
+Before descending the nine-rung ladder, Armstrong stood on the porch and pulled a metal D-ring lanyard wired to the side of the descent stage. That release dropped the hinged Modularized Equipment Stowage Assembly (MESA) down on cables, swinging a compact Westinghouse black-and-white camera aimed directly at the foot of the ladder. The camera had been mounted upside down inside the bay, so technicians at the Honeysuckle Creek and Parkes ground stations in Australia flipped the television scan electronically for the live global broadcast.
 
 ### 13. Crosshairs behind objects
 
@@ -247,7 +247,7 @@ Hot Take: Camera crosshairs disappear behind white spacesuits and rover antennas
 Cold Fact: That is silver-halide emulsion halation. Bright white highlights overexpose and bleed laterally across the thin black Réseau lines etched onto the camera's glass plate, especially on lower-resolution prints.
 :::
 
-The black Réseau fiducial crosses etched onto the camera's glass plate sometimes disappear behind bright white suit edges or rover antennas. This is silver-halide emulsion halation: bright white highlights overexpose and bleed laterally across the thin black line, especially on lower-resolution prints.
+Every Apollo Hasselblad carried a clear glass Réseau plate directly in front of the film, etched with thin 0.02-millimeter calibration crosses for photogrammetry. When an intense white surface (like a sunlit spacesuit edge or glossy antenna) hits the silver-halide emulsion, scattered light spreads sideways inside the film layer and washes over the narrow dark shadow of the etched cross. On high-resolution scans of the original 70mm transparencies, the faint arms of the cross are still visible right through the overexposed edge.
 
 ### 14. The "C" rock
 
@@ -256,7 +256,7 @@ Hot Take: An Apollo 16 Moon rock has a studio prop letter "C" stamped right on i
 Cold Fact: The original flight film scan (AS16-107-17446) shows clean rock with zero markings. A tiny hair or fiber landed on a later copy negative during photo lab duplication.
 :::
 
-A famous Apollo 16 image appears to show a letter "C" stamped on a lunar rock, supposedly a movie prop label. Inspecting the [Lunar and Planetary Institute original flight film scan (AS16-107-17446)](https://www.lpi.usra.edu/resources/apollo/frame/?AS16-107-17446) shows clean rock with zero markings. A tiny hair or fiber landed on a later copy negative during photo lab duplication.
+A widely shared Apollo 16 print shows a crisp curved "C" sitting on a foreground boulder, which conspiracy videos call a studio prop mark. Pull up the [Lunar and Planetary Institute scan of the original flight transparency (AS16-107-17446)](https://www.lpi.usra.edu/resources/apollo/frame/?AS16-107-17446) and the rock face is completely blank. A curled lint fiber landed on a duplicate negative in a photo lab years later, which is why the mark appears only on third-generation prints made from that copy.
 
 ### 15. Film melting at 250 degrees Fahrenheit
 
@@ -281,7 +281,7 @@ Hot Take: NASA admits it "lost the technology" to go back to the Moon and conven
 Cold Facts: Nobody lost the physics or erased the main mission archive. Backup 1-inch magnetic tapes carrying raw Apollo 11 slow-scan TV telemetry were reused during a 1980s tape shortage while broadcast video and 70mm film survived, and specialized Saturn V factory tooling was scrapped after 1972.
 :::
 
-NASA did not lose the blueprint to reach the Moon, nor did it erase the mission archive. What got overwritten during a 1980s tape shortage were the backup 1-inch magnetic telemetry tapes carrying raw Apollo 11 slow-scan TV (SSTV) data, while broadcast recordings, 70mm film, and 16mm data film survived intact. We cannot simply build another Saturn V because the specialized factory tooling and supplier lines were scrapped after 1972.
+That quote mixes up two different facts. First, NASA still holds the engineering drawings, flight logs, 70mm photography, and 16mm cabin film; what got wiped during a 1980s magnetic-tape shortage were roughly 45 backup 1-inch telemetry reels holding the raw Apollo 11 slow-scan television feed, after the broadcast video had already been converted and archived. Second, modern engineers cannot simply stamp out another 1969 Saturn V because the dies, jigs, and thousands of specialized analog subcontractor lines were dismantled once Congress ended production in the early 1970s.
 
 ### 17. Nixon's "landline" phone call
 
@@ -290,7 +290,7 @@ Hot Take: President Nixon called the Moon on a regular desk landline phone in 19
 Cold Fact: The Oval Office phone did not dial the Moon directly. The White House line patched into Mission Control in Houston, which routed the audio onto NASA's Unified S-band radio link via 210-foot deep-space dishes at Goldstone and Parkes.
 :::
 
-The Oval Office desk handset did not dial the Moon directly. The White House telephone line patched into Mission Control in Houston, where audio engineers routed the signal onto NASA's Unified S-band radio link and beamed it to the Lunar Module through 210-foot deep-space parabolic dishes at Goldstone and Parkes.
+Nixon's desk phone was just the first link in a long relay. Standard AT&T landlines carried his voice from Washington to the Manned Spacecraft Center in Houston, where flight communications officers patched the audio straight into NASA's Unified S-band uplink. From there, 210-foot deep-space dishes at Goldstone and Parkes beamed the voice signal 384,000 kilometers to Tranquility Base and routed the astronauts' reply back through the same circuit, with the unmistakable 2.5-second round-trip speed-of-light pause audible on the recording.
 
 ### 18. "Car-battery AC" and the Dutch petrified-wood rock
 
@@ -308,7 +308,7 @@ Hot Take: If astronauts really landed six times between 1969 and 1972, we wouldn
 Cold Fact: Budgets ended Apollo, not physics. NASA's share of the U.S. federal budget peaked near 4.4 percent in 1966 during the Cold War space race and dropped below 1 percent by 1974, with Congress canceling Apollo 18, 19, and 20 before Apollo 17 even launched.
 :::
 
-Funding ended the program, not physics. NASA's share of the U.S. federal budget peaked near 4.4 percent in 1966 during the Cold War space race and fell below 1 percent by 1974. Congress canceled Apollo 18, 19, and 20 before Apollo 17 even launched.
+Apollo was a Cold War sprint funded at wartime scale. At its peak in 1966, NASA drew roughly 4.4 percent of the entire U.S. federal budget, compared with under 0.5 percent in modern decades. Once Apollo 11 beat the Soviet Union to the Moon, public and congressional support dropped rapidly; lawmakers cut NASA below 1 percent of federal spending by 1974 and canceled Apollo 18, 19, and 20 before Apollo 17 left the launchpad.
 
 ### 20. "Less computing power than an iPhone"
 
@@ -500,6 +500,3 @@ Congress cut NASA's funding from roughly 4.4 percent of the federal budget in 19
 - **Facebook groups:** [The Moon Landing Conspiracy Theory Group](https://www.facebook.com/groups/1027452384823701/) (19K members); [Moon Landing Hoax](https://www.facebook.com/groups/1842692022608212/) (14K members).
 - **Reddit and Stack Exchange:** [r/conspiracy "C" Rock thread](https://www.reddit.com/r/conspiracy/comments/1pyohp2/the_word_s_t_a_g_e_can_be_seen_on_nasas_original/); [r/savedyouaclick Smooth Boot thread](https://www.reddit.com/r/savedyouaclick/comments/a7ob76/the_truth_behind_why_the_first_footprints_on_the/); [Space Stack Exchange Apollo 17 Pan discussion](https://space.stackexchange.com/questions/33233/how-did-nasa-get-the-video-camera-on-the-moon-to-track-the-lm-ascent-stage-cons).
 
-## More from Toroidal.life
-
-This audit is part of our [Hot Takes, Cold Facts](/hot-takes-cold-facts/) section. If you want to see how the same primary-data and closed-loop modeling approach applies to broader physics and institutional systems, read [Why Closed Loops Rule the Universe](/posts/why-closed-loops-rule-the-universe/), explore [Seeing the Torus Across Everyday Systems](/posts/seeing-the-torus-in-everyday-systems/), browse [Cosmology](/cosmology/) or [Systems research](/loops/), or check our [About page](/about/) and plain-text [llms.txt research index](/llms.txt).

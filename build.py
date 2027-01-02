@@ -16,7 +16,7 @@ POSTS_DIR = ROOT / "posts"
 ASSETS_DIR = ROOT / "assets"
 DIST_DIR = ROOT / "dist"
 CONFIG_PATH = ROOT / "site.config.json"
-CSS_VERSION = "v19"
+CSS_VERSION = "v20"
 INDEXNOW_KEY = "7f1e23f19c00ede5959030777ef4227b"
 WORDMARK_SVG = (ASSETS_DIR / "images" / "logo-toroidal.svg").read_text(encoding="utf-8").strip()
 
@@ -732,6 +732,43 @@ def build() -> None:
         if rail_files:
             rail_files_html = f'<div class="rail-files"><div class="rail-title" style="margin-top:22px;">Research Files</div>{"".join(rail_files)}</div>'
 
+        rail_related_html = ""
+        keep_reading_html = ""
+        if not p.get("isolated"):
+            rel_candidates = [o for o in posts if not o.get("isolated") and o["slug"] != p["slug"]]
+            same_cat = [o for o in rel_candidates if o["category"] == p["category"]]
+            other_cat = [o for o in rel_candidates if o["category"] != p["category"]]
+            related = (same_cat + other_cat)[:3]
+            if related:
+                rail_items = "".join(
+                    f'<a class="rail-related-item" href="{html.escape(r["url"], quote=True)}">'
+                    f'<span class="kicker k-{r["category"]}">{html.escape(r["category_name"])}</span>'
+                    f'<span class="rail-related-title">{html.escape(r["title"])}</span>'
+                    f'<span class="rail-related-meta">{r["read_min"]} min read</span>'
+                    f'</a>'
+                    for r in related
+                )
+                rail_related_html = f'<div class="rail-related"><div class="rail-title" style="margin-top:24px;">Read Next</div>{rail_items}</div>'
+
+                kr_cards = "".join(
+                    f'<a class="keep-reading-card" href="{html.escape(r["url"], quote=True)}">'
+                    f'<div class="kr-thumb"><img src="{html.escape(r["cover"], quote=True)}" alt="{html.escape(r["title"], quote=True)}" loading="lazy"></div>'
+                    f'<div class="kr-body">'
+                    f'<span class="kicker k-{r["category"]}">{html.escape(r["category_name"])}</span>'
+                    f'<h3 class="kr-title">{html.escape(r["title"])}</h3>'
+                    f'<p class="kr-summary">{html.escape(r["summary"])}</p>'
+                    f'<span class="kr-meta">{html.escape(r["date"])} &middot; {r["read_min"]} min read</span>'
+                    f'</div></a>'
+                    for r in related
+                )
+                keep_reading_html = (
+                    f'<section class="keep-reading" aria-label="Keep reading">'
+                    f'<div class="kr-head"><h2>Keep Reading</h2>'
+                    f'<a class="kr-all" href="/{p["category"]}/">More in {html.escape(p["category_name"])} &rarr;</a></div>'
+                    f'<div class="keep-reading-grid">{kr_cards}</div>'
+                    f'</section>'
+                )
+
         from urllib.parse import quote
         full_url = f"{base_url}{p['url']}"
         q_url = quote(full_url, safe="")
@@ -849,11 +886,13 @@ def build() -> None:
               <div class="rail-title">Key Figures</div>
               {rail_stats or '<div class="rail-stat-lbl">Primary-source dispatch</div>'}
               {rail_files_html}
+              {rail_related_html}
               <div style="margin-top:20px;">
                 <a class="byline" href="/{p['category']}/">&larr; Back to {html.escape(p['category_name'])}</a>
               </div>
             </aside>
           </div>
+          {keep_reading_html}
         </article>"""
         out_dir = DIST_DIR / "posts" / p["slug"]
         out_dir.mkdir(parents=True, exist_ok=True)

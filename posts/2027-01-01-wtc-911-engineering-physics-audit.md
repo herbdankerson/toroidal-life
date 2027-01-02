@@ -150,7 +150,7 @@ Hot Take: Red-gray chips recovered from WTC dust are unreacted military-grade na
 Cold Fact: Independent forensic microscopist Dr. James Millette (MVA Scientific Consultants, 2012) analyzed WTC dust via SEM-EDS, polarized light microscopy, and FTIR, matching the red layer to an epoxy resin binder with iron oxide pigment and kaolin clay consistent with standard structural steel primer paint.
 :::
 
-On the red-gray chips in WTC dust characterized as unreacted military nano-thermite by Niels Harrit et al. (2009), independent forensic microscopist Dr. James Millette (MVA Scientific Consultants, 2012) analyzed four WTC dust samples using SEM-EDS, polarized light microscopy, and FTIR spectroscopy. Millette found the red layer matched reference spectra for an epoxy resin binder loaded with iron oxide pigment and kaolin clay (an aluminum silicate), consistent with standard structural steel primer paint (such as Tnemec/LaClede primers) used on the WTC steel rather than elemental nano-aluminum thermite.
+Niels Harrit et al. (2009) argued that tiny red-gray chips recovered from Lower Manhattan dust were unreacted military nano-thermite based on differential scanning calorimetry. Three years later, independent forensic microscopist Dr. James Millette (MVA Scientific Consultants, 2012) tested four separate WTC dust samples using scanning electron microscopy with energy-dispersive X-ray spectroscopy (SEM-EDS), polarized light microscopy, and FTIR spectroscopy. Millette found no elemental aluminum flakes in the red layer; instead, its infrared and elemental signature matched an epoxy resin binder packed with iron oxide pigment and kaolin clay (an aluminum silicate), matching the Tnemec and LaClede anti-corrosion primer paints applied to WTC structural steel.
 
 ### 8. Financial and historical claims that miss the primary record
 
@@ -159,10 +159,10 @@ Hot Take: Larry Silverstein's 99-year lease had a terrorism escape clause that h
 Cold Facts: Silverstein's Port Authority lease required him to keep paying roughly $102 million per year in base rent while the site was a crater and dedicate the capped ~$4.58 billion insurance payout to rebuilding. The BBC later clarified its September 2001 reports reflected immediate post-attack confusion over common Arabic names and stolen identities.
 :::
 
-Two widely repeated non-physics claims in *Blueprint for Truth* also fail primary document checks:
+Two widely repeated non-physics claims in *Blueprint for Truth* fall apart as soon as you check the primary contracts and news corrections:
 
-- **Larry Silverstein's 99-year lease:** Gage claims Silverstein's lease carried a terrorism escape clause voiding his obligations while handing him a $4.6B to $7B windfall. In fact, Silverstein's Port Authority lease legally required him to keep paying roughly **$102 million per year in base rent** even while the site was a crater and obligated him to apply the capped ~$4.58 billion insurance settlement toward rebuilding the complex.
-- **"Hijackers still alive":** Gage cites September 2001 BBC articles naming Saudi men who shared names with hijackers. The BBC later published an editorial clarification explaining that the early reports reflected immediate post-attack confusion over common Arabic names and stolen identities.
+- **Larry Silverstein's 99-year lease:** The Port Authority lease contained no terrorism bailout. Even while Ground Zero sat empty, Silverstein Properties remained legally bound to pay roughly **$102 million per year in base rent**, and court-mediated insurance payouts (capped near $4.58 billion across a multi-year legal fight) were legally restricted to rebuilding the complex rather than pocketed as profit.
+- **"Hijackers still alive":** The September 2001 BBC stories often cited on social media were published in the chaotic first week after the attacks before photographic IDs were matched. The BBC later issued an editorial clarification noting that the men interviewed in Saudi Arabia simply shared common Arabic names with hijackers who had used stolen or overlapping identities.
 
 ## Part 2: Claims that hold up as real forensic failures or open engineering disputes
 
@@ -184,7 +184,7 @@ Hot Take: Nearly all of the WTC structural steel was shipped off and recycled be
 Cold Fact: Confirmed in NIST NCSTAR 1-3. NIST cataloged 236 steel pieces from the Twin Towers and zero identifiable structural steel samples from WTC 7, forcing every subsequent Building 7 investigation to rely on computer simulations with no physical fracture surfaces.
 :::
 
-This is documented fact. Out of hundreds of thousands of tons of structural steel, NIST ultimately obtained and cataloged 236 pieces from the Twin Towers and **zero identifiable structural steel samples from WTC 7** ([NIST NCSTAR 1-3](https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar1-3.pdf)). Under NFPA 921, physical evidence preservation is foundational to fire and explosion investigation. Recycling WTC 7's steel before a full metallurgical survey forced every subsequent Building 7 investigation, both federal and independent, to rely purely on computer simulations with no physical fracture surfaces to validate them.
+Out of hundreds of thousands of tons of steel hauled from Ground Zero, NIST cataloged 236 structural pieces from the Twin Towers and **zero identifiable structural steel samples from WTC 7** ([NIST NCSTAR 1-3](https://nvlpubs.nist.gov/nistpubs/Legacy/NCSTAR/ncstar1-3.pdf)). Under NFPA 921, preserving physical debris is the starting point of any fire or explosion investigation. Sending WTC 7's steel to scrap yards before a metallurgical survey meant every later Building 7 study, federal or independent, had to argue over finite-element models without a single fractured column or girder from the building to check them against.
 
 ### 3. FEMA 403 Appendix C sulfidation was never experimentally closed out
 
